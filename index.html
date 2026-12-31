@@ -266,19 +266,40 @@
       </section>
 
       <!-- WALLET -->
-      <section id="tab-wallet" style="display:none;">
-        <div class="card hero-bal">
-          <span class="muted">WALLET BALANCE</span>
-          <div class="bal-num" id="balWallet">৳0.00</div>
-          <div class="pay-box" id="walletPayInfo"></div>
-          <label>bKash / Nagad নম্বর অথবা পেমেন্ট লিংক</label>
-          <input id="payoutMethod" placeholder="01XXXXXXXXX (bKash / Nagad)" />
-          <label>উত্তোলনের পরিমাণ (৳)</label>
-          <input id="payoutAmount" type="number" step="0.01" min="1" placeholder="যেমন: 50" />
-          <button class="primary" style="margin-top:12px;" onclick="requestPayout()">Request Payout</button>
-          <div class="msg" id="walletMsg"></div>
-        </div>
-      </section>
+<section id="tab-wallet" style="display:none;">
+  <div class="card hero-bal">
+    <span class="muted">WALLET BALANCE</span>
+    <div class="bal-num" id="balWallet">৳0.00</div>
+    <div class="pay-box" id="walletPayInfo"></div>
+
+    <label>Network</label>
+    <select id="walletNetwork">
+      <option value="USDT_BEP20">USDT (BEP20)</option>
+      <option value="USDT_TON">USDT (TON)</option>
+      <option value="TRX">TRX (TRC20)</option>
+      <option value="GRAM">GRAM</option>
+    </select>
+
+    <label>Payout Address</label>
+    <input id="walletAddress" type="text" placeholder="আপনার ওয়ালেট অ্যাড্রেস দিন" />
+
+    <div class="row" style="margin-top:10px;">
+      <button class="primary" type="button" onclick="saveWalletAddress(false)">Save Address</button>
+      <button class="ghost" type="button" id="btnLockAddr" onclick="saveWalletAddress(true)">Lock Address</button>
+    </div>
+
+    <label>উত্তোলনের পরিমাণ (৳)</label>
+    <input id="payoutAmount" type="number" step="0.01" min="1" placeholder="যেমন: 50" />
+    <button class="primary" type="button" style="margin-top:12px;" onclick="requestPayout()">Request Payout</button>
+    <div class="msg" id="walletMsg"></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin:0 0 8px;">Payout History</h3>
+    <div id="payoutHistory">Loading...</div>
+  </div>
+</section>
+
 
       <!-- MORE -->
       <section id="tab-more" style="display:none;">
@@ -646,15 +667,107 @@
         `;
       }).join("");
     }
+const PAYOUT_NETWORKS = ["USDT_BEP20", "USDT_TON", "TRX", "GRAM"];
+let walletAddrMap = {};
 
-    function requestPayout() {
-      const method = document.getElementById("payoutMethod").value.trim();
-      const amount = parseFloat(document.getElementById("payoutAmount").value);
-      if (!method || !amount || amount <= 0) {
-        return setMsg("walletMsg", "সঠিক নম্বর/লিংক এবং পরিমাণ দিন।", "err");
-      }
-      setMsg("walletMsg", `পেআউট রিকোয়েস্ট রেকর্ড হয়েছে (${method}, ৳${amount.toFixed(2)})। Owner যাচাই করে পাঠাবেন।`, "ok");
-    }
+async function loadWalletData() {
+  if (!currentUser) return;
+  const netEl = document.getElementById("walletNetwork");
+  const histEl = document.getElementById("payoutHistory");
+  if (!netEl || !histEl) return;
+
+  const { data: addrs } = await sb
+    .from("payout_addresses")
+    .select("network, address, locked")
+    .eq("user_id", currentUser.id);
+
+  walletAddrMap = {};
+  (addrs || []).forEach(r => { walletAddrMap[r.network] = r; });
+  syncWalletForm();
+
+  const { data: reqs, error } = await sb
+    .from("payout_requests")
+    .select("id, network, address, amount, status, created_at")
+    .eq("user_id", currentUser.id)
+    .order("created_at", { ascending: false });
+
+  if (error) {
+    histEl.innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
+    return;
+  }
+  if (!reqs || !reqs.length) {
+    histEl.innerHTML = `<p class="muted">এখনো কোনো Payout Request নেই।</p>`;
+    return;
+  }
+  histEl.innerHTML = reqs.map(r => `
+    <div class="task-item">
+      <div>
+        <strong>${esc(r.network)}</strong> — ৳${Number(r.amount || 0).toFixed(2)}
+        <div class="muted" style="word-break:break-all;">${esc(r.address)}</div>
+      </div>
+      <span class="badge ${esc((r.status || "waiting").toLowerCase())}">${esc(r.status)}</span>
+    </div>
+  `).join("");
+}
+
+function syncWalletForm() {
+  const netEl = document.getElementById("walletNetwork");
+  const addrEl = document.getElementById("walletAddress");
+  const lockBtn = document.getElementById("btnLockAddr");
+  if (!netEl || !addrEl) return;
+
+  const cur = walletAddrMap[netEl.value];
+  addrEl.value = cur?.address || "";
+  const locked = Boolean(cur?.locked);
+  addrEl.disabled = locked;
+  if (lockBtn) lockBtn.disabled = locked || !addrEl.value.trim();
+}
+
+async function saveWalletAddress(lockAfter = false) {
+  if (!currentUser) return;
+  const net = document.getElementById("walletNetwork").value;
+  const address = document.getElementById("walletAddress").value.trim();
+  if (!address) return setMsg("walletMsg", "সঠিক ওয়ালেট অ্যাড্রেস দিন।", "err");
+
+  const { error } = await sb.from("payout_addresses").upsert({
+    user_id: currentUser.id,
+    network: net,
+    address,
+    locked: lockAfter,
+    updated_at: new Date().toISOString()
+  }, { onConflict: "user_id,network" });
+
+  if (error) return setMsg("walletMsg", error.message, "err");
+  setMsg("walletMsg", lockAfter ? "অ্যাড্রেস লক করা হয়েছে।" : "অ্যাড্রেস সেভ হয়েছে।", "ok");
+  await loadWalletData();
+}
+
+async function requestPayout() {
+  if (!currentUser) return;
+  const net = document.getElementById("walletNetwork").value;
+  const address = document.getElementById("walletAddress").value.trim();
+  const amount = parseFloat(document.getElementById("payoutAmount").value);
+  if (!address || !amount || amount <= 0) {
+    return setMsg("walletMsg", "সঠিক অ্যাড্রেস এবং পরিমাণ দিন।", "err");
+  }
+
+  const { error } = await sb.from("payout_requests").insert({
+    user_id: currentUser.id,
+    network: net,
+    address,
+    amount,
+    status: "waiting"
+  });
+
+  if (error) return setMsg("walletMsg", error.message, "err");
+  document.getElementById("payoutAmount").value = "";
+  setMsg("walletMsg", "Payout request জমা হয়েছে।", "ok");
+  await loadWalletData();
+}
+
+document.addEventListener("change", (e) => {
+  if (e.target && e.target.id === "walletNetwork") syncWalletForm();
+});
 
     bootApp();
   </script>
