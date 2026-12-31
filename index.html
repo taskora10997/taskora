@@ -110,7 +110,7 @@
       font-size: .72rem; font-weight: 700; text-transform: uppercase;
       background: rgba(255,255,255,.1); color: #e4e4e7;
     }
-    .badge.pending { background: rgba(250,204,21,.18); color: #fde047; }
+    .badge.pending, .badge.waiting { background: rgba(250,204,21,.18); color: #fde047; }
     .badge.approved { background: rgba(34,197,94,.2); color: #86efac; }
     .badge.rejected { background: rgba(239,68,68,.2); color: #fca5a5; }
     nav.bottom {
@@ -266,40 +266,39 @@
       </section>
 
       <!-- WALLET -->
-<section id="tab-wallet" style="display:none;">
-  <div class="card hero-bal">
-    <span class="muted">WALLET BALANCE</span>
-    <div class="bal-num" id="balWallet">৳0.00</div>
-    <div class="pay-box" id="walletPayInfo"></div>
+      <section id="tab-wallet" style="display:none;">
+        <div class="card hero-bal">
+          <span class="muted">WALLET BALANCE</span>
+          <div class="bal-num" id="balWallet">৳0.00</div>
+          <div class="pay-box" id="walletPayInfo"></div>
 
-    <label>Network</label>
-    <select id="walletNetwork">
-      <option value="USDT_BEP20">USDT (BEP20)</option>
-      <option value="USDT_TON">USDT (TON)</option>
-      <option value="TRX">TRX (TRC20)</option>
-      <option value="GRAM">GRAM</option>
-    </select>
+          <label>Network</label>
+          <select id="walletNetwork">
+            <option value="USDT_BEP20">USDT (BEP20)</option>
+            <option value="USDT_TON">USDT (TON)</option>
+            <option value="TRX">TRX (TRC20)</option>
+            <option value="GRAM">GRAM</option>
+          </select>
 
-    <label>Payout Address</label>
-    <input id="walletAddress" type="text" placeholder="আপনার ওয়ালেট অ্যাড্রেস দিন" />
+          <label>Payout Address</label>
+          <input id="walletAddress" type="text" placeholder="আপনার ওয়ালেট অ্যাড্রেস দিন" />
 
-    <div class="row" style="margin-top:10px;">
-      <button class="primary" type="button" onclick="saveWalletAddress(false)">Save Address</button>
-      <button class="ghost" type="button" id="btnLockAddr" onclick="saveWalletAddress(true)">Lock Address</button>
-    </div>
+          <div class="row" style="margin-top:10px;">
+            <button class="primary" type="button" onclick="saveWalletAddress(false)">Save Address</button>
+            <button class="ghost" type="button" id="btnLockAddr" onclick="saveWalletAddress(true)">Lock Address</button>
+          </div>
 
-    <label>উত্তোলনের পরিমাণ (৳)</label>
-    <input id="payoutAmount" type="number" step="0.01" min="1" placeholder="যেমন: 50" />
-    <button class="primary" type="button" style="margin-top:12px;" onclick="requestPayout()">Request Payout</button>
-    <div class="msg" id="walletMsg"></div>
-  </div>
+          <label>উত্তোলনের পরিমাণ (৳)</label>
+          <input id="payoutAmount" type="number" step="0.01" min="1" placeholder="যেমন: 50" />
+          <button class="primary" type="button" style="margin-top:12px;" onclick="requestPayout()">Request Payout</button>
+          <div class="msg" id="walletMsg"></div>
+        </div>
 
-  <div class="card">
-    <h3 style="margin:0 0 8px;">Payout History</h3>
-    <div id="payoutHistory">Loading...</div>
-  </div>
-</section>
-
+        <div class="card">
+          <h3 style="margin:0 0 8px;">Payout History</h3>
+          <div id="payoutHistory">Loading...</div>
+        </div>
+      </section>
 
       <!-- MORE -->
       <section id="tab-more" style="display:none;">
@@ -388,6 +387,7 @@
       document.querySelectorAll("nav.bottom button").forEach(b => {
         b.classList.toggle("active", b.dataset.tab === tab);
       });
+      if (tab === "wallet") loadWalletData();
     }
 
     function renderPaymentInfo() {
@@ -474,14 +474,17 @@
       if (error) return setMsg("moreMsg", error.message, "err");
       currentProfile.role = role;
       applyRoleUI();
-      setMsg("moreMsg", "মোড পরিবর্তিত হয়েছে: " + role.toUpperCase(), "ok");
+      setMsg("moreMsg", "মোড আপডেট হয়েছে।", "ok");
     }
 
     function applyRoleUI() {
-      const r = currentProfile.role || "worker";
-      document.getElementById("topRole").style.display = "inline-block";
-      document.getElementById("topRole").textContent = r.toUpperCase();
-      document.getElementById("advertiserCard").style.display = (r === "buyer" || r === "owner") ? "block" : "none";
+      const r = (currentProfile && currentProfile.role) || "worker";
+      const topRole = document.getElementById("topRole");
+      topRole.style.display = "inline-block";
+      topRole.textContent = r.toUpperCase();
+
+      const showAdv = r === "buyer" || r === "owner";
+      document.getElementById("advertiserCard").style.display = showAdv ? "block" : "none";
       document.getElementById("modeWorkerBtn").classList.toggle("active", r === "worker");
       document.getElementById("modeBuyerBtn").classList.toggle("active", r !== "worker");
       renderOrders();
@@ -507,9 +510,9 @@
       document.getElementById("bottomNav").style.display = "grid";
 
       const email = profile.email || user.email || "";
-      document.getElementById("homeEmail").textContent = email.split("@")[0];
+      document.getElementById("homeEmail").textContent = email;
       document.getElementById("profEmail").textContent = email;
-      document.getElementById("profName").textContent = email.split("@")[0];
+      document.getElementById("profName").textContent = email.split("@")[0] || "User";
 
       const bal = Number(profile.balance || 0).toFixed(2);
       document.getElementById("balHome").textContent = "৳" + bal;
@@ -517,10 +520,11 @@
 
       renderPaymentInfo();
       applyRoleUI();
-      await Promise.all([loadOrders(), loadSubs()]);
+      await Promise.all([loadOrders(), loadSubs(), loadWalletData()]);
     }
 
     async function createOrder() {
+      if (!currentUser) return;
       const platform = document.getElementById("ordPlatform").value;
       const taskType = document.getElementById("ordType").value.trim() || "Task";
       const targetUrl = document.getElementById("ordUrl").value.trim();
@@ -588,7 +592,6 @@
       const list = activeFilter === "All"
         ? allOrders
         : allOrders.filter(o => (o.platform || "").toLowerCase() === activeFilter.toLowerCase());
-
       const box = document.getElementById("ordersContainer");
       if (!list.length) {
         box.innerHTML = "<p class='muted' style='margin-top:12px;'>এই ক্যাটাগরিতে এখনো কোনো কাজ নেই।</p>";
@@ -597,11 +600,11 @@
       box.innerHTML = list.map(o => `
         <div class="task-item">
           <div style="min-width:0;">
-            <strong style="display:block;">${esc(o.platform)} — ${esc(o.task_type)}</strong>
-            <div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left · <a href="${esc(safeUrl(o.target_url))}" target="_blank" rel="noopener noreferrer" class="link">Open link</a></div>
+            <strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}
+            <div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left · <a href="${esc(safeUrl(o.target_url))}" target="_blank" rel="noopener noreferrer" class="link">Open</a></div>
           </div>
           <div style="text-align:right;min-width:96px;">
-            <div style="color:#22c55e;font-weight:800;">+৳${Number(o.reward_per_task || 0).toFixed(2)}</div>
+            <div style="color:#22c55e;font-weight:800;">৳${Number(o.reward_per_task || 0).toFixed(2)}</div>
             ${currentProfile && currentProfile.role === "worker"
               ? `<button class="primary" style="padding:7px 10px;font-size:.8rem;margin-top:6px;" onclick="submitProof('${esc(o.id)}')">Submit</button>`
               : ""}
@@ -657,7 +660,7 @@
         return `
           <div class="task-item">
             <div style="min-width:0;">
-              <span class="badge ${esc(st)}">${esc(st)}</span>
+              <span class="badge ${esc(st)}">${esc(s.status)}</span>
               <div style="margin-top:6px;word-break:break-word;">${esc(s.proof_text)}</div>
             </div>
             <div class="muted" style="text-align:right;white-space:nowrap;font-size:.75rem;">
@@ -667,107 +670,108 @@
         `;
       }).join("");
     }
-const PAYOUT_NETWORKS = ["USDT_BEP20", "USDT_TON", "TRX", "GRAM"];
-let walletAddrMap = {};
 
-async function loadWalletData() {
-  if (!currentUser) return;
-  const netEl = document.getElementById("walletNetwork");
-  const histEl = document.getElementById("payoutHistory");
-  if (!netEl || !histEl) return;
+    const PAYOUT_NETWORKS = ["USDT_BEP20", "USDT_TON", "TRX", "GRAM"];
+    let walletAddrMap = {};
 
-  const { data: addrs } = await sb
-    .from("payout_addresses")
-    .select("network, address, locked")
-    .eq("user_id", currentUser.id);
+    async function loadWalletData() {
+      if (!currentUser) return;
+      const netEl = document.getElementById("walletNetwork");
+      const histEl = document.getElementById("payoutHistory");
+      if (!netEl || !histEl) return;
 
-  walletAddrMap = {};
-  (addrs || []).forEach(r => { walletAddrMap[r.network] = r; });
-  syncWalletForm();
+      const { data: addrs } = await sb
+        .from("payout_addresses")
+        .select("network, address, locked")
+        .eq("user_id", currentUser.id);
 
-  const { data: reqs, error } = await sb
-    .from("payout_requests")
-    .select("id, network, address, amount, status, created_at")
-    .eq("user_id", currentUser.id)
-    .order("created_at", { ascending: false });
+      walletAddrMap = {};
+      (addrs || []).forEach(r => { walletAddrMap[r.network] = r; });
+      syncWalletForm();
 
-  if (error) {
-    histEl.innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
-    return;
-  }
-  if (!reqs || !reqs.length) {
-    histEl.innerHTML = `<p class="muted">এখনো কোনো Payout Request নেই।</p>`;
-    return;
-  }
-  histEl.innerHTML = reqs.map(r => `
-    <div class="task-item">
-      <div>
-        <strong>${esc(r.network)}</strong> — ৳${Number(r.amount || 0).toFixed(2)}
-        <div class="muted" style="word-break:break-all;">${esc(r.address)}</div>
-      </div>
-      <span class="badge ${esc((r.status || "waiting").toLowerCase())}">${esc(r.status)}</span>
-    </div>
-  `).join("");
-}
+      const { data: reqs, error } = await sb
+        .from("payout_requests")
+        .select("id, network, address, amount, status, created_at")
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false });
 
-function syncWalletForm() {
-  const netEl = document.getElementById("walletNetwork");
-  const addrEl = document.getElementById("walletAddress");
-  const lockBtn = document.getElementById("btnLockAddr");
-  if (!netEl || !addrEl) return;
+      if (error) {
+        histEl.innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
+        return;
+      }
+      if (!reqs || !reqs.length) {
+        histEl.innerHTML = `<p class="muted">এখনো কোনো Payout Request নেই।</p>`;
+        return;
+      }
+      histEl.innerHTML = reqs.map(r => `
+        <div class="task-item">
+          <div>
+            <strong>${esc(r.network)}</strong> — ৳${Number(r.amount || 0).toFixed(2)}
+            <div class="muted" style="word-break:break-all;">${esc(r.address)}</div>
+          </div>
+          <span class="badge ${esc((r.status || "waiting").toLowerCase())}">${esc(r.status)}</span>
+        </div>
+      `).join("");
+    }
 
-  const cur = walletAddrMap[netEl.value];
-  addrEl.value = cur?.address || "";
-  const locked = Boolean(cur?.locked);
-  addrEl.disabled = locked;
-  if (lockBtn) lockBtn.disabled = locked || !addrEl.value.trim();
-}
+    function syncWalletForm() {
+      const netEl = document.getElementById("walletNetwork");
+      const addrEl = document.getElementById("walletAddress");
+      const lockBtn = document.getElementById("btnLockAddr");
+      if (!netEl || !addrEl) return;
 
-async function saveWalletAddress(lockAfter = false) {
-  if (!currentUser) return;
-  const net = document.getElementById("walletNetwork").value;
-  const address = document.getElementById("walletAddress").value.trim();
-  if (!address) return setMsg("walletMsg", "সঠিক ওয়ালেট অ্যাড্রেস দিন।", "err");
+      const cur = walletAddrMap[netEl.value];
+      addrEl.value = cur?.address || "";
+      const locked = Boolean(cur?.locked);
+      addrEl.disabled = locked;
+      if (lockBtn) lockBtn.disabled = locked || !addrEl.value.trim();
+    }
 
-  const { error } = await sb.from("payout_addresses").upsert({
-    user_id: currentUser.id,
-    network: net,
-    address,
-    locked: lockAfter,
-    updated_at: new Date().toISOString()
-  }, { onConflict: "user_id,network" });
+    async function saveWalletAddress(lockAfter = false) {
+      if (!currentUser) return;
+      const net = document.getElementById("walletNetwork").value;
+      const address = document.getElementById("walletAddress").value.trim();
+      if (!address) return setMsg("walletMsg", "সঠিক ওয়ালেট অ্যাড্রেস দিন।", "err");
 
-  if (error) return setMsg("walletMsg", error.message, "err");
-  setMsg("walletMsg", lockAfter ? "অ্যাড্রেস লক করা হয়েছে।" : "অ্যাড্রেস সেভ হয়েছে।", "ok");
-  await loadWalletData();
-}
+      const { error } = await sb.from("payout_addresses").upsert({
+        user_id: currentUser.id,
+        network: net,
+        address,
+        locked: lockAfter,
+        updated_at: new Date().toISOString()
+      }, { onConflict: "user_id,network" });
 
-async function requestPayout() {
-  if (!currentUser) return;
-  const net = document.getElementById("walletNetwork").value;
-  const address = document.getElementById("walletAddress").value.trim();
-  const amount = parseFloat(document.getElementById("payoutAmount").value);
-  if (!address || !amount || amount <= 0) {
-    return setMsg("walletMsg", "সঠিক অ্যাড্রেস এবং পরিমাণ দিন।", "err");
-  }
+      if (error) return setMsg("walletMsg", error.message, "err");
+      setMsg("walletMsg", lockAfter ? "অ্যাড্রেস লক করা হয়েছে।" : "অ্যাড্রেস সেভ হয়েছে।", "ok");
+      await loadWalletData();
+    }
 
-  const { error } = await sb.from("payout_requests").insert({
-    user_id: currentUser.id,
-    network: net,
-    address,
-    amount,
-    status: "waiting"
-  });
+    async function requestPayout() {
+      if (!currentUser) return;
+      const net = document.getElementById("walletNetwork").value;
+      const address = document.getElementById("walletAddress").value.trim();
+      const amount = parseFloat(document.getElementById("payoutAmount").value);
+      if (!address || !amount || amount <= 0) {
+        return setMsg("walletMsg", "সঠিক অ্যাড্রেস এবং পরিমাণ দিন।", "err");
+      }
 
-  if (error) return setMsg("walletMsg", error.message, "err");
-  document.getElementById("payoutAmount").value = "";
-  setMsg("walletMsg", "Payout request জমা হয়েছে।", "ok");
-  await loadWalletData();
-}
+      const { error } = await sb.from("payout_requests").insert({
+        user_id: currentUser.id,
+        network: net,
+        address,
+        amount,
+        status: "waiting"
+      });
 
-document.addEventListener("change", (e) => {
-  if (e.target && e.target.id === "walletNetwork") syncWalletForm();
-});
+      if (error) return setMsg("walletMsg", error.message, "err");
+      document.getElementById("payoutAmount").value = "";
+      setMsg("walletMsg", "Payout request জমা হয়েছে।", "ok");
+      await loadWalletData();
+    }
+
+    document.addEventListener("change", (e) => {
+      if (e.target && e.target.id === "walletNetwork") syncWalletForm();
+    });
 
     bootApp();
   </script>
