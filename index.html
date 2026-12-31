@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
@@ -7,162 +7,122 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #09090b;
-      --panel: #141418;
-      --panel2: #1c1c22;
-      --text: #f4f4f5;
-      --muted: #a1a1aa;
-      --accent: #f97316;
-      --accent-dark: #ea580c;
-      --ok: #22c55e;
-      --danger: #ef4444;
-      --warn: #facc15;
-      --border: rgba(255,255,255,.1);
+      --bg: #09090b; --panel: #141418; --panel2: #1c1c22; --text: #f4f4f5;
+      --muted: #a1a1aa; --accent: #f97316; --accent-dark: #ea580c;
+      --ok: #22c55e; --danger: #ef4444; --warn: #facc15; --border: rgba(255,255,255,.1);
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-      -webkit-font-smoothing: antialiased;
+      margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg); color: var(--text); padding-bottom: 84px; -webkit-font-smoothing: antialiased;
     }
     .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
-    .topbar {
-      display: flex; justify-content: space-between; align-items: center;
-      margin-bottom: 12px; padding: 4px 2px;
-    }
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding: 4px 2px; }
     .brand { font-weight: 900; font-size: 1.25rem; letter-spacing: .5px; }
     .brand span { color: var(--accent); }
     .role-pill {
-      font-size: .72rem; font-weight: 700; padding: 4px 10px;
-      border-radius: 999px; background: rgba(249,115,22,.16);
-      color: #fdba74; border: 1px solid rgba(249,115,22,.35);
-      text-transform: uppercase;
+      font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
+      background: rgba(249,115,22,.16); color: #fdba74; border: 1px solid rgba(249,115,22,.35); text-transform: uppercase;
     }
-    .card {
-      background: var(--panel); border: 1px solid var(--border);
-      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
+    .hero-bal { background: linear-gradient(155deg, #3a1a0b 0%, #161418 55%, #121216 100%); border: 1px solid rgba(249,115,22,.35); }
+    .bal-num { font-size: 2.35rem; font-weight: 800; margin: 6px 0 10px; letter-spacing: -.5px; }
+    .prog-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin: 8px 0 6px; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .25s; }
+    .addr-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      border-radius: 14px; padding: 11px 13px; margin: 12px 0; cursor: pointer;
     }
-    .hero-bal {
-      background: linear-gradient(145deg, #2a170c 0%, #141418 70%);
-      border: 1px solid rgba(249,115,22,.35);
-    }
-    .bal-num { font-size: 2.3rem; font-weight: 800; margin: 6px 0 12px; letter-spacing: -.5px; }
     .row { display: flex; gap: 10px; }
     .row > * { flex: 1; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
-    .mini {
-      background: var(--panel2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 6px; text-align: center;
-    }
+    .mini { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
     .mini strong { display: block; font-size: 1rem; }
     .mini span { font-size: .72rem; color: var(--muted); }
     label { display: block; font-size: .8rem; color: var(--muted); margin-top: 10px; }
     input, select, textarea, button {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--panel2);
-      color: var(--text); font-size: .95rem; margin-top: 6px; outline: none;
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border);
+      background: var(--panel2); color: var(--text); font-size: .95rem; margin-top: 6px; outline: none;
     }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    button { cursor: pointer; font-weight: 700; transition: opacity .15s; }
+    button { cursor: pointer; font-weight: 700; }
     button:disabled { opacity: .55; cursor: not-allowed; }
-    button.primary {
-      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
-      color: #fff; border: 0;
-    }
+    button.primary { background: linear-gradient(90deg, var(--accent-dark), var(--accent)); color: #fff; border: 0; }
+    button.light { background: #f4f4f5; color: #09090b; border: 0; }
     button.ghost { background: var(--panel2); color: var(--text); }
-    button.ok { background: var(--ok); color: #052e16; border: 0; }
     button.danger { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border);
-      border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .86rem;
-    }
+    .chip { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem; }
     .chip.active { background: #fff; color: #09090b; border-color: #fff; }
     .task-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--panel2); border: 1px solid var(--border);
-      border-radius: 14px; padding: 12px; margin-top: 10px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px;
     }
     .muted { color: var(--muted); font-size: .84rem; }
     .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); }
     .msg.ok { color: #86efac; }
     .msg.err { color: #fca5a5; }
-    .mode-switch {
-      display: flex; background: var(--panel2); border-radius: 12px;
-      padding: 4px; border: 1px solid var(--border); margin-top: 6px;
-    }
-    .mode-switch button {
-      margin: 0; border: 0; border-radius: 9px; padding: 9px;
-      background: transparent; color: var(--muted); font-weight: 700;
-    }
-    .mode-switch button.active { background: var(--panel); color: #fff; }
-    .pay-box {
-      background: #1f1610; border: 1px dashed rgba(249,115,22,.6);
-      border-radius: 12px; padding: 12px; margin: 10px 0; font-size: .86rem; line-height: 1.5;
-    }
-    .badge {
-      display: inline-block; padding: 2px 8px; border-radius: 999px;
-      font-size: .72rem; font-weight: 700; text-transform: uppercase;
-      background: rgba(255,255,255,.1); color: #e4e4e7;
-    }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(255,255,255,.1); }
     .badge.pending, .badge.waiting { background: rgba(250,204,21,.18); color: #fde047; }
-    .badge.approved { background: rgba(34,197,94,.2); color: #86efac; }
+    .badge.approved, .badge.paid { background: rgba(34,197,94,.2); color: #86efac; }
     .badge.rejected { background: rgba(239,68,68,.2); color: #fca5a5; }
+    .sheet-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,.72); display: none;
+      align-items: flex-end; justify-content: center; z-index: 50; padding: 10px;
+    }
+    .sheet-backdrop.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 540px; max-height: 88vh; overflow-y: auto;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 16px;
+    }
+    .method-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; cursor: pointer;
+    }
+    .method-card.selected { border-color: var(--accent); background: rgba(249,115,22,.1); }
+    .net-dot {
+      width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: .9rem; flex: 0 0 auto; color: #fff;
+    }
     nav.bottom {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: rgba(16,16,20,.96); backdrop-filter: blur(10px);
-      border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 6px 4px; z-index: 20;
+      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(16,16,20,.96);
+      backdrop-filter: blur(10px); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px; z-index: 20;
     }
-    nav.bottom button {
-      margin: 0; background: transparent; border: 0; color: var(--muted);
-      font-size: .74rem; padding: 8px 2px; font-weight: 600;
-    }
+    nav.bottom button { margin: 0; background: transparent; border: 0; color: var(--muted); font-size: .74rem; padding: 8px 2px; font-weight: 600; }
     nav.bottom button.active { color: var(--accent); font-weight: 800; }
     .link { color: var(--accent); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
   <div class="wrap">
-    <!-- Top Header -->
     <div class="topbar">
       <div class="brand">TASK<span>ORA</span></div>
       <div id="topRole" class="role-pill" style="display:none;">WORKER</div>
     </div>
 
-    <!-- AUTH VIEW -->
+    <!-- AUTH -->
     <div id="authView" class="card">
       <div id="registerBox">
         <h2 style="margin:0 0 6px;">Create an account</h2>
-        <p class="muted" style="margin:0 0 10px;">কাজ করে আয় করুন অথবা আপনার সোশ্যাল লিংক প্রমোট করুন।</p>
-        <label>Name on the site</label>
-        <input id="regName" placeholder="e.g. rabbi_01" autocomplete="username" />
         <label>Email</label>
-        <input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email" />
-        <label>Password (কমপক্ষে ৬ অক্ষর)</label>
-        <input id="regPass" type="password" placeholder="••••••••" autocomplete="new-password" />
-        <label>Invitation code (optional)</label>
-        <input id="regRef" placeholder="Invite code (যদি থাকে)" />
-        <button id="btnSignUp" class="primary" style="margin-top:14px;" onclick="signUp()">Create an account</button>
+        <input id="regEmail" type="email" placeholder="name@example.com" />
+        <label>Password (at least 6 characters)</label>
+        <input id="regPass" type="password" placeholder="••••••••" />
+        <button id="btnSignUp" type="button" class="primary" style="margin-top:14px;" onclick="signUp()">Create an account</button>
         <p class="muted" style="text-align:center;margin-top:12px;">
           Already have an account? <a href="#" class="link" onclick="toggleAuth(false);return false;">Sign in</a>
         </p>
       </div>
-
       <div id="loginBox" style="display:none;">
         <h2 style="margin:0 0 6px;">Sign in</h2>
-        <p class="muted" style="margin:0 0 10px;">আপনার ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
         <label>Email</label>
-        <input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="email" />
+        <input id="loginEmail" type="email" placeholder="name@example.com" />
         <label>Password</label>
-        <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" />
-        <button id="btnSignIn" class="primary" style="margin-top:14px;" onclick="signIn()">Sign in</button>
+        <input id="loginPass" type="password" placeholder="••••••••" />
+        <button id="btnSignIn" type="button" class="primary" style="margin-top:14px;" onclick="signIn()">Sign in</button>
         <p class="muted" style="text-align:center;margin-top:12px;">
           No account yet? <a href="#" class="link" onclick="toggleAuth(true);return false;">Create an account</a>
         </p>
@@ -170,19 +130,18 @@
       <div class="msg" id="authMsg"></div>
     </div>
 
-    <!-- APP VIEW -->
+    <!-- APP -->
     <div id="appView" style="display:none;">
-      <!-- HOME -->
       <section id="tab-home">
         <div class="card hero-bal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="muted">BALANCE</span>
             <span id="homeEmail" class="muted"></span>
           </div>
-          <div class="bal-num" id="balHome">৳0.00</div>
+          <div class="bal-num" id="balHome">$0.00</div>
           <div class="row">
-            <button class="primary" onclick="switchTab('tasks')">Find tasks →</button>
-            <button class="ghost" onclick="switchTab('more')">Mode / Account</button>
+            <button type="button" class="primary" onclick="switchTab('tasks')">Find tasks →</button>
+            <button type="button" class="ghost" onclick="switchTab('more')">Mode / Account</button>
           </div>
           <div class="grid3">
             <div class="mini"><strong id="stOpen">0</strong><span>Open tasks</span></div>
@@ -190,74 +149,43 @@
             <div class="mini"><strong id="stPaid">0</strong><span>Approved</span></div>
           </div>
         </div>
-
-        <!-- Advertiser / Owner Order Form -->
         <div class="card" id="advertiserCard" style="display:none;">
-          <h3 style="margin:0 0 6px;">Create Order (1000+ Tasks)</h3>
-          <div class="pay-box" id="paymentInfoBox"></div>
+          <h3 style="margin:0 0 6px;">Create Order</h3>
+          <div class="muted" id="paymentInfoBox"></div>
           <div class="row">
-            <div>
-              <label>Platform</label>
-              <select id="ordPlatform">
-                <option value="Instagram">Instagram</option>
-                <option value="YouTube">YouTube</option>
-                <option value="TikTok">TikTok</option>
-                <option value="Facebook">Facebook</option>
-                <option value="Other">Other</option>
-              </select>
-            </div>
-            <div>
-              <label>Task Type</label>
-              <input id="ordType" value="Follow" placeholder="Follow / Like / Subscribe" />
-            </div>
+            <div><label>Platform</label><select id="ordPlatform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Facebook</option></select></div>
+            <div><label>Task Type</label><input id="ordType" value="Follow" /></div>
           </div>
-          <label>Target Link</label>
-          <input id="ordUrl" placeholder="https://..." />
+          <label>Target Link</label><input id="ordUrl" placeholder="https://..." />
           <div class="row">
-            <div>
-              <label>Quantity</label>
-              <input id="ordQty" type="number" value="100" min="1" />
-            </div>
-            <div>
-              <label>Reward / task (৳)</label>
-              <input id="ordReward" type="number" step="0.01" min="0.01" value="0.50" />
-            </div>
+            <div><label>Quantity</label><input id="ordQty" type="number" value="100" min="1" /></div>
+            <div><label>Reward ($)</label><input id="ordReward" type="number" step="0.01" value="0.50" /></div>
           </div>
-          <label>bKash / Payment TrxID (পেমেন্টের পর)</label>
-          <input id="ordTrx" placeholder="যেমন: 9K4X2L..." />
-          <button id="btnOrder" class="primary" style="margin-top:12px;" onclick="createOrder()">Submit Order & Payment</button>
+          <label>TrxID</label><input id="ordTrx" placeholder="9K4X2L..." />
+          <button id="btnOrder" type="button" class="primary" style="margin-top:12px;" onclick="createOrder()">Submit Order</button>
           <div class="msg" id="ordMsg"></div>
         </div>
       </section>
 
-      <!-- TASKS -->
       <section id="tab-tasks" style="display:none;">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3 style="margin:0;">Tasks</h3>
-            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;font-size:.8rem;" onclick="loadOrders()">Refresh</button>
-          </div>
-          <div class="chips" id="platformChips">
-            <div class="chip active" onclick="setFilter('All', this)">All</div>
-            <div class="chip" onclick="setFilter('Instagram', this)">Instagram</div>
-            <div class="chip" onclick="setFilter('YouTube', this)">YouTube</div>
-            <div class="chip" onclick="setFilter('TikTok', this)">TikTok</div>
-            <div class="chip" onclick="setFilter('Facebook', this)">Facebook</div>
+            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadOrders()">Refresh</button>
           </div>
           <div id="ordersContainer"></div>
         </div>
       </section>
 
-      <!-- MY TASKS -->
       <section id="tab-mytasks" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3 style="margin:0;">My tasks</h3>
-            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;font-size:.8rem;" onclick="loadSubs()">Refresh</button>
+            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadSubs()">Refresh</button>
           </div>
           <div class="grid4">
             <div class="mini"><strong id="mtAll">0</strong><span>Total</span></div>
-            <div class="mini"><strong id="mtRev">0</strong><span>On review</span></div>
+            <div class="mini"><strong id="mtRev">0</strong><span>Review</span></div>
             <div class="mini"><strong id="mtRej">0</strong><span>Rejected</span></div>
             <div class="mini"><strong id="mtPaid">0</strong><span>Approved</span></div>
           </div>
@@ -268,55 +196,60 @@
       <!-- WALLET -->
       <section id="tab-wallet" style="display:none;">
         <div class="card hero-bal">
-          <span class="muted">WALLET BALANCE</span>
-          <div class="bal-num" id="balWallet">৳0.00</div>
-          <div class="pay-box" id="walletPayInfo"></div>
+          <span class="muted">BALANCE</span>
+          <div class="bal-num" id="balWallet">$0.00</div>
+          <div style="display:flex;justify-content:space-between;font-size:.82rem;" class="muted">
+            <span id="goalText">$0.00 of $0.10</span>
+            <span id="goalRemain">$0.10 to go</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" id="goalBar"></div></div>
 
-          <label>Network</label>
-          <select id="walletNetwork">
-            <option value="USDT_BEP20">USDT (BEP20)</option>
-            <option value="USDT_TON">USDT (TON)</option>
-            <option value="TRX">TRX (TRC20)</option>
-            <option value="GRAM">GRAM</option>
-          </select>
-
-          <label>Payout Address</label>
-          <input id="walletAddress" type="text" placeholder="আপনার ওয়ালেট অ্যাড্রেস দিন" />
-
-          <div class="row" style="margin-top:10px;">
-            <button class="primary" type="button" onclick="saveWalletAddress(false)">Save Address</button>
-            <button class="ghost" type="button" id="btnLockAddr" onclick="saveWalletAddress(true)">Lock Address</button>
+          <div class="addr-bar" role="button" tabindex="0" onclick="openAddrSheet()">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <span class="net-dot" id="activeNetDot" style="background:#16a34a;">₮</span>
+              <div style="min-width:0;">
+                <div class="muted" style="font-size:.75rem;">Payout address (<span id="activeNetLabel">USDT_BEP20</span>)</div>
+                <div id="activeAddrShort" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not set</div>
+              </div>
+            </div>
+            <span class="link" style="white-space:nowrap;">Change &gt;</span>
           </div>
 
-          <label>উত্তোলনের পরিমাণ (৳)</label>
-          <input id="payoutAmount" type="number" step="0.01" min="1" placeholder="যেমন: 50" />
-          <button class="primary" type="button" style="margin-top:12px;" onclick="requestPayout()">Request Payout</button>
+          <div class="row">
+            <button type="button" class="light" onclick="switchTab('tasks')">Find tasks →</button>
+            <button type="button" class="ghost" onclick="openWithdrawSheet()">Withdraw</button>
+          </div>
+
+          <div class="grid3">
+            <div class="mini"><strong id="stInPayout">$0.00</strong><span id="stInCount">no requests</span></div>
+            <div class="mini"><strong id="stPaidOut">$0.00</strong><span id="stPaidCount">0 payouts</span></div>
+            <div class="mini"><strong id="stEarned">$0.00</strong><span>all time</span></div>
+          </div>
           <div class="msg" id="walletMsg"></div>
         </div>
 
         <div class="card">
-          <h3 style="margin:0 0 8px;">Payout History</h3>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+            <div>
+              <h3 style="margin:0;">History</h3>
+              <div class="muted">Earnings and payouts</div>
+            </div>
+            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadWalletData()">Refresh</button>
+          </div>
+          <div class="chips" id="histFilters">
+            <div class="chip active" onclick="setHistFilter('all', this)">All</div>
+            <div class="chip" onclick="setHistFilter('earnings', this)">Earnings</div>
+            <div class="chip" onclick="setHistFilter('payouts', this)">Payouts</div>
+          </div>
           <div id="payoutHistory">Loading...</div>
         </div>
       </section>
 
-      <!-- MORE -->
       <section id="tab-more" style="display:none;">
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <div style="min-width:0;">
-              <strong id="profName" style="display:block;font-size:1.1rem;">User</strong>
-              <div class="muted" id="profEmail" style="word-break:break-all;"></div>
-            </div>
-            <button class="danger" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
-          </div>
-
-          <div style="margin-top:16px;">
-            <span class="muted">Mode (কাজের ধরন বদলান)</span>
-            <div class="mode-switch">
-              <button id="modeWorkerBtn" class="active" onclick="setMode('worker')">Worker</button>
-              <button id="modeBuyerBtn" onclick="setMode('buyer')">Advertiser</button>
-            </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div><strong id="profName">User</strong><div class="muted" id="profEmail"></div></div>
+            <button type="button" class="danger" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
           </div>
           <div class="msg" id="moreMsg"></div>
         </div>
@@ -324,454 +257,305 @@
     </div>
   </div>
 
-  <!-- Bottom Navigation -->
+  <!-- Payout Addresses Sheet -->
+  <div class="sheet-backdrop" id="addrSheet" onclick="if(event.target===this)closeSheets()">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><h3 style="margin:0;">Payout addresses</h3><div class="muted">Where your payouts go</div></div>
+        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+      </div>
+      <div id="addrList"></div>
+      <div id="addrEditor" style="display:none;margin-top:12px;" class="card">
+        <label id="editNetLabel">Network</label>
+        <input id="editAddrInput" placeholder="Enter payout address" />
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="primary" onclick="saveSheetAddress(false)">Save</button>
+          <button type="button" class="ghost" onclick="saveSheetAddress(true)">Save &amp; Lock</button>
+        </div>
+        <div class="msg" id="addrMsg"></div>
+      </div>
+      <div class="muted" style="margin-top:12px;line-height:1.5;">
+        <strong>GOOD TO KNOW</strong><br/>
+        • Each network has one address kept for your account.<br/>
+        • Until the first payout to it, you can change it if not locked.
+      </div>
+      <button type="button" class="primary" style="margin-top:14px;" onclick="closeSheets()">Done</button>
+    </div>
+  </div>
+
+  <!-- Withdraw Sheet -->
+  <div class="sheet-backdrop" id="withdrawSheet" onclick="if(event.target===this)closeSheets()">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><h3 style="margin:0;">Withdraw</h3><div class="muted" id="wdBalanceSub">Balance $0.00</div></div>
+        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+      </div>
+      <label>Amount</label>
+      <input id="wdAmount" type="number" step="0.01" placeholder="0.10" />
+      <div class="muted" id="wdMinHint"></div>
+      <div id="wdMethods"></div>
+      <div class="addr-bar" style="margin-top:12px;" onclick="openAddrSheet()">
+        <div>
+          <div class="muted" style="font-size:.75rem;">Selected address</div>
+          <div id="wdAddrPreview" style="font-weight:700;word-break:break-all;">Not set</div>
+        </div>
+        <span class="link">Change</span>
+      </div>
+      <button type="button" class="primary" style="margin-top:12px;" onclick="submitWithdrawSheet()">Continue</button>
+      <div class="msg" id="wdMsg"></div>
+    </div>
+  </div>
+
   <nav class="bottom" id="bottomNav" style="display:none;">
-    <button class="active" data-tab="home" onclick="switchTab('home')">Home</button>
-    <button data-tab="tasks" onclick="switchTab('tasks')">Tasks</button>
-    <button data-tab="mytasks" onclick="switchTab('mytasks')">My tasks</button>
-    <button data-tab="wallet" onclick="switchTab('wallet')">Wallet</button>
-    <button data-tab="more" onclick="switchTab('more')">More</button>
+    <button type="button" class="active" data-tab="home" onclick="switchTab('home')">Home</button>
+    <button type="button" data-tab="tasks" onclick="switchTab('tasks')">Tasks</button>
+    <button type="button" data-tab="mytasks" onclick="switchTab('mytasks')">My tasks</button>
+    <button type="button" data-tab="wallet" onclick="switchTab('wallet')">Wallet</button>
+    <button type="button" data-tab="more" onclick="switchTab('more')">More</button>
   </nav>
 
   <script>
-    // ======= আপনার Supabase সেটিংস =======
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-
-    // ======= এখানে আপনার বিকাশ নম্বর ও পেমেন্ট লিংক বসান =======
     const PAYMENT_INFO = {
-      bkash: "01XXXXXXXXX (Send Money / Payment)",
-      accountLink: "https://example.com/your-payment-link",
-      note: "অর্ডার দিলে পেমেন্ট করে TrxID লিখুন। Owner যাচাই করলে অর্ডার চালু থাকবে।"
+      bkash: "01XXXXXXXXX",
+      accountLink: "https://example.com",
+      note: "Submit your payment TrxID so the Owner can verify your order."
     };
 
+    const PAYOUT_META = [
+      { id: "USDT_BEP20", title: "USDT", sub: "BNB Smart Chain (BEP20)", min: 0.10, fee: 0,    icon: "₮", color: "#16a34a" },
+      { id: "USDT_TON",   title: "USDT", sub: "TON",                      min: 2.00, fee: 0.09, icon: "₮", color: "#0284c7" },
+      { id: "TRX",        title: "TRX",  sub: "Tron",                     min: 5.00, fee: 0,    icon: "◈", color: "#e11d48" },
+      { id: "GRAM",       title: "GRAM", sub: "TON",                      min: 0.10, fee: 0,    icon: "▽", color: "#2563eb" }
+    ];
+
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    let currentUser = null, currentProfile = null, allOrders = [], allSubs = [];
+    let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null, histFilter = "all";
 
-    let currentUser = null;
-    let currentProfile = null;
-    let activeFilter = "All";
-    let allOrders = [];
+    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
+    const shortAddr = a => !a ? "Not set" : (a.length > 16 ? a.slice(0,6)+"..."+a.slice(-4) : a);
 
-    // নিরাপত্তা: HTML ইনজেকশন ঠেকাতে escape ফাংশন
-    function esc(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+    function toggleAuth(isReg){ document.getElementById("registerBox").style.display=isReg?"block":"none"; document.getElementById("loginBox").style.display=isReg?"none":"block"; }
+    function switchTab(tab){
+      ["home","tasks","mytasks","wallet","more"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none");
+      document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+      if(tab==="wallet") loadWalletData();
     }
+    function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
 
-    function safeUrl(url) {
-      const u = String(url || "").trim();
-      return /^https?:\/\//i.test(u) ? u : "#";
+    async function signUp(){
+      const email=regEmail.value.trim(), password=regPass.value;
+      if(!email||password.length<6) return setMsg("authMsg","Enter a valid email and password (min 6 chars).","err");
+      const { error } = await sb.auth.signUp({ email, password });
+      setMsg("authMsg", error ? error.message : "Check your email for the verification link.", error ? "err" : "ok");
     }
-
-    function setMsg(id, text, type = "") {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = "msg" + (type ? " " + type : "");
-      el.textContent = text;
+    async function signIn(){
+      const email=loginEmail.value.trim(), password=loginPass.value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if(error) return setMsg("authMsg", error.message, "err");
+      if(!data.user.email_confirmed_at){ await sb.auth.signOut(); return setMsg("authMsg","Please verify your email first.","err"); }
+      await bootApp();
     }
+    async function signOut(){ await sb.auth.signOut(); location.reload(); }
 
-    function toggleAuth(isReg) {
-      document.getElementById("registerBox").style.display = isReg ? "block" : "none";
-      document.getElementById("loginBox").style.display = isReg ? "none" : "block";
-      setMsg("authMsg", "");
-    }
-
-    function switchTab(tab) {
-      ["home", "tasks", "mytasks", "wallet", "more"].forEach(t => {
-        document.getElementById("tab-" + t).style.display = (t === tab) ? "block" : "none";
-      });
-      document.querySelectorAll("nav.bottom button").forEach(b => {
-        b.classList.toggle("active", b.dataset.tab === tab);
-      });
-      if (tab === "wallet") loadWalletData();
-    }
-
-    function renderPaymentInfo() {
-      const link = safeUrl(PAYMENT_INFO.accountLink);
-      document.getElementById("paymentInfoBox").innerHTML = `
-        <strong>Owner Payment:</strong> bKash: ${esc(PAYMENT_INFO.bkash)}<br/>
-        Link: <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="link">Open Payment Link</a><br/>
-        <span class="muted">${esc(PAYMENT_INFO.note)}</span>
-      `;
-      document.getElementById("walletPayInfo").innerHTML =
-        `<strong>Payouts:</strong> ${esc(PAYMENT_INFO.note)}`;
-    }
-
-    async function signUp() {
-      const email = document.getElementById("regEmail").value.trim();
-      const password = document.getElementById("regPass").value;
-      if (!email || password.length < 6) {
-        return setMsg("authMsg", "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।", "err");
-      }
-
-      const btn = document.getElementById("btnSignUp");
-      btn.disabled = true;
-      setMsg("authMsg", "অ্যাকাউন্ট তৈরি হচ্ছে...");
-
-      try {
-        const { data, error } = await sb.auth.signUp({ email, password });
-        if (error) return setMsg("authMsg", error.message, "err");
-
-        if (data.user) {
-          await sb.from("profiles").upsert({
-            id: data.user.id,
-            email,
-            role: "worker",
-            balance: 0
-          });
-        }
-        setMsg("authMsg", "ইমেইলে ভেরিফিকেশন লিংক পাঠানো হয়েছে। Gmail (Inbox/Spam) কনফার্ম করে Sign in করুন।", "ok");
-      } catch (e) {
-        setMsg("authMsg", "সমস্যা হয়েছে: " + e.message, "err");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function signIn() {
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPass").value;
-      if (!email || !password) {
-        return setMsg("authMsg", "ইমেইল এবং পাসওয়ার্ড দিন।", "err");
-      }
-
-      const btn = document.getElementById("btnSignIn");
-      btn.disabled = true;
-      setMsg("authMsg", "লগইন হচ্ছে...");
-
-      try {
-        const { data, error } = await sb.auth.signInWithPassword({ email, password });
-        if (error) return setMsg("authMsg", error.message, "err");
-
-        if (!data.user.email_confirmed_at) {
-          await sb.auth.signOut();
-          return setMsg("authMsg", "আগে আপনার ইমেইল ভেরিফাই করুন।", "err");
-        }
-        await bootApp();
-      } catch (e) {
-        setMsg("authMsg", "সমস্যা হয়েছে: " + e.message, "err");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    async function signOut() {
-      await sb.auth.signOut();
-      location.reload();
-    }
-
-    async function setMode(role) {
-      if (!currentUser || !currentProfile) return;
-      if (currentProfile.role === "owner") {
-        return setMsg("moreMsg", "আপনার রোল Owner — এটি পরিবর্তন করা হয়নি।", "ok");
-      }
-      setMsg("moreMsg", "আপডেট হচ্ছে...");
-      const { error } = await sb.from("profiles").update({ role }).eq("id", currentUser.id);
-      if (error) return setMsg("moreMsg", error.message, "err");
-      currentProfile.role = role;
-      applyRoleUI();
-      setMsg("moreMsg", "মোড আপডেট হয়েছে।", "ok");
-    }
-
-    function applyRoleUI() {
-      const r = (currentProfile && currentProfile.role) || "worker";
-      const topRole = document.getElementById("topRole");
-      topRole.style.display = "inline-block";
-      topRole.textContent = r.toUpperCase();
-
-      const showAdv = r === "buyer" || r === "owner";
-      document.getElementById("advertiserCard").style.display = showAdv ? "block" : "none";
-      document.getElementById("modeWorkerBtn").classList.toggle("active", r === "worker");
-      document.getElementById("modeBuyerBtn").classList.toggle("active", r !== "worker");
-      renderOrders();
-    }
-
-    async function bootApp() {
-      const { data: { user } } = await sb.auth.getUser();
-      if (!user) return;
+    async function bootApp(){
+      const { data:{ user } } = await sb.auth.getUser();
+      if(!user) return;
       currentUser = user;
+      const { data: p } = await sb.from("profiles").select("*").eq("id", user.id).single();
+      currentProfile = p || { email: user.email, role: "worker", balance: 0 };
 
-      let { data: profile } = await sb.from("profiles").select("*").eq("id", user.id).single();
-      if (!profile) {
-        const { data: created } = await sb.from("profiles")
-          .insert({ id: user.id, email: user.email, role: "worker", balance: 0 })
-          .select()
-          .single();
-        profile = created || { id: user.id, email: user.email, role: "worker", balance: 0 };
-      }
-      currentProfile = profile;
+      authView.style.display="none"; appView.style.display="block"; bottomNav.style.display="grid";
+      topRole.style.display="inline-block"; topRole.textContent=(currentProfile.role||"worker").toUpperCase();
+      advertiserCard.style.display=(currentProfile.role==="owner"||currentProfile.role==="buyer")?"block":"none";
+      paymentInfoBox.textContent=`bKash: ${PAYMENT_INFO.bkash} — ${PAYMENT_INFO.note}`;
 
-      document.getElementById("authView").style.display = "none";
-      document.getElementById("appView").style.display = "block";
-      document.getElementById("bottomNav").style.display = "grid";
+      const bal = Number(currentProfile.balance||0);
+      homeEmail.textContent = currentProfile.email || user.email;
+      profEmail.textContent = currentProfile.email || user.email;
+      profName.textContent = (currentProfile.email||user.email).split("@")[0];
+      balHome.textContent = `$${bal.toFixed(2)}`;
+      balWallet.textContent = `$${bal.toFixed(4)}`;
+      wdBalanceSub.textContent = `Balance $${bal.toFixed(2)}`;
 
-      const email = profile.email || user.email || "";
-      document.getElementById("homeEmail").textContent = email;
-      document.getElementById("profEmail").textContent = email;
-      document.getElementById("profName").textContent = email.split("@")[0] || "User";
+      const minGoal = 0.10;
+      const pct = Math.min(100, (bal/minGoal)*100);
+      goalBar.style.width = `${pct}%`;
+      goalText.textContent = `$${bal.toFixed(2)} of $${minGoal.toFixed(2)}`;
+      goalRemain.textContent = `$${Math.max(0, minGoal-bal).toFixed(2)} to go`;
 
-      const bal = Number(profile.balance || 0).toFixed(2);
-      document.getElementById("balHome").textContent = "৳" + bal;
-      document.getElementById("balWallet").textContent = "৳" + bal;
-
-      renderPaymentInfo();
-      applyRoleUI();
       await Promise.all([loadOrders(), loadSubs(), loadWalletData()]);
     }
 
-    async function createOrder() {
-      if (!currentUser) return;
-      const platform = document.getElementById("ordPlatform").value;
-      const taskType = document.getElementById("ordType").value.trim() || "Task";
-      const targetUrl = document.getElementById("ordUrl").value.trim();
-      const totalQty = parseInt(document.getElementById("ordQty").value, 10);
-      const reward = parseFloat(document.getElementById("ordReward").value);
-      const trx = document.getElementById("ordTrx").value.trim();
-
-      if (!/^https?:\/\//i.test(targetUrl)) {
-        return setMsg("ordMsg", "সঠিক লিংক দিন (https:// দিয়ে শুরু)।", "err");
-      }
-      if (!totalQty || totalQty < 1 || !reward || reward <= 0) {
-        return setMsg("ordMsg", "সঠিক সংখ্যা ও রিওয়ার্ড দিন।", "err");
-      }
-
-      const btn = document.getElementById("btnOrder");
-      btn.disabled = true;
-      setMsg("ordMsg", "অর্ডার তৈরি হচ্ছে...");
-
-      try {
-        const { error } = await sb.from("orders").insert({
-          buyer_id: currentUser.id,
-          platform,
-          task_type: trx ? `${taskType} (Trx: ${trx})` : taskType,
-          target_url: targetUrl,
-          total_qty: totalQty,
-          remaining_qty: totalQty,
-          reward_per_task: reward,
-          status: "open"
-        });
-        if (error) return setMsg("ordMsg", error.message, "err");
-
-        setMsg("ordMsg", "অর্ডার সফলভাবে পোস্ট হয়েছে!", "ok");
-        document.getElementById("ordUrl").value = "";
-        document.getElementById("ordTrx").value = "";
-        await loadOrders();
-      } catch (e) {
-        setMsg("ordMsg", e.message, "err");
-      } finally {
-        btn.disabled = false;
-      }
-    }
-
-    function setFilter(platform, el) {
-      activeFilter = platform;
-      document.querySelectorAll("#platformChips .chip").forEach(c => c.classList.remove("active"));
-      el.classList.add("active");
-      renderOrders();
-    }
-
-    async function loadOrders() {
-      const { data, error } = await sb
-        .from("orders")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) {
-        document.getElementById("ordersContainer").innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
-        return;
-      }
-      allOrders = data || [];
-      document.getElementById("stOpen").textContent = allOrders.length;
-      renderOrders();
-    }
-
-    function renderOrders() {
-      const list = activeFilter === "All"
-        ? allOrders
-        : allOrders.filter(o => (o.platform || "").toLowerCase() === activeFilter.toLowerCase());
-      const box = document.getElementById("ordersContainer");
-      if (!list.length) {
-        box.innerHTML = "<p class='muted' style='margin-top:12px;'>এই ক্যাটাগরিতে এখনো কোনো কাজ নেই।</p>";
-        return;
-      }
-      box.innerHTML = list.map(o => `
-        <div class="task-item">
-          <div style="min-width:0;">
-            <strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}
-            <div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left · <a href="${esc(safeUrl(o.target_url))}" target="_blank" rel="noopener noreferrer" class="link">Open</a></div>
-          </div>
-          <div style="text-align:right;min-width:96px;">
-            <div style="color:#22c55e;font-weight:800;">৳${Number(o.reward_per_task || 0).toFixed(2)}</div>
-            ${currentProfile && currentProfile.role === "worker"
-              ? `<button class="primary" style="padding:7px 10px;font-size:.8rem;margin-top:6px;" onclick="submitProof('${esc(o.id)}')">Submit</button>`
-              : ""}
-          </div>
-        </div>
-      `).join("");
-    }
-
-    async function submitProof(orderId) {
-      const proofText = prompt("কাজের প্রমাণ লিখুন (আপনার Username / লিংক / নোট):");
-      if (!proofText || !proofText.trim()) return;
-
-      const { error } = await sb.from("submissions").insert({
-        order_id: orderId,
-        worker_id: currentUser.id,
-        proof_text: proofText.trim(),
-        status: "pending"
+    async function createOrder(){
+      const target_url=ordUrl.value.trim(), total_qty=parseInt(ordQty.value,10), reward_per_task=parseFloat(ordReward.value);
+      const { error } = await sb.from("orders").insert({
+        buyer_id:currentUser.id, platform:ordPlatform.value, task_type:ordType.value.trim()||"Task",
+        target_url, total_qty, remaining_qty:total_qty, reward_per_task, status:"open"
       });
-      if (error) return alert("এরর: " + error.message);
-
-      await loadSubs();
-      switchTab("mytasks");
+      setMsg("ordMsg", error?error.message:"Order posted.", error?"err":"ok");
+      if(!error) loadOrders();
     }
 
-    async function loadSubs() {
-      const { data, error } = await sb
-        .from("submissions")
-        .select("*")
-        .order("created_at", { ascending: false });
-      if (error) {
-        document.getElementById("subsContainer").innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
-        return;
-      }
-      const subs = data || [];
-      const pending = subs.filter(s => s.status === "pending").length;
-      const approved = subs.filter(s => s.status === "approved").length;
-      const rejected = subs.filter(s => s.status === "rejected").length;
+    async function loadOrders(){
+      const { data, error } = await sb.from("orders").select("*").order("created_at",{ascending:false});
+      if(error){ ordersContainer.innerHTML=`<p class="msg err">${esc(error.message)}</p>`; return; }
+      allOrders = data || []; stOpen.textContent = allOrders.length;
+      ordersContainer.innerHTML = allOrders.map(o=>`<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div><button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button></div>`).join("");
+    }
 
-      document.getElementById("stReview").textContent = pending;
-      document.getElementById("stPaid").textContent = approved;
-      document.getElementById("mtAll").textContent = subs.length;
-      document.getElementById("mtRev").textContent = pending;
-      document.getElementById("mtRej").textContent = rejected;
-      document.getElementById("mtPaid").textContent = approved;
+    async function submitProof(orderId){
+      const proof_text = prompt("Enter proof (username / link / note):");
+      if(!proof_text) return;
+      const { error } = await sb.from("submissions").insert({ order_id:orderId, worker_id:currentUser.id, proof_text, status:"pending" });
+      if(error) alert(error.message); else { await loadSubs(); switchTab("mytasks"); }
+    }
 
-      const box = document.getElementById("subsContainer");
-      if (!subs.length) {
-        box.innerHTML = "<p class='muted' style='margin-top:12px;'>এখনো কোনো সাবমিশন নেই।</p>";
-        return;
-      }
-      box.innerHTML = subs.map(s => {
-        const st = (s.status || "pending").toLowerCase();
-        return `
-          <div class="task-item">
+    async function loadSubs(){
+      const { data, error } = await sb.from("submissions").select("*").order("created_at",{ascending:false});
+      if(error){ subsContainer.innerHTML=`<p class="msg err">${esc(error.message)}</p>`; return; }
+      allSubs = data || [];
+      const pending = allSubs.filter(s=>s.status==="pending").length;
+      const approved = allSubs.filter(s=>s.status==="approved").length;
+      const rejected = allSubs.filter(s=>s.status==="rejected").length;
+      stReview.textContent=pending; stPaid.textContent=approved;
+      mtAll.textContent=allSubs.length; mtRev.textContent=pending; mtRej.textContent=rejected; mtPaid.textContent=approved;
+      subsContainer.innerHTML = allSubs.map(s=>`<div class="task-item"><div><span class="badge ${esc(s.status)}">${esc(s.status)}</span><div>${esc(s.proof_text)}</div></div></div>`).join("");
+    }
+
+    async function loadWalletData(){
+      if(!currentUser) return;
+      const { data: addrs, error: aErr } = await sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id);
+      if(aErr) setMsg("walletMsg", aErr.message, "err"); else setMsg("walletMsg", "", "");
+      walletAddrMap = {}; (addrs||[]).forEach(r=>walletAddrMap[r.network]=r);
+
+      const { data: reqs, error: rErr } = await sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
+      walletReqs = reqs || [];
+
+      const waitingSum = walletReqs.filter(r=>r.status==="waiting"||r.status==="pending").reduce((a,b)=>a+Number(b.amount||0),0);
+      const paidReqs = walletReqs.filter(r=>r.status==="approved"||r.status==="paid");
+      const paidSum = paidReqs.reduce((a,b)=>a+Number(b.amount||0),0);
+      const earnedSum = allSubs.filter(s=>s.status==="approved").reduce((a,b)=>a+Number(b.reward||0),0) || Number(currentProfile?.balance||0);
+
+      stInPayout.textContent=`$${waitingSum.toFixed(2)}`;
+      stInCount.textContent=waitingSum>0?"pending":"no requests";
+      stPaidOut.textContent=`$${paidSum.toFixed(2)}`;
+      stPaidCount.textContent=`${paidReqs.length} payouts`;
+      stEarned.textContent=`$${earnedSum.toFixed(2)}`;
+
+      syncWalletLabels();
+      renderHistory(rErr?.message);
+    }
+
+    function syncWalletLabels(){
+      const meta = PAYOUT_META.find(m=>m.id===selectedNet) || PAYOUT_META[0];
+      const cur = walletAddrMap[selectedNet];
+      activeNetLabel.textContent = selectedNet;
+      activeNetDot.textContent = meta.icon;
+      activeNetDot.style.background = meta.color;
+      activeAddrShort.textContent = shortAddr(cur?.address);
+      wdAddrPreview.textContent = cur?.address || "Not set";
+    }
+
+    function openAddrSheet(){
+      closeSheets();
+      addrEditor.style.display="none";
+      setMsg("addrMsg","","");
+      addrList.innerHTML = PAYOUT_META.map(m=>{
+        const row = walletAddrMap[m.id];
+        const locked = Boolean(row?.locked);
+        return `<div class="method-card">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span class="net-dot" style="background:${m.color};">${m.icon}</span>
             <div style="min-width:0;">
-              <span class="badge ${esc(st)}">${esc(s.status)}</span>
-              <div style="margin-top:6px;word-break:break-word;">${esc(s.proof_text)}</div>
-            </div>
-            <div class="muted" style="text-align:right;white-space:nowrap;font-size:.75rem;">
-              ${s.created_at ? new Date(s.created_at).toLocaleDateString() : ""}
+              <strong>${m.title}</strong> <span class="muted">${m.sub}</span>
+              <div class="muted" style="word-break:break-all;">${row?.address ? esc(row.address) : "Not set"}</div>
             </div>
           </div>
-        `;
+          <button type="button" class="ghost" style="width:auto;margin:0;padding:8px 12px;" ${locked?"disabled":""} onclick="startEditAddr('${m.id}')">${locked?"Locked":(row?.address?"Change":"Add")}</button>
+        </div>`;
       }).join("");
+      addrSheet.classList.add("open");
     }
 
-    const PAYOUT_NETWORKS = ["USDT_BEP20", "USDT_TON", "TRX", "GRAM"];
-    let walletAddrMap = {};
-
-    async function loadWalletData() {
-      if (!currentUser) return;
-      const netEl = document.getElementById("walletNetwork");
-      const histEl = document.getElementById("payoutHistory");
-      if (!netEl || !histEl) return;
-
-      const { data: addrs } = await sb
-        .from("payout_addresses")
-        .select("network, address, locked")
-        .eq("user_id", currentUser.id);
-
-      walletAddrMap = {};
-      (addrs || []).forEach(r => { walletAddrMap[r.network] = r; });
-      syncWalletForm();
-
-      const { data: reqs, error } = await sb
-        .from("payout_requests")
-        .select("id, network, address, amount, status, created_at")
-        .eq("user_id", currentUser.id)
-        .order("created_at", { ascending: false });
-
-      if (error) {
-        histEl.innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
-        return;
-      }
-      if (!reqs || !reqs.length) {
-        histEl.innerHTML = `<p class="muted">এখনো কোনো Payout Request নেই।</p>`;
-        return;
-      }
-      histEl.innerHTML = reqs.map(r => `
-        <div class="task-item">
-          <div>
-            <strong>${esc(r.network)}</strong> — ৳${Number(r.amount || 0).toFixed(2)}
-            <div class="muted" style="word-break:break-all;">${esc(r.address)}</div>
-          </div>
-          <span class="badge ${esc((r.status || "waiting").toLowerCase())}">${esc(r.status)}</span>
-        </div>
-      `).join("");
+    function startEditAddr(net){
+      editingNet = net;
+      editNetLabel.textContent = `${net} Address`;
+      editAddrInput.value = walletAddrMap[net]?.address || "";
+      setMsg("addrMsg","","");
+      addrEditor.style.display = "block";
     }
 
-    function syncWalletForm() {
-      const netEl = document.getElementById("walletNetwork");
-      const addrEl = document.getElementById("walletAddress");
-      const lockBtn = document.getElementById("btnLockAddr");
-      if (!netEl || !addrEl) return;
-
-      const cur = walletAddrMap[netEl.value];
-      addrEl.value = cur?.address || "";
-      const locked = Boolean(cur?.locked);
-      addrEl.disabled = locked;
-      if (lockBtn) lockBtn.disabled = locked || !addrEl.value.trim();
-    }
-
-    async function saveWalletAddress(lockAfter = false) {
-      if (!currentUser) return;
-      const net = document.getElementById("walletNetwork").value;
-      const address = document.getElementById("walletAddress").value.trim();
-      if (!address) return setMsg("walletMsg", "সঠিক ওয়ালেট অ্যাড্রেস দিন।", "err");
-
+    async function saveSheetAddress(lockAfter){
+      const address = editAddrInput.value.trim();
+      if(!editingNet || !address) return setMsg("addrMsg","Enter a valid payout address.","err");
       const { error } = await sb.from("payout_addresses").upsert({
-        user_id: currentUser.id,
-        network: net,
-        address,
-        locked: lockAfter,
-        updated_at: new Date().toISOString()
-      }, { onConflict: "user_id,network" });
-
-      if (error) return setMsg("walletMsg", error.message, "err");
-      setMsg("walletMsg", lockAfter ? "অ্যাড্রেস লক করা হয়েছে।" : "অ্যাড্রেস সেভ হয়েছে।", "ok");
+        user_id:currentUser.id, network:editingNet, address, locked:lockAfter, updated_at:new Date().toISOString()
+      },{ onConflict:"user_id,network" });
+      if(error) return setMsg("addrMsg", error.message, "err");
+      selectedNet = editingNet;
       await loadWalletData();
+      openAddrSheet();
     }
 
-    async function requestPayout() {
-      if (!currentUser) return;
-      const net = document.getElementById("walletNetwork").value;
-      const address = document.getElementById("walletAddress").value.trim();
-      const amount = parseFloat(document.getElementById("payoutAmount").value);
-      if (!address || !amount || amount <= 0) {
-        return setMsg("walletMsg", "সঠিক অ্যাড্রেস এবং পরিমাণ দিন।", "err");
-      }
+    function openWithdrawSheet(){
+      closeSheets();
+      setMsg("wdMsg","","");
+      renderWithdrawMethods();
+      withdrawSheet.classList.add("open");
+    }
+
+    function renderWithdrawMethods(){
+      const meta = PAYOUT_META.find(m=>m.id===selectedNet) || PAYOUT_META[0];
+      wdMinHint.textContent = `From $${meta.min.toFixed(2)} · ${meta.fee ? `Fee $${meta.fee.toFixed(2)}` : "no fee"}`;
+      wdMethods.innerHTML = PAYOUT_META.map(m=>`
+        <div class="method-card ${m.id===selectedNet?"selected":""}" onclick="selectedNet='${m.id}';renderWithdrawMethods();syncWalletLabels();">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="net-dot" style="background:${m.color};">${m.icon}</span>
+            <div><strong>${m.title}</strong> <span class="muted">${m.sub}</span><div class="muted">from $${m.min.toFixed(2)} · ${m.fee ? `Fee $${m.fee.toFixed(2)}` : "no fee"}</div></div>
+          </div>
+          <span>${m.id===selectedNet?"✓":""}</span>
+        </div>`).join("");
+    }
+
+    async function submitWithdrawSheet(){
+      const meta = PAYOUT_META.find(m=>m.id===selectedNet) || PAYOUT_META[0];
+      const amount = parseFloat(wdAmount.value);
+      const address = walletAddrMap[selectedNet]?.address;
+      if(!address) return setMsg("wdMsg","Add a payout address for this network first.","err");
+      if(!amount || amount < meta.min) return setMsg("wdMsg",`Minimum withdrawal is $${meta.min.toFixed(2)}.`,"err");
 
       const { error } = await sb.from("payout_requests").insert({
-        user_id: currentUser.id,
-        network: net,
-        address,
-        amount,
-        status: "waiting"
+        user_id:currentUser.id, network:selectedNet, address, amount, status:"waiting"
       });
-
-      if (error) return setMsg("walletMsg", error.message, "err");
-      document.getElementById("payoutAmount").value = "";
-      setMsg("walletMsg", "Payout request জমা হয়েছে।", "ok");
+      if(error) return setMsg("wdMsg", error.message, "err");
+      wdAmount.value = "";
       await loadWalletData();
+      closeSheets();
+      setMsg("walletMsg","Payout request submitted.","ok");
     }
 
-    document.addEventListener("change", (e) => {
-      if (e.target && e.target.id === "walletNetwork") syncWalletForm();
-    });
+    function setHistFilter(f, el){
+      histFilter = f;
+      document.querySelectorAll("#histFilters .chip").forEach(c=>c.classList.remove("active"));
+      el.classList.add("active");
+      renderHistory();
+    }
+
+    function renderHistory(errMsg){
+      if(errMsg){ payoutHistory.innerHTML=`<p class="msg err">${esc(errMsg)}</p>`; return; }
+      let rows = [];
+      if(histFilter==="payouts" || histFilter==="all"){
+        rows = rows.concat(walletReqs.map(r=>({ kind:"payout", title:`Withdrawal · ${r.network}`, sub:r.address, amt:`-$${Number(r.amount||0).toFixed(2)}`, st:r.status||"waiting" })));
+      }
+      if(histFilter==="earnings" || histFilter==="all"){
+        rows = rows.concat(allSubs.map(s=>({ kind:"earning", title:"Task submission", sub:s.proof_text, amt:s.status==="approved"?"+approved":"review", st:s.status||"pending" })));
+      }
+      payoutHistory.innerHTML = rows.length ? rows.map(x=>`<div class="task-item"><div style="min-width:0;"><strong>${esc(x.title)}</strong><div class="muted" style="word-break:break-all;">${esc(x.sub)}</div></div><div style="text-align:right;"><div>${esc(x.amt)}</div><span class="badge ${esc(x.st.toLowerCase())}">${esc(x.st)}</span></div></div>`).join("") : `<p class="muted">No records yet.</p>`;
+    }
 
     bootApp();
   </script>
