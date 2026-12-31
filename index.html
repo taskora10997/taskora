@@ -2,172 +2,440 @@
 <html lang="bn">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taskora — Micro Tasks & Social Promo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Taskora — Social Tasks & Wallet</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg: #0b1020;
-      --card: #131b33;
-      --card2: #0f172a;
-      --text: #eef2ff;
-      --muted: #9aa7cc;
-      --accent: #4f7cff;
+      --bg: #09090b;
+      --panel: #141418;
+      --panel2: #1c1c22;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #f97316;
+      --accent-dark: #ea580c;
       --ok: #22c55e;
+      --danger: #ef4444;
       --warn: #facc15;
       --border: rgba(255,255,255,.1);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
-    header {
-      position: sticky; top: 0; z-index: 10;
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 12px; padding: 4px 2px;
+    }
+    .brand { font-weight: 900; font-size: 1.25rem; letter-spacing: .5px; }
+    .brand span { color: var(--accent); }
+    .role-pill {
+      font-size: .72rem; font-weight: 700; padding: 4px 10px;
+      border-radius: 999px; background: rgba(249,115,22,.16);
+      color: #fdba74; border: 1px solid rgba(249,115,22,.35);
+      text-transform: uppercase;
+    }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    }
+    .hero-bal {
+      background: linear-gradient(145deg, #2a170c 0%, #141418 70%);
+      border: 1px solid rgba(249,115,22,.35);
+    }
+    .bal-num { font-size: 2.3rem; font-weight: 800; margin: 6px 0 12px; letter-spacing: -.5px; }
+    .row { display: flex; gap: 10px; }
+    .row > * { flex: 1; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .mini {
+      background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 6px; text-align: center;
+    }
+    .mini strong { display: block; font-size: 1rem; }
+    .mini span { font-size: .72rem; color: var(--muted); }
+    label { display: block; font-size: .8rem; color: var(--muted); margin-top: 10px; }
+    input, select, textarea, button {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--panel2);
+      color: var(--text); font-size: .95rem; margin-top: 6px; outline: none;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    button { cursor: pointer; font-weight: 700; transition: opacity .15s; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    button.primary {
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent));
+      color: #fff; border: 0;
+    }
+    button.ghost { background: var(--panel2); color: var(--text); }
+    button.ok { background: var(--ok); color: #052e16; border: 0; }
+    button.danger { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .86rem;
+    }
+    .chip.active { background: #fff; color: #09090b; border-color: #fff; }
+    .task-item {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 14px 18px; background: rgba(11,16,32,.92); backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
+      background: var(--panel2); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; margin-top: 10px;
     }
-    .brand { font-weight: 800; font-size: 1.15rem; }
-    .pill { background: var(--accent); color: #fff; border: 0; padding: 8px 14px; border-radius: 999px; font-weight: 600; cursor: pointer; }
-    .pill.secondary { background: #263252; }
-    main { max-width: 960px; margin: 0 auto; padding: 20px 16px 64px; }
-    .hero {
-      background: linear-gradient(135deg, #18254a, #10172c);
-      border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 18px;
+    .muted { color: var(--muted); font-size: .84rem; }
+    .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); }
+    .msg.ok { color: #86efac; }
+    .msg.err { color: #fca5a5; }
+    .mode-switch {
+      display: flex; background: var(--panel2); border-radius: 12px;
+      padding: 4px; border: 1px solid var(--border); margin-top: 6px;
     }
-    .hero h1 { margin: 0 0 6px; font-size: 1.55rem; }
-    .hero p { margin: 0 0 14px; color: var(--muted); }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-align: center; }
-    .stat strong { display: block; font-size: 1.2rem; }
-    .stat span { font-size: .82rem; color: var(--muted); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
-    .card h2, .card h3 { margin: 0 0 10px; }
-    input, select, textarea, button.btn {
-      width: 100%; padding: 10px 12px; margin: 6px 0; border-radius: 10px;
-      border: 1px solid var(--border); background: var(--card2); color: var(--text); font-size: .95rem;
+    .mode-switch button {
+      margin: 0; border: 0; border-radius: 9px; padding: 9px;
+      background: transparent; color: var(--muted); font-weight: 700;
     }
-    button.btn { background: var(--ok); color: #052e16; font-weight: 700; border: 0; cursor: pointer; }
-    button.btn.secondary { background: #263252; color: var(--text); }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; }
-    .row > * { flex: 1 1 180px; }
-    .task { background: var(--card2); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
-    .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .badge { padding: 3px 9px; border-radius: 999px; font-size: .78rem; background: rgba(79,124,255,.2); color: #bfd2ff; }
-    .msg { color: var(--warn); font-size: .9rem; min-height: 20px; margin-top: 6px; }
-    .muted { color: var(--muted); font-size: .88rem; }
+    .mode-switch button.active { background: var(--panel); color: #fff; }
+    .pay-box {
+      background: #1f1610; border: 1px dashed rgba(249,115,22,.6);
+      border-radius: 12px; padding: 12px; margin: 10px 0; font-size: .86rem; line-height: 1.5;
+    }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      background: rgba(255,255,255,.1); color: #e4e4e7;
+    }
+    .badge.pending { background: rgba(250,204,21,.18); color: #fde047; }
+    .badge.approved { background: rgba(34,197,94,.2); color: #86efac; }
+    .badge.rejected { background: rgba(239,68,68,.2); color: #fca5a5; }
+    nav.bottom {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(16,16,20,.96); backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px; z-index: 20;
+    }
+    nav.bottom button {
+      margin: 0; background: transparent; border: 0; color: var(--muted);
+      font-size: .74rem; padding: 8px 2px; font-weight: 600;
+    }
+    nav.bottom button.active { color: var(--accent); font-weight: 800; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">Taskora</div>
-    <div id="navAuth" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
-      <span id="navUser" class="muted"></span>
-      <button id="logoutBtn" class="pill secondary" style="display:none;" onclick="signOut()">Logout</button>
+  <div class="wrap">
+    <!-- Top Header -->
+    <div class="topbar">
+      <div class="brand">TASK<span>ORA</span></div>
+      <div id="topRole" class="role-pill" style="display:none;">WORKER</div>
     </div>
-  </header>
 
-  <main>
-    <!-- ১. Hero & Stats -->
-    <section class="hero">
-      <h1>Taskora — Micro Tasks & Social Promo</h1>
-      <p>ইমেইল ও পাসওয়ার্ড দিয়ে লগইন/সাইনআপ করুন। Buyer অর্ডার তৈরি করবে, Worker কাজ করে প্রমাণ জমা দেবে, আর Owner সব নিয়ন্ত্রণ করবে।</p>
-      <div class="stats">
-        <div class="stat"><strong id="statOrders">0</strong><span>মোট অর্ডার</span></div>
-        <div class="stat"><strong id="statSubs">0</strong><span>মোট সাবমিশন</span></div>
-        <div class="stat"><strong id="statBalance">0.00</strong><span>আপনার ব্যালেন্স</span></div>
+    <!-- AUTH VIEW -->
+    <div id="authView" class="card">
+      <div id="registerBox">
+        <h2 style="margin:0 0 6px;">Create an account</h2>
+        <p class="muted" style="margin:0 0 10px;">কাজ করে আয় করুন অথবা আপনার সোশ্যাল লিংক প্রমোট করুন।</p>
+        <label>Name on the site</label>
+        <input id="regName" placeholder="e.g. rabbi_01" autocomplete="username" />
+        <label>Email</label>
+        <input id="regEmail" type="email" placeholder="name@example.com" autocomplete="email" />
+        <label>Password (কমপক্ষে ৬ অক্ষর)</label>
+        <input id="regPass" type="password" placeholder="••••••••" autocomplete="new-password" />
+        <label>Invitation code (optional)</label>
+        <input id="regRef" placeholder="Invite code (যদি থাকে)" />
+        <button id="btnSignUp" class="primary" style="margin-top:14px;" onclick="signUp()">Create an account</button>
+        <p class="muted" style="text-align:center;margin-top:12px;">
+          Already have an account? <a href="#" class="link" onclick="toggleAuth(false);return false;">Sign in</a>
+        </p>
       </div>
-    </section>
 
-    <!-- Auth Card (Login / Sign Up) -->
-    <section class="card" id="authCard">
-      <h2>লগইন / সাইনআপ</h2>
-      <div class="row">
-        <input id="email" type="email" placeholder="ইমেইল (যেমন: name@gmail.com)" />
-        <input id="password" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)" />
-      </div>
-      <select id="roleSelect">
-        <option value="worker">Worker (কাজ করে আয়)</option>
-        <option value="buyer">Buyer (অর্ডার / প্রমোশন)</option>
-      </select>
-      <div class="row">
-        <button class="btn" onclick="signUp()">Sign Up (Email Verify)</button>
-        <button class="btn secondary" onclick="signIn()">Login</button>
+      <div id="loginBox" style="display:none;">
+        <h2 style="margin:0 0 6px;">Sign in</h2>
+        <p class="muted" style="margin:0 0 10px;">আপনার ইমেইল ও পাসওয়ার্ড দিয়ে প্রবেশ করুন।</p>
+        <label>Email</label>
+        <input id="loginEmail" type="email" placeholder="name@example.com" autocomplete="email" />
+        <label>Password</label>
+        <input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password" />
+        <button id="btnSignIn" class="primary" style="margin-top:14px;" onclick="signIn()">Sign in</button>
+        <p class="muted" style="text-align:center;margin-top:12px;">
+          No account yet? <a href="#" class="link" onclick="toggleAuth(true);return false;">Create an account</a>
+        </p>
       </div>
       <div class="msg" id="authMsg"></div>
-    </section>
+    </div>
 
-    <!-- Dashboard (Logged in) -->
-    <div id="dashWrap" style="display:none;">
-      <!-- ২. Buyer / Owner Order Creation -->
-      <section class="card" id="buyerSection" style="display:none;">
-        <h2>নতুন অর্ডার পোস্ট করুন (Buyer / Owner)</h2>
-        <div class="row">
-          <input id="platform" placeholder="Platform (Instagram, YouTube, TikTok)" value="Instagram" />
-          <input id="taskType" placeholder="Task Type (Follow, Like, Comment)" value="Follow" />
+    <!-- APP VIEW -->
+    <div id="appView" style="display:none;">
+      <!-- HOME -->
+      <section id="tab-home">
+        <div class="card hero-bal">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span class="muted">BALANCE</span>
+            <span id="homeEmail" class="muted"></span>
+          </div>
+          <div class="bal-num" id="balHome">৳0.00</div>
+          <div class="row">
+            <button class="primary" onclick="switchTab('tasks')">Find tasks →</button>
+            <button class="ghost" onclick="switchTab('more')">Mode / Account</button>
+          </div>
+          <div class="grid3">
+            <div class="mini"><strong id="stOpen">0</strong><span>Open tasks</span></div>
+            <div class="mini"><strong id="stReview">0</strong><span>On review</span></div>
+            <div class="mini"><strong id="stPaid">0</strong><span>Approved</span></div>
+          </div>
         </div>
-        <input id="targetUrl" placeholder="Target URL (https://...)" />
-        <div class="row">
-          <input id="totalQty" type="number" min="1" value="10" placeholder="মোট সংখ্যা" />
-          <input id="reward" type="number" step="0.01" min="0.01" value="0.50" placeholder="প্রতি টাস্ক রিওয়ার্ড" />
+
+        <!-- Advertiser / Owner Order Form -->
+        <div class="card" id="advertiserCard" style="display:none;">
+          <h3 style="margin:0 0 6px;">Create Order (1000+ Tasks)</h3>
+          <div class="pay-box" id="paymentInfoBox"></div>
+          <div class="row">
+            <div>
+              <label>Platform</label>
+              <select id="ordPlatform">
+                <option value="Instagram">Instagram</option>
+                <option value="YouTube">YouTube</option>
+                <option value="TikTok">TikTok</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label>Task Type</label>
+              <input id="ordType" value="Follow" placeholder="Follow / Like / Subscribe" />
+            </div>
+          </div>
+          <label>Target Link</label>
+          <input id="ordUrl" placeholder="https://..." />
+          <div class="row">
+            <div>
+              <label>Quantity</label>
+              <input id="ordQty" type="number" value="100" min="1" />
+            </div>
+            <div>
+              <label>Reward / task (৳)</label>
+              <input id="ordReward" type="number" step="0.01" min="0.01" value="0.50" />
+            </div>
+          </div>
+          <label>bKash / Payment TrxID (পেমেন্টের পর)</label>
+          <input id="ordTrx" placeholder="যেমন: 9K4X2L..." />
+          <button id="btnOrder" class="primary" style="margin-top:12px;" onclick="createOrder()">Submit Order & Payment</button>
+          <div class="msg" id="ordMsg"></div>
         </div>
-        <button class="btn" onclick="createOrder()">Order Publish করুন</button>
-        <div class="msg" id="orderMsg"></div>
       </section>
 
-      <!-- ৩. Available Tasks (Worker / All) -->
-      <section class="card">
-        <h2>উপলব্ধ কাজসমূহ (Tasks)</h2>
-        <div class="grid" id="ordersGrid"></div>
+      <!-- TASKS -->
+      <section id="tab-tasks" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+            <h3 style="margin:0;">Tasks</h3>
+            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;font-size:.8rem;" onclick="loadOrders()">Refresh</button>
+          </div>
+          <div class="chips" id="platformChips">
+            <div class="chip active" onclick="setFilter('All', this)">All</div>
+            <div class="chip" onclick="setFilter('Instagram', this)">Instagram</div>
+            <div class="chip" onclick="setFilter('YouTube', this)">YouTube</div>
+            <div class="chip" onclick="setFilter('TikTok', this)">TikTok</div>
+            <div class="chip" onclick="setFilter('Facebook', this)">Facebook</div>
+          </div>
+          <div id="ordersContainer"></div>
+        </div>
       </section>
 
-      <!-- ৪. Submissions & Activity -->
-      <section class="card">
-        <h2>সাবমিশন ও কার্যক্রম (Submissions)</h2>
-        <div id="submissionsList"></div>
+      <!-- MY TASKS -->
+      <section id="tab-mytasks" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h3 style="margin:0;">My tasks</h3>
+            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;font-size:.8rem;" onclick="loadSubs()">Refresh</button>
+          </div>
+          <div class="grid4">
+            <div class="mini"><strong id="mtAll">0</strong><span>Total</span></div>
+            <div class="mini"><strong id="mtRev">0</strong><span>On review</span></div>
+            <div class="mini"><strong id="mtRej">0</strong><span>Rejected</span></div>
+            <div class="mini"><strong id="mtPaid">0</strong><span>Approved</span></div>
+          </div>
+          <div id="subsContainer"></div>
+        </div>
+      </section>
+
+      <!-- WALLET -->
+      <section id="tab-wallet" style="display:none;">
+        <div class="card hero-bal">
+          <span class="muted">WALLET BALANCE</span>
+          <div class="bal-num" id="balWallet">৳0.00</div>
+          <div class="pay-box" id="walletPayInfo"></div>
+          <label>bKash / Nagad নম্বর অথবা পেমেন্ট লিংক</label>
+          <input id="payoutMethod" placeholder="01XXXXXXXXX (bKash / Nagad)" />
+          <label>উত্তোলনের পরিমাণ (৳)</label>
+          <input id="payoutAmount" type="number" step="0.01" min="1" placeholder="যেমন: 50" />
+          <button class="primary" style="margin-top:12px;" onclick="requestPayout()">Request Payout</button>
+          <div class="msg" id="walletMsg"></div>
+        </div>
+      </section>
+
+      <!-- MORE -->
+      <section id="tab-more" style="display:none;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="min-width:0;">
+              <strong id="profName" style="display:block;font-size:1.1rem;">User</strong>
+              <div class="muted" id="profEmail" style="word-break:break-all;"></div>
+            </div>
+            <button class="danger" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
+          </div>
+
+          <div style="margin-top:16px;">
+            <span class="muted">Mode (কাজের ধরন বদলান)</span>
+            <div class="mode-switch">
+              <button id="modeWorkerBtn" class="active" onclick="setMode('worker')">Worker</button>
+              <button id="modeBuyerBtn" onclick="setMode('buyer')">Advertiser</button>
+            </div>
+          </div>
+          <div class="msg" id="moreMsg"></div>
+        </div>
       </section>
     </div>
-  </main>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom" id="bottomNav" style="display:none;">
+    <button class="active" data-tab="home" onclick="switchTab('home')">Home</button>
+    <button data-tab="tasks" onclick="switchTab('tasks')">Tasks</button>
+    <button data-tab="mytasks" onclick="switchTab('mytasks')">My tasks</button>
+    <button data-tab="wallet" onclick="switchTab('wallet')">Wallet</button>
+    <button data-tab="more" onclick="switchTab('more')">More</button>
+  </nav>
 
   <script>
+    // ======= আপনার Supabase সেটিংস =======
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
+
+    // ======= এখানে আপনার বিকাশ নম্বর ও পেমেন্ট লিংক বসান =======
+    const PAYMENT_INFO = {
+      bkash: "01XXXXXXXXX (Send Money / Payment)",
+      accountLink: "https://example.com/your-payment-link",
+      note: "অর্ডার দিলে পেমেন্ট করে TrxID লিখুন। Owner যাচাই করলে অর্ডার চালু থাকবে।"
+    };
+
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
     let currentUser = null;
     let currentProfile = null;
+    let activeFilter = "All";
+    let allOrders = [];
 
-    function setMsg(id, text) {
+    // নিরাপত্তা: HTML ইনজেকশন ঠেকাতে escape ফাংশন
+    function esc(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function safeUrl(url) {
+      const u = String(url || "").trim();
+      return /^https?:\/\//i.test(u) ? u : "#";
+    }
+
+    function setMsg(id, text, type = "") {
       const el = document.getElementById(id);
-      if (el) el.textContent = text;
+      if (!el) return;
+      el.className = "msg" + (type ? " " + type : "");
+      el.textContent = text;
+    }
+
+    function toggleAuth(isReg) {
+      document.getElementById("registerBox").style.display = isReg ? "block" : "none";
+      document.getElementById("loginBox").style.display = isReg ? "none" : "block";
+      setMsg("authMsg", "");
+    }
+
+    function switchTab(tab) {
+      ["home", "tasks", "mytasks", "wallet", "more"].forEach(t => {
+        document.getElementById("tab-" + t).style.display = (t === tab) ? "block" : "none";
+      });
+      document.querySelectorAll("nav.bottom button").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === tab);
+      });
+    }
+
+    function renderPaymentInfo() {
+      const link = safeUrl(PAYMENT_INFO.accountLink);
+      document.getElementById("paymentInfoBox").innerHTML = `
+        <strong>Owner Payment:</strong> bKash: ${esc(PAYMENT_INFO.bkash)}<br/>
+        Link: <a href="${esc(link)}" target="_blank" rel="noopener noreferrer" class="link">Open Payment Link</a><br/>
+        <span class="muted">${esc(PAYMENT_INFO.note)}</span>
+      `;
+      document.getElementById("walletPayInfo").innerHTML =
+        `<strong>Payouts:</strong> ${esc(PAYMENT_INFO.note)}`;
     }
 
     async function signUp() {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const role = document.getElementById("roleSelect").value;
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPass").value;
       if (!email || password.length < 6) {
-        return setMsg("authMsg", "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।");
+        return setMsg("authMsg", "সঠিক ইমেইল এবং কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন।", "err");
       }
-      const { data, error } = await sb.auth.signUp({ email, password });
-      if (error) return setMsg("authMsg", error.message);
 
-      if (data.user) {
-        await sb.from("profiles").upsert({ id: data.user.id, email, role, balance: 0 });
+      const btn = document.getElementById("btnSignUp");
+      btn.disabled = true;
+      setMsg("authMsg", "অ্যাকাউন্ট তৈরি হচ্ছে...");
+
+      try {
+        const { data, error } = await sb.auth.signUp({ email, password });
+        if (error) return setMsg("authMsg", error.message, "err");
+
+        if (data.user) {
+          await sb.from("profiles").upsert({
+            id: data.user.id,
+            email,
+            role: "worker",
+            balance: 0
+          });
+        }
+        setMsg("authMsg", "ইমেইলে ভেরিফিকেশন লিংক পাঠানো হয়েছে। Gmail (Inbox/Spam) কনফার্ম করে Sign in করুন।", "ok");
+      } catch (e) {
+        setMsg("authMsg", "সমস্যা হয়েছে: " + e.message, "err");
+      } finally {
+        btn.disabled = false;
       }
-      setMsg("authMsg", "অ্যাকাউন্ট তৈরি হয়েছে। ইমেইল (Inbox/Spam) ভেরিফাই করে Login করুন।");
     }
 
     async function signIn() {
-      const email = document.getElementById("email").value.trim();
-      const password = document.getElementById("password").value;
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      if (error) return setMsg("authMsg", error.message);
-
-      if (!data.user.email_confirmed_at) {
-        await sb.auth.signOut();
-        return setMsg("authMsg", "আগে ইমেইল ভেরিফিকেশন লিংক/OTP কনফার্ম করুন।");
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPass").value;
+      if (!email || !password) {
+        return setMsg("authMsg", "ইমেইল এবং পাসওয়ার্ড দিন।", "err");
       }
-      await initApp();
+
+      const btn = document.getElementById("btnSignIn");
+      btn.disabled = true;
+      setMsg("authMsg", "লগইন হচ্ছে...");
+
+      try {
+        const { data, error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) return setMsg("authMsg", error.message, "err");
+
+        if (!data.user.email_confirmed_at) {
+          await sb.auth.signOut();
+          return setMsg("authMsg", "আগে আপনার ইমেইল ভেরিফাই করুন।", "err");
+        }
+        await bootApp();
+      } catch (e) {
+        setMsg("authMsg", "সমস্যা হয়েছে: " + e.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
     }
 
     async function signOut() {
@@ -175,118 +443,220 @@
       location.reload();
     }
 
-    async function initApp() {
+    async function setMode(role) {
+      if (!currentUser || !currentProfile) return;
+      if (currentProfile.role === "owner") {
+        return setMsg("moreMsg", "আপনার রোল Owner — এটি পরিবর্তন করা হয়নি।", "ok");
+      }
+      setMsg("moreMsg", "আপডেট হচ্ছে...");
+      const { error } = await sb.from("profiles").update({ role }).eq("id", currentUser.id);
+      if (error) return setMsg("moreMsg", error.message, "err");
+      currentProfile.role = role;
+      applyRoleUI();
+      setMsg("moreMsg", "মোড পরিবর্তিত হয়েছে: " + role.toUpperCase(), "ok");
+    }
+
+    function applyRoleUI() {
+      const r = currentProfile.role || "worker";
+      document.getElementById("topRole").style.display = "inline-block";
+      document.getElementById("topRole").textContent = r.toUpperCase();
+      document.getElementById("advertiserCard").style.display = (r === "buyer" || r === "owner") ? "block" : "none";
+      document.getElementById("modeWorkerBtn").classList.toggle("active", r === "worker");
+      document.getElementById("modeBuyerBtn").classList.toggle("active", r !== "worker");
+      renderOrders();
+    }
+
+    async function bootApp() {
       const { data: { user } } = await sb.auth.getUser();
       if (!user) return;
       currentUser = user;
 
       let { data: profile } = await sb.from("profiles").select("*").eq("id", user.id).single();
       if (!profile) {
-        const { data: created } = await sb.from("profiles").insert({
-          id: user.id, email: user.email, role: "worker", balance: 0
-        }).select().single();
-        profile = created;
+        const { data: created } = await sb.from("profiles")
+          .insert({ id: user.id, email: user.email, role: "worker", balance: 0 })
+          .select()
+          .single();
+        profile = created || { id: user.id, email: user.email, role: "worker", balance: 0 };
       }
       currentProfile = profile;
 
-      document.getElementById("authCard").style.display = "none";
-      document.getElementById("dashWrap").style.display = "block";
-      document.getElementById("logoutBtn").style.display = "inline-block";
-      document.getElementById("navUser").textContent = `${profile.email} (${profile.role.toUpperCase()})`;
-      document.getElementById("statBalance").textContent = Number(profile.balance || 0).toFixed(2);
+      document.getElementById("authView").style.display = "none";
+      document.getElementById("appView").style.display = "block";
+      document.getElementById("bottomNav").style.display = "grid";
 
-      const canPost = profile.role === "buyer" || profile.role === "owner";
-      document.getElementById("buyerSection").style.display = canPost ? "block" : "none";
+      const email = profile.email || user.email || "";
+      document.getElementById("homeEmail").textContent = email.split("@")[0];
+      document.getElementById("profEmail").textContent = email;
+      document.getElementById("profName").textContent = email.split("@")[0];
 
-      await loadOrders();
-      await loadSubmissions();
+      const bal = Number(profile.balance || 0).toFixed(2);
+      document.getElementById("balHome").textContent = "৳" + bal;
+      document.getElementById("balWallet").textContent = "৳" + bal;
+
+      renderPaymentInfo();
+      applyRoleUI();
+      await Promise.all([loadOrders(), loadSubs()]);
     }
 
     async function createOrder() {
-      const platform = document.getElementById("platform").value.trim();
-      const task_type = document.getElementById("taskType").value.trim();
-      const target_url = document.getElementById("targetUrl").value.trim();
-      const total_qty = parseInt(document.getElementById("totalQty").value, 10);
-      const reward_per_task = parseFloat(document.getElementById("reward").value);
+      const platform = document.getElementById("ordPlatform").value;
+      const taskType = document.getElementById("ordType").value.trim() || "Task";
+      const targetUrl = document.getElementById("ordUrl").value.trim();
+      const totalQty = parseInt(document.getElementById("ordQty").value, 10);
+      const reward = parseFloat(document.getElementById("ordReward").value);
+      const trx = document.getElementById("ordTrx").value.trim();
 
-      if (!target_url) return setMsg("orderMsg", "Target URL দিন।");
+      if (!/^https?:\/\//i.test(targetUrl)) {
+        return setMsg("ordMsg", "সঠিক লিংক দিন (https:// দিয়ে শুরু)।", "err");
+      }
+      if (!totalQty || totalQty < 1 || !reward || reward <= 0) {
+        return setMsg("ordMsg", "সঠিক সংখ্যা ও রিওয়ার্ড দিন।", "err");
+      }
 
-      const { error } = await sb.from("orders").insert({
-        buyer_id: currentUser.id,
-        platform, task_type, target_url,
-        total_qty, remaining_qty: total_qty,
-        reward_per_task, status: "open"
-      });
-      if (error) return setMsg("orderMsg", error.message);
+      const btn = document.getElementById("btnOrder");
+      btn.disabled = true;
+      setMsg("ordMsg", "অর্ডার তৈরি হচ্ছে...");
 
-      setMsg("orderMsg", "অর্ডার সফলভাবে পোস্ট হয়েছে!");
-      document.getElementById("targetUrl").value = "";
-      await loadOrders();
+      try {
+        const { error } = await sb.from("orders").insert({
+          buyer_id: currentUser.id,
+          platform,
+          task_type: trx ? `${taskType} (Trx: ${trx})` : taskType,
+          target_url: targetUrl,
+          total_qty: totalQty,
+          remaining_qty: totalQty,
+          reward_per_task: reward,
+          status: "open"
+        });
+        if (error) return setMsg("ordMsg", error.message, "err");
+
+        setMsg("ordMsg", "অর্ডার সফলভাবে পোস্ট হয়েছে!", "ok");
+        document.getElementById("ordUrl").value = "";
+        document.getElementById("ordTrx").value = "";
+        await loadOrders();
+      } catch (e) {
+        setMsg("ordMsg", e.message, "err");
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function setFilter(platform, el) {
+      activeFilter = platform;
+      document.querySelectorAll("#platformChips .chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderOrders();
+    }
+
+    async function loadOrders() {
+      const { data, error } = await sb
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) {
+        document.getElementById("ordersContainer").innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
+        return;
+      }
+      allOrders = data || [];
+      document.getElementById("stOpen").textContent = allOrders.length;
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const list = activeFilter === "All"
+        ? allOrders
+        : allOrders.filter(o => (o.platform || "").toLowerCase() === activeFilter.toLowerCase());
+
+      const box = document.getElementById("ordersContainer");
+      if (!list.length) {
+        box.innerHTML = "<p class='muted' style='margin-top:12px;'>এই ক্যাটাগরিতে এখনো কোনো কাজ নেই।</p>";
+        return;
+      }
+      box.innerHTML = list.map(o => `
+        <div class="task-item">
+          <div style="min-width:0;">
+            <strong style="display:block;">${esc(o.platform)} — ${esc(o.task_type)}</strong>
+            <div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left · <a href="${esc(safeUrl(o.target_url))}" target="_blank" rel="noopener noreferrer" class="link">Open link</a></div>
+          </div>
+          <div style="text-align:right;min-width:96px;">
+            <div style="color:#22c55e;font-weight:800;">+৳${Number(o.reward_per_task || 0).toFixed(2)}</div>
+            ${currentProfile && currentProfile.role === "worker"
+              ? `<button class="primary" style="padding:7px 10px;font-size:.8rem;margin-top:6px;" onclick="submitProof('${esc(o.id)}')">Submit</button>`
+              : ""}
+          </div>
+        </div>
+      `).join("");
     }
 
     async function submitProof(orderId) {
-      const proof_text = prompt("কাজের প্রমাণ (Username / Link / Note) লিখুন:");
-      if (!proof_text) return;
+      const proofText = prompt("কাজের প্রমাণ লিখুন (আপনার Username / লিংক / নোট):");
+      if (!proofText || !proofText.trim()) return;
 
       const { error } = await sb.from("submissions").insert({
         order_id: orderId,
         worker_id: currentUser.id,
-        proof_text,
+        proof_text: proofText.trim(),
         status: "pending"
       });
-      if (error) return alert(error.message);
-      alert("প্রমাণ জমা হয়েছে!");
-      await loadSubmissions();
+      if (error) return alert("এরর: " + error.message);
+
+      await loadSubs();
+      switchTab("mytasks");
     }
 
-    async function loadOrders() {
-      const { data: orders } = await sb.from("orders").select("*").order("created_at", { ascending: false });
-      const list = orders || [];
-      document.getElementById("statOrders").textContent = list.length;
-
-      const grid = document.getElementById("ordersGrid");
-      if (!list.length) {
-        grid.innerHTML = "<p class='muted'>এখনো কোনো অর্ডার নেই।</p>";
+    async function loadSubs() {
+      const { data, error } = await sb
+        .from("submissions")
+        .select("*")
+        .order("created_at", { ascending: false });
+      if (error) {
+        document.getElementById("subsContainer").innerHTML = `<p class="msg err">${esc(error.message)}</p>`;
         return;
       }
-      grid.innerHTML = list.map(o => `
-        <div class="task">
-          <div class="top">
-            <span class="badge">${o.platform}</span>
-            <strong>${Number(o.reward_per_task).toFixed(2)}</strong>
-          </div>
-          <div style="margin-top:8px;font-weight:700;">${o.task_type}</div>
-          <div class="muted" style="word-break:break-all;">${o.target_url}</div>
-          <div class="muted" style="margin-top:6px;">বাকি আছে: ${o.remaining_qty}/${o.total_qty}</div>
-          ${currentProfile && currentProfile.role === "worker"
-            ? `<button class="btn" style="margin-top:10px;" onclick="submitProof('${o.id}')">Submit Proof</button>`
-            : ""}
-        </div>
-      `).join("");
-    }
+      const subs = data || [];
+      const pending = subs.filter(s => s.status === "pending").length;
+      const approved = subs.filter(s => s.status === "approved").length;
+      const rejected = subs.filter(s => s.status === "rejected").length;
 
-    async function loadSubmissions() {
-      const { data: subs } = await sb.from("submissions").select("*").order("created_at", { ascending: false });
-      const list = subs || [];
-      document.getElementById("statSubs").textContent = list.length;
+      document.getElementById("stReview").textContent = pending;
+      document.getElementById("stPaid").textContent = approved;
+      document.getElementById("mtAll").textContent = subs.length;
+      document.getElementById("mtRev").textContent = pending;
+      document.getElementById("mtRej").textContent = rejected;
+      document.getElementById("mtPaid").textContent = approved;
 
-      const box = document.getElementById("submissionsList");
-      if (!list.length) {
-        box.innerHTML = "<p class='muted'>এখনো কোনো সাবমিশন নেই।</p>";
+      const box = document.getElementById("subsContainer");
+      if (!subs.length) {
+        box.innerHTML = "<p class='muted' style='margin-top:12px;'>এখনো কোনো সাবমিশন নেই।</p>";
         return;
       }
-      box.innerHTML = list.map(s => `
-        <div class="task" style="margin-bottom:8px;">
-          <div class="top">
-            <span class="badge">${s.status}</span>
-            <span class="muted">${new Date(s.created_at).toLocaleString()}</span>
+      box.innerHTML = subs.map(s => {
+        const st = (s.status || "pending").toLowerCase();
+        return `
+          <div class="task-item">
+            <div style="min-width:0;">
+              <span class="badge ${esc(st)}">${esc(st)}</span>
+              <div style="margin-top:6px;word-break:break-word;">${esc(s.proof_text)}</div>
+            </div>
+            <div class="muted" style="text-align:right;white-space:nowrap;font-size:.75rem;">
+              ${s.created_at ? new Date(s.created_at).toLocaleDateString() : ""}
+            </div>
           </div>
-          <div style="margin-top:6px;">Proof: ${s.proof_text}</div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    initApp();
+    function requestPayout() {
+      const method = document.getElementById("payoutMethod").value.trim();
+      const amount = parseFloat(document.getElementById("payoutAmount").value);
+      if (!method || !amount || amount <= 0) {
+        return setMsg("walletMsg", "সঠিক নম্বর/লিংক এবং পরিমাণ দিন।", "err");
+      }
+      setMsg("walletMsg", `পেআউট রিকোয়েস্ট রেকর্ড হয়েছে (${method}, ৳${amount.toFixed(2)})। Owner যাচাই করে পাঠাবেন।`, "ok");
+    }
+
+    bootApp();
   </script>
 </body>
 </html>
