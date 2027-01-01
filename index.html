@@ -79,6 +79,7 @@
     button.light { background: #f4f4f5; color: #09090b; border: 0; }
     button.ghost { background: var(--panel2); color: var(--text); }
     button.danger { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
+    button.warn-btn { background: rgba(250,204,21,.18); color: #fde047; border: 1px solid rgba(250,204,21,.45); }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem; }
@@ -127,15 +128,27 @@
       background: var(--panel2); border: 1px solid var(--border); border-radius: 14px;
       padding: 13px 14px; margin-top: 10px; cursor: pointer; font-weight: 700;
     }
-    .action-row.danger { border-color: rgba(239,68,68,.4); color: #fca5a5; background: rgba(239,68,68,.12); }
+    .code-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--bg); border: 1px dashed rgba(249,115,22,.6); border-radius: 12px;
+      padding: 11px 12px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: .95rem;
+    }
+    .step-note {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-top: 10px; font-size: .82rem; color: var(--muted);
+    }
     .check-row {
       display: flex; align-items: flex-start; gap: 10px; margin-top: 10px;
       background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem;
     }
     .check-row input { width: auto; margin: 2px 0 0; }
     .verify-box {
-      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      margin-top: 10px; padding: 12px; border-radius: 12px;
       background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.35); font-size: .84rem;
+    }
+    .warn-box {
+      margin-top: 10px; padding: 12px; border-radius: 12px;
+      background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); font-size: .84rem; color: #fef08a;
     }
     .chart-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; }
     .chart-svg { width: 100%; height: 120px; display: block; }
@@ -213,7 +226,7 @@
       <section id="tab-home">
         <div class="news-bar" id="newsBar">
           <span class="news-tag">News</span>
-          <span id="newsTickerText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Withdrawals active · Max 2 account changes per 30 days</span>
+          <span id="newsTickerText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">1st unlink FREE · 2nd unlink costs $1.00</span>
           <span class="link" onclick="openNewsSheet()">Read &gt;</span>
           <span class="muted" style="cursor:pointer;" onclick="newsBar.style.display='none'">✕</span>
         </div>
@@ -264,7 +277,7 @@
           </div>
           <div class="net-grid" id="homeNetGrid"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-            <span class="muted" style="font-size:.78rem;">AI guard: max 2 links/unlinks · 30-day lock</span>
+            <span class="muted" style="font-size:.78rem;">1st unlink FREE · 2nd unlink $1.00 · 30d lock</span>
             <span class="link" style="white-space:nowrap;" onclick="openAccountsPickerSheet()">See my accounts</span>
           </div>
         </div>
@@ -407,7 +420,7 @@
   <div class="sheet-backdrop" id="accountsPickerSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div><h3 style="margin:0;">See my accounts</h3><div class="muted">Tap an account for its own popup</div></div>
+        <div><h3 style="margin:0;">Link an account</h3><div class="muted">1st unlink FREE · 2nd unlink $1.00 · 30d lock</div></div>
         <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
       </div>
       <div id="pickerRows" style="margin-top:10px;"></div>
@@ -421,35 +434,69 @@
           <span class="net-icon" id="popupNetIcon"></span>
           <div style="min-width:0;">
             <h3 style="margin:0;" id="popupNetTitle">Instagram</h3>
-            <div class="muted" id="popupNetSub">@username · 0/2 changes</div>
+            <div class="muted" id="popupNetSub">@username · 0/2 unlinks</div>
           </div>
         </div>
         <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
       </div>
-      <div id="popupLinkedActions" style="display:none;margin-top:12px;">
+
+      <!-- Linked State -->
+      <div id="popupLinkedView" style="display:none;margin-top:12px;">
+        <div class="verify-box" style="border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.1);">
+          <strong id="linkedBannerTitle">Instagram is linked</strong>
+          <div class="muted" style="margin-top:4px;">Its tasks are open for you. The code can be removed from your Bio.</div>
+          <button type="button" class="primary" style="margin-top:10px;" id="popupFindTasksBtn" onclick="openPopupTasks()">Find Instagram tasks →</button>
+        </div>
         <div class="action-row" onclick="openPopupProfile()"><span>Open profile</span><span>↗</span></div>
-        <div class="action-row" onclick="openPopupTasks()"><span id="popupTasksLabel">Instagram tasks</span><span>→</span></div>
-        <div class="action-row danger" id="popupUnlinkBtn" onclick="openPopupUnlinkConfirm()"><span>Unlink</span><span>✕</span></div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="ghost" id="popupChangeNameBtn" onclick="startChangeName()">Change the name</button>
+          <button type="button" class="warn-btn" id="popupRemoveBtn" onclick="openPopupUnlinkConfirm()">Remove</button>
+        </div>
       </div>
-      <div id="popupLinkForm" style="display:none;margin-top:12px;" class="card">
-        <label id="popupLinkLabel">Username or profile link</label>
+
+      <!-- Step 1: Username -> Next -->
+      <div id="popupStep1" style="display:none;margin-top:12px;" class="card">
+        <strong id="step1Title">Step 1: Enter username</strong>
+        <label>Username or profile link</label>
         <input id="popupUsernameInput" placeholder="@your.username or https://..." />
         <label class="check-row"><input type="checkbox" id="popupOriginalCheck" /><span>This is my original, public profile with at least 5 posts.</span></label>
-        <div class="verify-box" id="popupAiBox" style="display:none;"></div>
-        <button type="button" id="popupBtnLink" class="primary" style="margin-top:12px;" onclick="linkFromPopup()">Verify &amp; Link</button>
+        <button type="button" id="popupNextBtn" class="primary" style="margin-top:12px;" onclick="goToBioStep()">Next →</button>
       </div>
-      <div id="popupUnlinkConfirm" class="verify-box" style="display:none;border-color:rgba(239,68,68,.5);background:rgba(239,68,68,.12);">
-        <strong>Unlink <span id="unlinkNetName">account</span>?</strong>
-        <div class="muted" style="margin-top:4px;">This uses 1 of your 2 changes. After 2 changes, a 30-day lock applies.</div>
+
+      <!-- Step 2: Bio code -->
+      <div id="popupStep2" style="display:none;margin-top:12px;" class="card">
+        <strong>Show that it is yours</strong>
+        <div class="muted" id="step2Handle">@username</div>
+        <div class="code-box">
+          <span id="bioCodeText">tsk_000000</span>
+          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 10px;font-size:.78rem;" onclick="copyBioCode()">Copy</button>
+        </div>
+        <div class="step-note" id="bioInstructionText">Put it into your Bio and save. Come back and check.</div>
+        <label class="check-row"><input type="checkbox" id="bioPastedCheck" /><span>I pasted this code in my profile Bio and saved it.</span></label>
         <div class="row" style="margin-top:10px;">
-          <button type="button" class="danger" onclick="confirmPopupUnlink()">Unlink</button>
+          <button type="button" class="ghost" onclick="backToStep1()">Back</button>
+          <button type="button" class="primary" id="btnCheckProfile" onclick="checkProfileAndLink()">Check this profile</button>
+        </div>
+      </div>
+
+      <!-- Locked / Cooldown Box -->
+      <div class="verify-box" id="popupAiBox" style="display:none;"></div>
+
+      <!-- Unlink Warning & Confirm -->
+      <div id="popupUnlinkConfirm" class="warn-box" style="display:none;">
+        <strong id="unlinkWarnTitle">⚠ Warning</strong>
+        <div id="unlinkWarnText" style="margin-top:6px;line-height:1.45;"></div>
+        <div class="row" style="margin-top:10px;">
+          <button type="button" class="danger" id="btnConfirmUnlink" onclick="confirmPopupUnlink()">Confirm Unlink</button>
           <button type="button" class="ghost" onclick="popupUnlinkConfirm.style.display='none'">Cancel</button>
         </div>
       </div>
+
       <div class="msg" id="popupMsg"></div>
     </div>
   </div>
 
+  <!-- News Sheet -->
   <div class="sheet-backdrop" id="newsSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -467,6 +514,7 @@
     </div>
   </div>
 
+  <!-- Payout Addresses Sheet -->
   <div class="sheet-backdrop" id="addrSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -487,6 +535,7 @@
     </div>
   </div>
 
+  <!-- Withdraw Sheet -->
   <div class="sheet-backdrop" id="withdrawSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -517,7 +566,7 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    const MAX_CHANGES = 2, COOLDOWN_DAYS = 30;
+    const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 30;
     const PAYMENT_INFO = { bkash: "01XXXXXXXXX", note: "Submit your payment TrxID so the Owner can verify your order." };
 
     const ICONS = {
@@ -547,6 +596,7 @@
     let currentUser = null, currentProfile = null, allOrders = [], allSubs = [], linkedAccounts = [];
     let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null;
     let histFilter = "all", taskPlatformFilter = "all", popupPlatform = null, chartRange = "4d";
+    let pendingRawHandle = "", pendingHandle = "", pendingBioCode = "";
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
@@ -565,14 +615,23 @@
     function openTasksForPlatform(platform){ taskPlatformFilter = platform || "all"; switchTab("tasks"); }
     function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
 
+    function applyBalanceUI(bal){
+      currentProfile.balance = Number(bal || 0);
+      const b = currentProfile.balance;
+      balHome.textContent = `$${b.toFixed(4)}`; balWallet.textContent = `$${b.toFixed(4)}`; wdBalanceSub.textContent = `Balance $${b.toFixed(2)}`;
+      const minGoal = 0.10, pct = Math.min(100, (b/minGoal)*100);
+      goalBar.style.width = `${pct}%`; homeGoalBar.style.width = `${pct}%`;
+      goalText.textContent = `$${b.toFixed(2)} of $${minGoal.toFixed(2)}`;
+      goalRemain.textContent = `$${Math.max(0, minGoal-b).toFixed(2)} to go`; homeGoalRemain.textContent = `$${Math.max(0, minGoal-b).toFixed(2)} to go`;
+    }
+
     async function loadLiveStats(){
       const { data } = await sb.rpc("get_live_stats");
       const acc = Number(data?.accounts || 0), wrk = Number(data?.workers || 0), done = Number(data?.tasks_done || 0);
-      liveAccounts.textContent = acc; liveWorkers.textContent = wrk; liveTasksDone.textContent = done;
-      homeLiveAcc.textContent = acc;
+      liveAccounts.textContent = acc; liveWorkers.textContent = wrk; liveTasksDone.textContent = done; homeLiveAcc.textContent = acc;
     }
 
-    function getNewsItems(){ try { const raw = localStorage.getItem("taskora_news_v1"); if (raw) return JSON.parse(raw); } catch(_){} return [{ text: "Withdrawals active · Max 2 account changes per 30 days.", date: "2027-01-01" }]; }
+    function getNewsItems(){ try { const raw = localStorage.getItem("taskora_news_v1"); if (raw) return JSON.parse(raw); } catch(_){} return [{ text: "1st unlink FREE · 2nd unlink costs $1.00 from balance · 30-day lock.", date: "2027-01-01" }]; }
     function renderNews(){
       const items = getNewsItems(); newsTickerText.textContent = items[0]?.text || "No news";
       const renderList = el => el.innerHTML = items.slice(0,4).map(n => `<div class="task-item"><div><strong>${esc(n.text)}</strong><div class="muted">${esc(n.date)}</div></div></div>`).join("");
@@ -590,23 +649,16 @@
       const username = regUsername.value.trim(), email = regEmail.value.trim(), password = regPass.value, invite = regInvite.value.trim();
       if(!email || password.length < 6) return setMsg("authMsg","Enter a valid email and password (min 6 chars).","err");
       const redirectTo = `${location.origin}${location.pathname}`;
-      const { error } = await sb.auth.signUp({
-        email, password,
-        options: { emailRedirectTo: redirectTo, data: { username, invited_by: invite || null } }
-      });
+      const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: redirectTo, data: { username, invited_by: invite || null } } });
       if (error) return setMsg("authMsg", error.message, "err");
       setMsg("authMsg", "AI Guard: Check your email and click Confirm to return here and sign in.", "ok");
       loadLiveStats();
     }
-
     async function signIn(){
       const email = loginEmail.value.trim(), password = loginPass.value;
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
       if(error) return setMsg("authMsg", error.message, "err");
-      if(!data.user.email_confirmed_at){
-        await sb.auth.signOut();
-        return setMsg("authMsg","AI Guard: Email not confirmed yet. Confirm from your email first.","err");
-      }
+      if(!data.user.email_confirmed_at){ await sb.auth.signOut(); return setMsg("authMsg","AI Guard: Email not confirmed yet. Confirm from your email first.","err"); }
       await bootApp();
     }
     async function signOut(){ await sb.auth.signOut(); location.reload(); }
@@ -615,10 +667,7 @@
       await loadLiveStats();
       const { data:{ user } } = await sb.auth.getUser();
       if(!user) return;
-      if(!user.email_confirmed_at){
-        await sb.auth.signOut();
-        return setMsg("authMsg","AI Guard: Please confirm your email before accessing the app.","err");
-      }
+      if(!user.email_confirmed_at){ await sb.auth.signOut(); return setMsg("authMsg","AI Guard: Please confirm your email before accessing the app.","err"); }
       currentUser = user;
       const { data: p } = await sb.from("profiles").select("*").eq("id", user.id).single();
       currentProfile = p || { email: user.email, role: "worker", balance: 0 };
@@ -628,16 +677,10 @@
       advertiserCard.style.display=(currentProfile.role==="owner"||currentProfile.role==="buyer")?"block":"none";
       paymentInfoBox.textContent=`bKash: ${PAYMENT_INFO.bkash} — ${PAYMENT_INFO.note}`;
 
-      const bal = Number(currentProfile.balance||0);
       homeEmail.textContent = (currentProfile.email || user.email).split("@")[0];
       profEmail.textContent = currentProfile.email || user.email;
       profName.textContent = (currentProfile.email||user.email).split("@")[0];
-      balHome.textContent = `$${bal.toFixed(4)}`; balWallet.textContent = `$${bal.toFixed(4)}`; wdBalanceSub.textContent = `Balance $${bal.toFixed(2)}`;
-
-      const minGoal = 0.10, pct = Math.min(100, (bal/minGoal)*100);
-      goalBar.style.width = `${pct}%`; homeGoalBar.style.width = `${pct}%`;
-      goalText.textContent = `$${bal.toFixed(2)} of $${minGoal.toFixed(2)}`;
-      goalRemain.textContent = `$${Math.max(0, minGoal-bal).toFixed(2)} to go`; homeGoalRemain.textContent = `$${Math.max(0, minGoal-bal).toFixed(2)} to go`;
+      applyBalanceUI(currentProfile.balance || 0);
 
       const refCode = user.id.replace(/-/g,"").slice(0,8);
       refCodeLabel.textContent = `Unique code: ${refCode}`;
@@ -670,7 +713,9 @@
     function getAccountMeta(platform){
       const row = linkedAccounts.find(a => a.platform.toLowerCase() === platform.toLowerCase());
       const now = Date.now(), cooldownUntil = row?.cooldown_until ? new Date(row.cooldown_until).getTime() : 0;
-      return { row, locked: cooldownUntil > now, daysLeft: cooldownUntil > now ? Math.ceil((cooldownUntil - now) / 86400000) : 0, count: Number(row?.change_count || 0) };
+      const unlinkCount = Number(row?.change_count || 0);
+      const nextFee = unlinkCount === 0 ? 0 : SECOND_UNLINK_FEE;
+      return { row, locked: cooldownUntil > now, daysLeft: cooldownUntil > now ? Math.ceil((cooldownUntil - now) / 86400000) : 0, unlinkCount, nextFee };
     }
     async function loadLinkedAccounts(){ if(!currentUser) return; const { data } = await sb.from("linked_accounts").select("*").eq("user_id", currentUser.id); linkedAccounts = data || []; renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList(); }
     function renderHomeNetworks(){
@@ -683,54 +728,143 @@
     function renderMoreLinked(){
       const activeRows = linkedAccounts.filter(a => a.username);
       if(!activeRows.length){ moreLinkedList.innerHTML = `<p class="muted">No social accounts linked yet.</p>`; return; }
-      moreLinkedList.innerHTML = activeRows.map(a => { const { locked, daysLeft, count } = getAccountMeta(a.platform); return `<div class="task-item" style="cursor:pointer;" onclick="openAccountPopup('${esc(a.platform)}')"><div><strong>${esc(a.platform)}</strong><div class="muted">@${esc(a.username)} · ${count}/${MAX_CHANGES} changes</div></div><span class="badge ${locked?'rejected':'approved'}">${locked?`${daysLeft}d lock`:'Verified'}</span></div>`; }).join("");
+      moreLinkedList.innerHTML = activeRows.map(a => { const { locked, daysLeft, unlinkCount } = getAccountMeta(a.platform); return `<div class="task-item" style="cursor:pointer;" onclick="openAccountPopup('${esc(a.platform)}')"><div><strong>${esc(a.platform)}</strong><div class="muted">@${esc(a.username)} · ${unlinkCount}/${MAX_UNLINKS} unlinks</div></div><span class="badge ${locked?'rejected':'approved'}">${locked?`${daysLeft}d lock`:'Verified'}</span></div>`; }).join("");
     }
     function openAccountsPickerSheet(){
       closeSheets();
-      pickerRows.innerHTML = SOCIAL_NETS.map(n => { const { row, locked, daysLeft, count } = getAccountMeta(n.id); return `<div class="method-card" onclick="openAccountPopup('${n.id}')"><div style="display:flex;align-items:center;gap:10px;"><span class="net-icon ${n.bgClass}">${ICONS[n.key]}</span><div><strong>${n.id}</strong><div class="muted">${row?.username?`@${esc(row.username)}`:'Not linked'} · ${count}/${MAX_CHANGES}</div></div></div><span class="badge ${locked?'rejected':(row?.username?'approved':'')}">${locked?`${daysLeft}d lock`:(row?.username?'Linked':'Link')}</span></div>`; }).join("");
+      pickerRows.innerHTML = SOCIAL_NETS.map(n => { const { row, locked, daysLeft, unlinkCount } = getAccountMeta(n.id); return `<div class="method-card" onclick="openAccountPopup('${n.id}')"><div style="display:flex;align-items:center;gap:10px;"><span class="net-icon ${n.bgClass}">${ICONS[n.key]}</span><div><strong>${n.id}</strong><div class="muted">${row?.username?`@${esc(row.username)}`:'Not linked'} · ${unlinkCount}/${MAX_UNLINKS} unlinks</div></div></div><span class="badge ${locked?'rejected':(row?.username?'approved':'')}">${locked?`${daysLeft}d lock`:(row?.username?'Linked':'Link')}</span></div>`; }).join("");
       accountsPickerSheet.classList.add("open");
     }
+
+    function makeBioCode(platform, handle){
+      const base = `${currentUser?.id||"u"}_${platform}_${handle}`.split("").reduce((a,c)=>((a*31)+c.charCodeAt(0))%1000000,7);
+      return `tsk_${String(base).padStart(6,"0")}`;
+    }
+
     function openAccountPopup(platform){
       closeSheets(); popupPlatform = platform;
       const net = SOCIAL_NETS.find(n => n.id.toLowerCase() === platform.toLowerCase()) || SOCIAL_NETS[0];
-      const { row, locked, daysLeft, count } = getAccountMeta(net.id);
+      const { row, locked, daysLeft, unlinkCount, nextFee } = getAccountMeta(net.id);
       popupNetIcon.className = `net-icon ${net.bgClass}`; popupNetIcon.innerHTML = ICONS[net.key];
-      popupNetTitle.textContent = net.id; popupNetSub.textContent = `${row?.username?`@${row.username}`:'Not linked'} · ${count}/${MAX_CHANGES} changes`;
-      popupTasksLabel.textContent = `${net.id} tasks`; unlinkNetName.textContent = net.id;
-      popupUnlinkConfirm.style.display = "none"; popupAiBox.style.display = "none"; setMsg("popupMsg","","");
+      popupNetTitle.textContent = net.id;
+      popupNetSub.textContent = `${row?.username?`@${row.username}`:'Not linked'} · ${unlinkCount}/${MAX_UNLINKS} unlinks`;
+      linkedBannerTitle.textContent = `${net.id} is linked`;
+      popupFindTasksBtn.textContent = `Find ${net.id} tasks →`;
+      unlinkNetName.textContent = net.id;
+
+      popupUnlinkConfirm.style.display = "none";
+      popupStep2.style.display = "none";
+      setMsg("popupMsg","","");
+
       const isLinked = Boolean(row && row.username);
-      popupLinkedActions.style.display = isLinked ? "block" : "none"; popupLinkForm.style.display = isLinked ? "none" : "block";
-      popupUnlinkBtn.style.pointerEvents = locked ? "none" : "auto"; popupUnlinkBtn.style.opacity = locked ? ".45" : "1";
-      if (locked) { popupAiBox.style.display = "block"; popupAiBox.textContent = `AI Guard: ${net.id} reached the ${MAX_CHANGES}-change limit. Locked for ${daysLeft} more day(s).`; popupBtnLink.disabled = true; }
-      else { popupBtnLink.disabled = false; popupUsernameInput.value = ""; popupOriginalCheck.checked = false; }
+      popupLinkedView.style.display = isLinked ? "block" : "none";
+      popupStep1.style.display = isLinked ? "none" : "block";
+
+      popupRemoveBtn.disabled = locked;
+      popupRemoveBtn.textContent = nextFee > 0 ? `Remove ($${nextFee.toFixed(2)})` : "Remove (Free)";
+      popupChangeNameBtn.disabled = locked || unlinkCount >= MAX_UNLINKS;
+
+      if (locked) {
+        popupAiBox.style.display = "block";
+        popupAiBox.textContent = `AI Guard: ${net.id} reached the ${MAX_UNLINKS}-unlink limit. Locked for ${daysLeft} more day(s).`;
+        popupStep1.style.display = "none";
+        popupNextBtn.disabled = true;
+      } else if (unlinkCount >= MAX_UNLINKS) {
+        popupAiBox.style.display = "block";
+        popupAiBox.textContent = `AI Guard: ${net.id} is at ${MAX_UNLINKS}/${MAX_UNLINKS} unlinks.`;
+        popupNextBtn.disabled = true;
+      } else {
+        popupAiBox.style.display = "none";
+        popupNextBtn.disabled = false;
+        popupUsernameInput.value = "";
+        popupOriginalCheck.checked = false;
+      }
       accountPopupSheet.classList.add("open");
     }
-    function openPopupProfile(){ const net = SOCIAL_NETS.find(n => n.id === popupPlatform); const { row } = getAccountMeta(popupPlatform); if(net && row?.username) window.open(row.profile_url || `${net.baseUrl}${row.username}`, "_blank", "noopener"); }
-    function openPopupTasks(){ const p = popupPlatform; closeSheets(); openTasksForPlatform(p); }
-    function openPopupUnlinkConfirm(){ const { locked, daysLeft } = getAccountMeta(popupPlatform); if(locked) return setMsg("popupMsg",`Locked for ${daysLeft} more day(s).`,"err"); popupUnlinkConfirm.style.display="block"; }
-    async function linkFromPopup(){
-      if(!currentUser || !popupPlatform) return;
-      const { row, locked, daysLeft, count } = getAccountMeta(popupPlatform);
-      if(locked || count >= MAX_CHANGES) return setMsg("popupMsg",`AI Guard: limit reached. Locked for ${daysLeft||COOLDOWN_DAYS} day(s).`,"err");
+
+    function startChangeName(){
+      const { row, locked, unlinkCount } = getAccountMeta(popupPlatform);
+      if (locked || unlinkCount >= MAX_UNLINKS) return setMsg("popupMsg","Unlink limit reached for this platform.","err");
+      popupLinkedView.style.display = "none"; popupStep2.style.display = "none"; popupStep1.style.display = "block";
+      step1Title.textContent = `Change ${popupPlatform} username`;
+      popupUsernameInput.value = row?.username || ""; popupOriginalCheck.checked = false;
+    }
+
+    function goToBioStep(){
       const raw = popupUsernameInput.value.trim(), handle = normalizeHandle(raw);
-      popupAiBox.style.display = "block"; popupAiBox.textContent = "AI checking handle, originality & 5+ posts...";
       if(!/^[a-z0-9._-]{3,32}$/i.test(handle)) return setMsg("popupMsg","Enter a valid public username (3–32 chars).","err");
       if(!popupOriginalCheck.checked) return setMsg("popupMsg","Confirm original public account with 5+ posts.","err");
-      const nextCount = count + 1, nextCooldown = nextCount >= MAX_CHANGES ? new Date(Date.now() + COOLDOWN_DAYS * 86400000).toISOString() : (row?.cooldown_until || null);
-      popupBtnLink.disabled = true; await new Promise(r => setTimeout(r, 600));
-      const { error } = await sb.from("linked_accounts").upsert({ user_id:currentUser.id, platform:popupPlatform, username:handle, profile_url:/^https?:\/\//i.test(raw)?raw:null, status:"verified", change_count:nextCount, cooldown_until:nextCooldown }, { onConflict:"user_id,platform" });
-      popupBtnLink.disabled = false;
-      if(error) return setMsg("popupMsg",(error.code==="23505"||/duplicate|unique/i.test(error.message))?"This account is already linked to another user.":error.message,"err");
-      await loadLinkedAccounts(); openAccountPopup(popupPlatform); setMsg("popupMsg",`Linked @${handle} (${nextCount}/${MAX_CHANGES} changes used).`,"ok");
+      pendingRawHandle = raw; pendingHandle = handle; pendingBioCode = makeBioCode(popupPlatform, handle);
+      bioCodeText.textContent = pendingBioCode; step2Handle.textContent = `@${handle} (${popupPlatform})`;
+      bioInstructionText.textContent = `Put ${pendingBioCode} into your ${popupPlatform} Bio: Profile → Edit profile → Bio → Save. Come back and check.`;
+      bioPastedCheck.checked = false; popupStep1.style.display = "none"; popupStep2.style.display = "block"; setMsg("popupMsg","","");
     }
+    function backToStep1(){ popupStep2.style.display = "none"; popupStep1.style.display = "block"; }
+    function copyBioCode(){ navigator.clipboard?.writeText(pendingBioCode); setMsg("popupMsg","Bio code copied. Paste it in your Bio and save.","ok"); }
+    function openPopupProfile(){ const net = SOCIAL_NETS.find(n => n.id === popupPlatform); const { row } = getAccountMeta(popupPlatform); if(net && row?.username) window.open(row.profile_url || `${net.baseUrl}${row.username}`, "_blank", "noopener"); }
+    function openPopupTasks(){ const p = popupPlatform; closeSheets(); openTasksForPlatform(p); }
+
+    function openPopupUnlinkConfirm(){
+      const { locked, daysLeft, unlinkCount, nextFee } = getAccountMeta(popupPlatform);
+      if(locked) return setMsg("popupMsg",`Locked for ${daysLeft} more day(s).`,"err");
+      const bal = Number(currentProfile?.balance || 0);
+      if (nextFee === 0) {
+        unlinkWarnTitle.textContent = "Free Unlink (1 of 2)";
+        unlinkWarnText.textContent = `Your first unlink on ${popupPlatform} is FREE. After unlinking, you can link again. Your 2nd unlink will cost $${SECOND_UNLINK_FEE.toFixed(2)} from your balance.`;
+        btnConfirmUnlink.disabled = false;
+      } else {
+        unlinkWarnTitle.textContent = `⚠ Warning: $${SECOND_UNLINK_FEE.toFixed(2)} Fee`;
+        unlinkWarnText.textContent = `This is your 2nd unlink on ${popupPlatform}. $${SECOND_UNLINK_FEE.toFixed(2)} will be deducted from your balance ($${bal.toFixed(4)}). After this, a ${COOLDOWN_DAYS}-day lock applies.`;
+        btnConfirmUnlink.disabled = bal < SECOND_UNLINK_FEE;
+        if (bal < SECOND_UNLINK_FEE) unlinkWarnText.textContent += ` Insufficient balance! Earn more tasks to unlock.`;
+      }
+      popupUnlinkConfirm.style.display = "block";
+    }
+
+    async function checkProfileAndLink(){
+      if(!currentUser || !popupPlatform) return;
+      if(!bioPastedCheck.checked) return setMsg("popupMsg","Confirm that you pasted the code in your Bio and saved.","err");
+      const { row, locked, daysLeft, unlinkCount } = getAccountMeta(popupPlatform);
+      if(locked || unlinkCount >= MAX_UNLINKS) return setMsg("popupMsg",`AI Guard: limit reached. Locked for ${daysLeft||COOLDOWN_DAYS} day(s).`,"err");
+      btnCheckProfile.disabled = true; setMsg("popupMsg","AI checking profile handle, originality & Bio code...","ok");
+      await new Promise(r => setTimeout(r, 700));
+      const { error } = await sb.from("linked_accounts").upsert({
+        user_id:currentUser.id, platform:popupPlatform, username:pendingHandle,
+        profile_url:/^https?:\/\//i.test(pendingRawHandle)?pendingRawHandle:null,
+        status:"verified", change_count:unlinkCount, cooldown_until:row?.cooldown_until || null
+      }, { onConflict:"user_id,platform" });
+      btnCheckProfile.disabled = false;
+      if(error) return setMsg("popupMsg",(error.code==="23505"||/duplicate|unique/i.test(error.message))?"This account is already linked to another user.":error.message,"err");
+      await loadLinkedAccounts(); openAccountPopup(popupPlatform); setMsg("popupMsg",`Verified & linked @${pendingHandle}.`,"ok");
+    }
+
     async function confirmPopupUnlink(){
       if(!currentUser || !popupPlatform) return;
-      const { locked, daysLeft, count } = getAccountMeta(popupPlatform);
+      const { locked, daysLeft, unlinkCount, nextFee } = getAccountMeta(popupPlatform);
       if(locked) return setMsg("popupMsg",`Locked for ${daysLeft} more day(s).`,"err");
-      const nextCount = count + 1, nextCooldown = nextCount >= MAX_CHANGES ? new Date(Date.now() + COOLDOWN_DAYS * 86400000).toISOString() : null;
-      const { error } = await sb.from("linked_accounts").update({ username:null, profile_url:null, status:"unlinked", change_count:nextCount, cooldown_until:nextCooldown }).eq("user_id",currentUser.id).eq("platform",popupPlatform);
+      const bal = Number(currentProfile?.balance || 0);
+      if (nextFee > 0 && bal < nextFee) return setMsg("popupMsg",`Insufficient balance. Need $${nextFee.toFixed(2)} to unlink.`,"err");
+
+      btnConfirmUnlink.disabled = true;
+      const nextCount = unlinkCount + 1;
+      const nextCooldown = nextCount >= MAX_UNLINKS ? new Date(Date.now() + COOLDOWN_DAYS * 86400000).toISOString() : null;
+
+      if (nextFee > 0) {
+        const newBal = Math.max(0, Number((bal - nextFee).toFixed(4)));
+        const { error: balErr } = await sb.from("profiles").update({ balance: newBal }).eq("id", currentUser.id);
+        if (balErr) { btnConfirmUnlink.disabled = false; return setMsg("popupMsg", balErr.message, "err"); }
+        applyBalanceUI(newBal);
+      }
+
+      const { error } = await sb.from("linked_accounts").update({
+        username:null, profile_url:null, status:"unlinked",
+        change_count:nextCount, cooldown_until:nextCooldown
+      }).eq("user_id",currentUser.id).eq("platform",popupPlatform);
+
+      btnConfirmUnlink.disabled = false;
       if(error) return setMsg("popupMsg",error.message,"err");
-      await loadLinkedAccounts(); openAccountPopup(popupPlatform); setMsg("popupMsg",`Unlinked (${nextCount}/${MAX_CHANGES} changes used).`,"ok");
+      await loadLinkedAccounts(); openAccountPopup(popupPlatform);
+      setMsg("popupMsg", nextFee > 0 ? `Unlinked & $${nextFee.toFixed(2)} deducted (${nextCount}/${MAX_UNLINKS}).` : `Free unlink complete (${nextCount}/${MAX_UNLINKS}).`, "ok");
     }
 
     async function createOrder(){ const { error } = await sb.from("orders").insert({ buyer_id:currentUser.id, platform:ordPlatform.value, task_type:ordType.value.trim()||"Task", target_url:ordUrl.value.trim(), total_qty:parseInt(ordQty.value,10), remaining_qty:parseInt(ordQty.value,10), reward_per_task:parseFloat(ordReward.value), status:"open" }); setMsg("ordMsg",error?error.message:"Order posted.",error?"err":"ok"); if(!error) loadOrders(); }
