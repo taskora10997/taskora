@@ -24,9 +24,18 @@
       font-size: .72rem; font-weight: 700; padding: 4px 10px; border-radius: 999px;
       background: rgba(249,115,22,.16); color: #fdba74; border: 1px solid rgba(249,115,22,.35); text-transform: uppercase;
     }
+    .news-bar {
+      display: flex; align-items: center; gap: 8px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; margin-bottom: 12px; font-size: .8rem;
+    }
+    .news-tag { background: var(--accent); color: #fff; font-weight: 800; font-size: .68rem; padding: 2px 8px; border-radius: 999px; }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 16px; margin-bottom: 14px; }
     .hero-bal { background: linear-gradient(155deg, #3a1a0b 0%, #161418 55%, #121216 100%); border: 1px solid rgba(249,115,22,.35); }
     .bal-num { font-size: 2.35rem; font-weight: 800; margin: 6px 0 10px; letter-spacing: -.5px; }
+    .streak-pill {
+      display: inline-flex; align-items: center; gap: 4px; font-size: .72rem; font-weight: 700;
+      padding: 3px 9px; border-radius: 999px; background: rgba(249,115,22,.2); color: #fdba74; border: 1px solid rgba(249,115,22,.35);
+    }
     .prog-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin: 8px 0 6px; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .25s; }
     .addr-bar {
@@ -38,6 +47,15 @@
     .row > * { flex: 1; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
+    .net-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .net-tile {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px 8px; text-align: center; cursor: pointer; position: relative;
+    }
+    .net-tile.linked { border-color: rgba(34,197,94,.45); }
+    .net-tile .lock-ic { position: absolute; top: 6px; right: 7px; font-size: .7rem; color: var(--muted); }
+    .net-tile strong { display: block; font-size: .82rem; margin-top: 6px; }
+    .net-tile span { font-size: .7rem; color: var(--muted); }
     .mini { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
     .mini strong { display: block; font-size: 1rem; }
     .mini span { font-size: .72rem; color: var(--muted); }
@@ -84,7 +102,7 @@
     .method-card.selected { border-color: var(--accent); background: rgba(249,115,22,.1); }
     .net-dot {
       width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: .9rem; flex: 0 0 auto; color: #fff;
+      font-weight: 900; font-size: .9rem; flex: 0 0 auto; color: #fff; margin: 0 auto;
     }
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; background: rgba(16,16,20,.96);
@@ -93,7 +111,7 @@
     }
     nav.bottom button { margin: 0; background: transparent; border: 0; color: var(--muted); font-size: .74rem; padding: 8px 2px; font-weight: 600; }
     nav.bottom button.active { color: var(--accent); font-weight: 800; }
-    .link { color: var(--accent); text-decoration: none; font-weight: 600; }
+    .link { color: var(--accent); text-decoration: none; font-weight: 600; cursor: pointer; }
   </style>
 </head>
 <body>
@@ -132,28 +150,87 @@
 
     <!-- APP -->
     <div id="appView" style="display:none;">
+      <!-- HOME -->
       <section id="tab-home">
+        <div class="news-bar" id="newsBar">
+          <span class="news-tag">News</span>
+          <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Withdrawals active · Link your account once</span>
+          <span class="link" onclick="openGuideSheet()">Read &gt;</span>
+          <span class="muted" style="cursor:pointer;" onclick="newsBar.style.display='none'">✕</span>
+        </div>
+
         <div class="card hero-bal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <span class="muted">BALANCE</span>
-            <span id="homeEmail" class="muted"></span>
+            <span class="streak-pill" id="homeEmail">Active</span>
           </div>
-          <div class="bal-num" id="balHome">$0.00</div>
-          <div class="row">
-            <button type="button" class="primary" onclick="switchTab('tasks')">Find tasks →</button>
-            <button type="button" class="ghost" onclick="switchTab('more')">Mode / Account</button>
+          <div class="bal-num" id="balHome">$0.0000</div>
+          <div class="prog-track"><div class="prog-fill" id="homeGoalBar"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;" class="muted">
+            <span>You can withdraw from <strong style="color:#fff;">$0.10</strong></span>
+            <span id="homeGoalRemain">$0.10 to go</span>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button type="button" class="light" onclick="switchTab('tasks')">Find tasks →</button>
+            <button type="button" class="ghost" onclick="openGuideSheet()">How it works</button>
           </div>
           <div class="grid3">
-            <div class="mini"><strong id="stOpen">0</strong><span>Open tasks</span></div>
-            <div class="mini"><strong id="stReview">0</strong><span>On review</span></div>
-            <div class="mini"><strong id="stPaid">0</strong><span>Approved</span></div>
+            <div class="mini"><strong id="stToday">$0.00</strong><span id="stTodayCnt">0 tasks</span></div>
+            <div class="mini"><strong id="stReviewAmt">$0.00</strong><span id="stReview">0 tasks</span></div>
+            <div class="mini"><strong id="stPaidAmt">$0.00</strong><span id="stPaid">0 payouts</span></div>
           </div>
         </div>
+
+        <!-- Available Now / Link Networks -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h3 style="margin:0;">Available now</h3>
+              <div class="muted" id="availSubtitle">0 tasks open to you</div>
+            </div>
+            <span class="link" onclick="switchTab('tasks')">All tasks &gt;</span>
+          </div>
+          <div class="net-grid" id="homeNetGrid"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
+            <span class="muted" style="font-size:.78rem;">Link your social account to unlock tasks</span>
+            <span class="link" style="white-space:nowrap;" onclick="openLinkSheet()">Link account</span>
+          </div>
+        </div>
+
+        <!-- Recent Tasks -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h3 style="margin:0;">Recent tasks</h3>
+              <div class="muted">Paid after review</div>
+            </div>
+            <span class="link" onclick="switchTab('mytasks')">My tasks &gt;</span>
+          </div>
+          <div id="homeRecentTasks" style="margin-top:8px;"><p class="muted">No recent tasks yet.</p></div>
+        </div>
+
+        <!-- Invite Friends -->
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <h3 style="margin:0;">Invite friends</h3>
+              <div class="muted">Share your referral link</div>
+            </div>
+          </div>
+          <input id="refLinkInput" readonly style="margin-top:10px;font-size:.82rem;" />
+          <div class="row" style="margin-top:8px;">
+            <button type="button" class="ghost" onclick="copyRefLink()">Copy link</button>
+            <button type="button" class="light" onclick="shareRefLink()">Share</button>
+          </div>
+          <div class="msg" id="refMsg"></div>
+        </div>
+
+        <!-- Advertiser Order Form -->
         <div class="card" id="advertiserCard" style="display:none;">
           <h3 style="margin:0 0 6px;">Create Order</h3>
           <div class="muted" id="paymentInfoBox"></div>
           <div class="row">
-            <div><label>Platform</label><select id="ordPlatform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Facebook</option></select></div>
+            <div><label>Platform</label><select id="ordPlatform"><option>Instagram</option><option>YouTube</option><option>TikTok</option><option>Facebook</option><option>X</option><option>Telegram</option></select></div>
             <div><label>Task Type</label><input id="ordType" value="Follow" /></div>
           </div>
           <label>Target Link</label><input id="ordUrl" placeholder="https://..." />
@@ -167,6 +244,7 @@
         </div>
       </section>
 
+      <!-- TASKS -->
       <section id="tab-tasks" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -177,6 +255,7 @@
         </div>
       </section>
 
+      <!-- MY TASKS -->
       <section id="tab-mytasks" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -197,7 +276,7 @@
       <section id="tab-wallet" style="display:none;">
         <div class="card hero-bal">
           <span class="muted">BALANCE</span>
-          <div class="bal-num" id="balWallet">$0.00</div>
+          <div class="bal-num" id="balWallet">$0.0000</div>
           <div style="display:flex;justify-content:space-between;font-size:.82rem;" class="muted">
             <span id="goalText">$0.00 of $0.10</span>
             <span id="goalRemain">$0.10 to go</span>
@@ -206,7 +285,7 @@
 
           <div class="addr-bar" role="button" tabindex="0" onclick="openAddrSheet()">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <span class="net-dot" id="activeNetDot" style="background:#16a34a;">₮</span>
+              <span class="net-dot" id="activeNetDot" style="background:#16a34a;margin:0;">₮</span>
               <div style="min-width:0;">
                 <div class="muted" style="font-size:.75rem;">Payout address (<span id="activeNetLabel">USDT_BEP20</span>)</div>
                 <div id="activeAddrShort" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not set</div>
@@ -245,15 +324,67 @@
         </div>
       </section>
 
+      <!-- MORE -->
       <section id="tab-more" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div><strong id="profName">User</strong><div class="muted" id="profEmail"></div></div>
             <button type="button" class="danger" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
           </div>
+          <div style="margin-top:14px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>Linked accounts</strong>
+              <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="openLinkSheet()">+ Link</button>
+            </div>
+            <div id="moreLinkedList" style="margin-top:8px;"></div>
+          </div>
           <div class="msg" id="moreMsg"></div>
         </div>
       </section>
+    </div>
+  </div>
+
+  <!-- Link Account Sheet -->
+  <div class="sheet-backdrop" id="linkSheet" onclick="if(event.target===this)closeSheets()">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div><h3 style="margin:0;">Link an account</h3><div class="muted">One unique account per network</div></div>
+        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+      </div>
+      <div class="net-grid" id="linkNetPicker"></div>
+      <div id="linkFormBox" style="display:none;margin-top:12px;" class="card">
+        <label id="linkFormLabel">Username or profile link</label>
+        <input id="linkUsernameInput" placeholder="@your.username or https://..." />
+        <div class="muted" style="margin-top:8px;font-size:.78rem;">
+          • Account must be public.<br/>
+          • One social account can only be linked to one Taskora user.
+        </div>
+        <button type="button" class="primary" style="margin-top:12px;" onclick="saveLinkedAccount()">Continue</button>
+        <div class="msg" id="linkMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- How It Works Guide Sheet -->
+  <div class="sheet-backdrop" id="guideSheet" onclick="if(event.target===this)closeSheets()">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;">How to earn</h3>
+        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+      </div>
+      <div class="card" style="margin-top:12px;">
+        <strong>1. Link your social account</strong>
+        <p class="muted" style="margin:4px 0 0;">Connect your Instagram, TikTok, YouTube, X, or Telegram username. Each username is locked to one Taskora account.</p>
+      </div>
+      <div class="card">
+        <strong>2. Complete tasks</strong>
+        <p class="muted" style="margin:4px 0 0;">Open Tasks, perform the action, and submit your proof.</p>
+      </div>
+      <div class="card">
+        <strong>3. Withdraw</strong>
+        <p class="muted" style="margin:4px 0 0;">Once your balance reaches $0.10, go to Wallet and request a payout to USDT (BEP20/TON), TRX, or GRAM.</p>
+      </div>
+      <button type="button" class="primary" onclick="closeSheets()">Got it</button>
     </div>
   </div>
 
@@ -323,6 +454,15 @@
       note: "Submit your payment TrxID so the Owner can verify your order."
     };
 
+    const SOCIAL_NETS = [
+      { id: "Instagram", icon: "IG", color: "#db2777" },
+      { id: "TikTok",    icon: "TT", color: "#27272a" },
+      { id: "X",         icon: "X",  color: "#18181b" },
+      { id: "YouTube",   icon: "YT", color: "#dc2626" },
+      { id: "Telegram",  icon: "TG", color: "#0284c7" },
+      { id: "Facebook",  icon: "FB", color: "#2563eb" }
+    ];
+
     const PAYOUT_META = [
       { id: "USDT_BEP20", title: "USDT", sub: "BNB Smart Chain (BEP20)", min: 0.10, fee: 0,    icon: "₮", color: "#16a34a" },
       { id: "USDT_TON",   title: "USDT", sub: "TON",                      min: 2.00, fee: 0.09, icon: "₮", color: "#0284c7" },
@@ -331,20 +471,28 @@
     ];
 
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-    let currentUser = null, currentProfile = null, allOrders = [], allSubs = [];
-    let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null, histFilter = "all";
+    let currentUser = null, currentProfile = null, allOrders = [], allSubs = [], linkedAccounts = [];
+    let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null, histFilter = "all", linkingPlatform = null;
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
     const shortAddr = a => !a ? "Not set" : (a.length > 16 ? a.slice(0,6)+"..."+a.slice(-4) : a);
+
+    function normalizeHandle(raw) {
+      let s = String(raw || "").trim().toLowerCase();
+      s = s.replace(/^https?:\/\/(www\.)?[^/]+\//i, "").replace(/^@+/, "").split(/[/?#]/)[0];
+      return s;
+    }
 
     function toggleAuth(isReg){ document.getElementById("registerBox").style.display=isReg?"block":"none"; document.getElementById("loginBox").style.display=isReg?"none":"block"; }
     function switchTab(tab){
       ["home","tasks","mytasks","wallet","more"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none");
       document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
       if(tab==="wallet") loadWalletData();
+      if(tab==="home" || tab==="more") loadLinkedAccounts();
     }
     function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
+    function openGuideSheet(){ closeSheets(); guideSheet.classList.add("open"); }
 
     async function signUp(){
       const email=regEmail.value.trim(), password=regPass.value;
@@ -374,20 +522,121 @@
       paymentInfoBox.textContent=`bKash: ${PAYMENT_INFO.bkash} — ${PAYMENT_INFO.note}`;
 
       const bal = Number(currentProfile.balance||0);
-      homeEmail.textContent = currentProfile.email || user.email;
+      homeEmail.textContent = (currentProfile.email || user.email).split("@")[0];
       profEmail.textContent = currentProfile.email || user.email;
       profName.textContent = (currentProfile.email||user.email).split("@")[0];
-      balHome.textContent = `$${bal.toFixed(2)}`;
+      balHome.textContent = `$${bal.toFixed(4)}`;
       balWallet.textContent = `$${bal.toFixed(4)}`;
       wdBalanceSub.textContent = `Balance $${bal.toFixed(2)}`;
 
       const minGoal = 0.10;
       const pct = Math.min(100, (bal/minGoal)*100);
       goalBar.style.width = `${pct}%`;
+      homeGoalBar.style.width = `${pct}%`;
       goalText.textContent = `$${bal.toFixed(2)} of $${minGoal.toFixed(2)}`;
       goalRemain.textContent = `$${Math.max(0, minGoal-bal).toFixed(2)} to go`;
+      homeGoalRemain.textContent = `$${Math.max(0, minGoal-bal).toFixed(2)} to go`;
 
-      await Promise.all([loadOrders(), loadSubs(), loadWalletData()]);
+      refLinkInput.value = `${location.origin}${location.pathname}?ref=${user.id.slice(0,8)}`;
+
+      await Promise.all([loadOrders(), loadSubs(), loadWalletData(), loadLinkedAccounts()]);
+    }
+
+    function copyRefLink(){
+      navigator.clipboard?.writeText(refLinkInput.value);
+      setMsg("refMsg", "Referral link copied.", "ok");
+    }
+    function shareRefLink(){
+      if (navigator.share) navigator.share({ title: "Taskora", url: refLinkInput.value });
+      else copyRefLink();
+    }
+
+    async function loadLinkedAccounts(){
+      if(!currentUser) return;
+      const { data } = await sb.from("linked_accounts").select("platform,username,status").eq("user_id", currentUser.id);
+      linkedAccounts = data || [];
+      renderHomeNetworks();
+      renderMoreLinked();
+    }
+
+    function renderHomeNetworks(){
+      const linkedMap = {};
+      linkedAccounts.forEach(a => { linkedMap[a.platform.toLowerCase()] = a; });
+      availSubtitle.textContent = `${allOrders.length} tasks open to you`;
+      homeNetGrid.innerHTML = SOCIAL_NETS.map(n => {
+        const cnt = allOrders.filter(o => (o.platform||"").toLowerCase() === n.id.toLowerCase()).length;
+        const isLinked = Boolean(linkedMap[n.id.toLowerCase()]);
+        return `<div class="net-tile ${isLinked?'linked':''}" onclick="${isLinked ? "switchTab('tasks')" : `openLinkSheet('${n.id}')`}">
+          ${isLinked ? '' : '<span class="lock-ic">🔒</span>'}
+          <span class="net-dot" style="background:${n.color};">${n.icon}</span>
+          <strong>${n.id}</strong>
+          <span>${isLinked ? `${cnt} tasks` : 'Link'}</span>
+        </div>`;
+      }).join("");
+    }
+
+    function renderMoreLinked(){
+      if(!linkedAccounts.length){
+        moreLinkedList.innerHTML = `<p class="muted">No social accounts linked yet.</p>`;
+        return;
+      }
+      moreLinkedList.innerHTML = linkedAccounts.map(a => `
+        <div class="task-item">
+          <div><strong>${esc(a.platform)}</strong><div class="muted">@${esc(a.username)}</div></div>
+          <span class="badge approved">Linked</span>
+        </div>
+      `).join("");
+    }
+
+    function openLinkSheet(preselect){
+      closeSheets();
+      setMsg("linkMsg", "", "");
+      const linkedSet = new Set(linkedAccounts.map(a => a.platform.toLowerCase()));
+      linkNetPicker.innerHTML = SOCIAL_NETS.map(n => {
+        const done = linkedSet.has(n.id.toLowerCase());
+        return `<div class="net-tile ${done?'linked':''}" onclick="${done ? '' : `pickLinkNet('${n.id}')`}">
+          <span class="net-dot" style="background:${n.color};">${n.icon}</span>
+          <strong>${n.id}</strong>
+          <span>${done ? 'Linked' : 'Add'}</span>
+        </div>`;
+      }).join("");
+      if (preselect && !linkedSet.has(preselect.toLowerCase())) pickLinkNet(preselect);
+      else linkFormBox.style.display = "none";
+      linkSheet.classList.add("open");
+    }
+
+    function pickLinkNet(platform){
+      linkingPlatform = platform;
+      linkFormLabel.textContent = `${platform} username or profile link`;
+      linkUsernameInput.value = "";
+      setMsg("linkMsg", "", "");
+      linkFormBox.style.display = "block";
+    }
+
+    async function saveLinkedAccount(){
+      if(!currentUser || !linkingPlatform) return;
+      const raw = linkUsernameInput.value.trim();
+      const handle = normalizeHandle(raw);
+      if(!handle || handle.length < 2) return setMsg("linkMsg", "Enter a valid username or profile link.", "err");
+
+      const { error } = await sb.from("linked_accounts").insert({
+        user_id: currentUser.id,
+        platform: linkingPlatform,
+        username: handle,
+        profile_url: /^https?:\/\//i.test(raw) ? raw : null,
+        status: "active"
+      });
+
+      if(error){
+        if (error.code === "23505" || /duplicate|unique/i.test(error.message)) {
+          return setMsg("linkMsg", "This account is already linked to another user or your profile.", "err");
+        }
+        return setMsg("linkMsg", error.message, "err");
+      }
+
+      setMsg("linkMsg", `${linkingPlatform} (@${handle}) linked successfully.`, "ok");
+      await loadLinkedAccounts();
+      setTimeout(closeSheets, 600);
     }
 
     async function createOrder(){
@@ -403,8 +652,9 @@
     async function loadOrders(){
       const { data, error } = await sb.from("orders").select("*").order("created_at",{ascending:false});
       if(error){ ordersContainer.innerHTML=`<p class="msg err">${esc(error.message)}</p>`; return; }
-      allOrders = data || []; stOpen.textContent = allOrders.length;
+      allOrders = data || [];
       ordersContainer.innerHTML = allOrders.map(o=>`<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div><button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button></div>`).join("");
+      renderHomeNetworks();
     }
 
     async function submitProof(orderId){
@@ -421,9 +671,10 @@
       const pending = allSubs.filter(s=>s.status==="pending").length;
       const approved = allSubs.filter(s=>s.status==="approved").length;
       const rejected = allSubs.filter(s=>s.status==="rejected").length;
-      stReview.textContent=pending; stPaid.textContent=approved;
+      stReview.textContent=`${pending} tasks`;
       mtAll.textContent=allSubs.length; mtRev.textContent=pending; mtRej.textContent=rejected; mtPaid.textContent=approved;
       subsContainer.innerHTML = allSubs.map(s=>`<div class="task-item"><div><span class="badge ${esc(s.status)}">${esc(s.status)}</span><div>${esc(s.proof_text)}</div></div></div>`).join("");
+      homeRecentTasks.innerHTML = allSubs.length ? allSubs.slice(0,4).map(s=>`<div class="task-item"><div><strong>Task submission</strong><div class="muted">${esc(s.proof_text)}</div></div><span class="badge ${esc(s.status)}">${esc(s.status)}</span></div>`).join("") : `<p class="muted">No recent tasks yet.</p>`;
     }
 
     async function loadWalletData(){
@@ -444,6 +695,8 @@
       stInCount.textContent=waitingSum>0?"pending":"no requests";
       stPaidOut.textContent=`$${paidSum.toFixed(2)}`;
       stPaidCount.textContent=`${paidReqs.length} payouts`;
+      stPaidAmt.textContent=`$${paidSum.toFixed(2)}`;
+      stPaid.textContent=`${paidReqs.length} payouts`;
       stEarned.textContent=`$${earnedSum.toFixed(2)}`;
 
       syncWalletLabels();
@@ -469,7 +722,7 @@
         const locked = Boolean(row?.locked);
         return `<div class="method-card">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-            <span class="net-dot" style="background:${m.color};">${m.icon}</span>
+            <span class="net-dot" style="background:${m.color};margin:0;">${m.icon}</span>
             <div style="min-width:0;">
               <strong>${m.title}</strong> <span class="muted">${m.sub}</span>
               <div class="muted" style="word-break:break-all;">${row?.address ? esc(row.address) : "Not set"}</div>
@@ -514,7 +767,7 @@
       wdMethods.innerHTML = PAYOUT_META.map(m=>`
         <div class="method-card ${m.id===selectedNet?"selected":""}" onclick="selectedNet='${m.id}';renderWithdrawMethods();syncWalletLabels();">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="net-dot" style="background:${m.color};">${m.icon}</span>
+            <span class="net-dot" style="background:${m.color};margin:0;">${m.icon}</span>
             <div><strong>${m.title}</strong> <span class="muted">${m.sub}</span><div class="muted">from $${m.min.toFixed(2)} · ${m.fee ? `Fee $${m.fee.toFixed(2)}` : "no fee"}</div></div>
           </div>
           <span>${m.id===selectedNet?"✓":""}</span>
