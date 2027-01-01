@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Taskora — Admin Panel</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --bg:#070709; --panel:#131317; --panel2:#1b1b21; --text:#f4f4f6; --muted:#9ca3af; --accent:#f97316; --ok:#22c55e; --bad:#ef4444; --warn:#facc15; --border:rgba(255,255,255,.1); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:14px; }
+    .wrap { max-width:780px; margin:0 auto; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; }
+    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+    .stat { background:var(--panel2); border:1px solid var(--border); border-radius:14px; padding:12px; }
+    .stat strong { display:block; font-size:1.25rem; margin-top:4px; }
+    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
+    button { border:1px solid var(--border); background:var(--panel2); color:var(--text); border-radius:11px; padding:9px 14px; font-weight:700; cursor:pointer; }
+    button.active, button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+    button.ok { background:rgba(34,197,94,.18); border-color:rgba(34,197,94,.45); color:#86efac; }
+    button.bad { background:rgba(239,68,68,.18); border-color:rgba(239,68,68,.45); color:#fca5a5; }
+    .row { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; background:var(--panel2); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-top:10px; }
+    .muted { color:var(--muted); font-size:.84rem; word-break:break-all; }
+    .badge { padding:3px 9px; border-radius:999px; font-size:.72rem; font-weight:800; text-transform:uppercase; }
+    .pending { background:rgba(250,204,21,.2); color:#fde047; }
+    .paid, .approved { background:rgba(34,197,94,.2); color:#86efac; }
+    .rejected { background:rgba(239,68,68,.2); color:#fca5a5; }
+    input { width:100%; padding:11px 12px; border-radius:12px; border:1px solid var(--border); background:var(--panel2); color:var(--text); margin-top:8px; }
+    .actions { display:flex; gap:8px; flex-wrap:wrap; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card" id="adminLoginCard">
+      <h2 style="margin:0 0 6px;">Admin Sign In</h2>
+      <div class="muted">Sign in with your Supabase account.</div>
+      <input id="admEmail" type="email" placeholder="Admin email" />
+      <input id="admPass" type="password" placeholder="Password" />
+      <button class="primary" style="margin-top:12px;width:100%;" onclick="adminLogin()">Sign in</button>
+      <div class="muted" id="admMsg" style="margin-top:8px;"></div>
+    </div>
+
+    <div id="adminApp" style="display:none;">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 style="margin:0;">Taskora Admin</h2>
+            <div class="muted" id="admWho"></div>
+          </div>
+          <div class="actions">
+            <button onclick="loadAdminAll()">Refresh</button>
+            <button onclick="adminLogout()">Sign out</button>
+          </div>
+        </div>
+        <div class="grid3" style="margin-top:12px;">
+          <div class="stat"><span class="muted">Total Paid Out</span><strong id="admPaidSum">$0.00</strong></div>
+          <div class="stat"><span class="muted">Pending Payouts</span><strong id="admPendingSum">$0.00</strong></div>
+          <div class="stat"><span class="muted">Pending Reviews</span><strong id="admReviewCount">0</strong></div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="active" data-t="payouts" onclick="switchAdminTab('payouts')">Payouts</button>
+        <button data-t="reviews" onclick="switchAdminTab('reviews')">Task Reviews</button>
+        <button data-t="accounts" onclick="switchAdminTab('accounts')">Linked Accounts</button>
+      </div>
+
+      <div class="card" id="sec-payouts"></div>
+      <div class="card" id="sec-reviews" style="display:none;"></div>
+      <div class="card" id="sec-accounts" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    let payouts = [], reviews = [], accounts = [];
+
+    function esc(s){ return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+    function switchAdminTab(tab){
+      ["payouts","reviews","accounts"].forEach(t => document.getElementById("sec-"+t).style.display = t===tab ? "block" : "none");
+      document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.t===tab));
+    }
+
+    async function adminLogin(){
+      const email = admEmail.value.trim(), password = admPass.value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) { admMsg.textContent = error.message; return; }
+      const role = data.user?.user_metadata?.role || "";
+      const { data: prof } = await sb.from("profiles").select("role").eq("id", data.user.id).maybeSingle();
+      if (prof?.role !== "admin" && role !== "admin") {
+        admMsg.textContent = "Note: Set profiles.role = 'admin' in Supabase for strict admin protection.";
+      }
+      showAdminApp(data.user);
+    }
+
+    async function adminLogout(){ await sb.auth.signOut(); location.reload(); }
+
+    function showAdminApp(user){
+      adminLoginCard.style.display = "none";
+      adminApp.style.display = "block";
+      admWho.textContent = user.email || user.id;
+      loadAdminAll();
+    }
+
+    async function loadAdminAll(){
+      const [pRes, rRes, aRes] = await Promise.all([
+        sb.from("payout_requests").select("*").order("created_at", { ascending: false }),
+        sb.from("submissions").select("*").order("created_at", { ascending: false }),
+        sb.from("linked_accounts").select("*").order("platform", { ascending: true })
+      ]);
+      payouts = pRes.data || [];
+      reviews = rRes.data || [];
+      accounts = aRes.data || [];
+
+      const paidSum = payouts.filter(x => x.status === "paid" || x.status === "approved").reduce((a,b)=>a+Number(b.amount||0),0);
+      const pendSum = payouts.filter(x => x.status === "pending").reduce((a,b)=>a+Number(b.amount||0),0);
+      const pendRev = reviews.filter(x => x.status === "pending").length;
+
+      admPaidSum.textContent = `$${paidSum.toFixed(2)}`;
+      admPendingSum.textContent = `$${pendSum.toFixed(2)}`;
+      admReviewCount.textContent = String(pendRev);
+
+      renderPayouts();
+      renderReviews();
+      renderAccounts();
+    }
+
+    function renderPayouts(){
+      const el = document.getElementById("sec-payouts");
+      el.innerHTML = `<h3 style="margin:0 0 6px;">Payout Requests</h3>` + (payouts.length ? payouts.map(p => `
+        <div class="row">
+          <div>
+            <strong>$${Number(p.amount||0).toFixed(2)}</strong> · <span class="badge ${esc(p.status)}">${esc(p.status)}</span>
+            <div class="muted">${esc(p.network)} · ${esc(p.address)}</div>
+            <div class="muted">User: ${esc(p.user_id)}</div>
+          </div>
+          <div class="actions">
+            <button onclick="navigator.clipboard?.writeText('${esc(p.address)}')">Copy Addr</button>
+            ${p.status === "pending" ? `
+              <button class="ok" onclick="markPaid('${esc(p.id)}')">Mark Paid</button>
+              <button class="bad" onclick="rejectPayout('${esc(p.id)}','${esc(p.user_id)}',${Number(p.amount||0)})">Reject & Refund</button>
+            ` : ""}
+          </div>
+        </div>
+      `).join("") : `<div class="muted">No payout requests.</div>`);
+    }
+
+    async function markPaid(id){
+      const { error } = await sb.rpc("mark_payout_paid", { p_req_id: id });
+      if (error) {
+        await sb.from("payout_requests").update({ status: "paid" }).eq("id", id);
+      }
+      await loadAdminAll();
+    }
+
+    async function rejectPayout(id, userId, amount){
+      await sb.from("payout_requests").update({ status: "rejected" }).eq("id", id);
+      const { data: prof } = await sb.from("profiles").select("balance").eq("id", userId).single();
+      const nextBal = Number(prof?.balance || 0) + Number(amount || 0);
+      await sb.from("profiles").update({ balance: nextBal }).eq("id", userId);
+      await loadAdminAll();
+    }
+
+    function renderReviews(){
+      const el = document.getElementById("sec-reviews");
+      el.innerHTML = `<h3 style="margin:0 0 6px;">Task Submissions (Instagram & All)</h3>` + (reviews.length ? reviews.map(r => `
+        <div class="row">
+          <div>
+            <strong>Submission #${esc(String(r.id).slice(0,8))}</strong> · <span class="badge ${esc(r.status)}">${esc(r.status)}</span>
+            <div class="muted">Proof: ${esc(r.proof_text || "")}</div>
+            <div class="muted">Worker: ${esc(r.worker_id)} · Order: ${esc(r.order_id)}</div>
+          </div>
+          <div class="actions">
+            ${r.status === "pending" ? `
+              <button class="ok" onclick="approveSub('${esc(r.id)}')">Approve</button>
+              <button class="bad" onclick="rejectSub('${esc(r.id)}')">Reject</button>
+            ` : ""}
+          </div>
+        </div>
+      `).join("") : `<div class="muted">No submissions.</div>`);
+    }
+
+    async function approveSub(id){
+      const { error } = await sb.rpc("approve_submission", { p_sub_id: id });
+      if (error) alert(error.message);
+      await loadAdminAll();
+    }
+
+    async function rejectSub(id){
+      await sb.from("submissions").update({ status: "rejected" }).eq("id", id);
+      await loadAdminAll();
+    }
+
+    function renderAccounts(){
+      const el = document.getElementById("sec-accounts");
+      el.innerHTML = `<h3 style="margin:0 0 6px;">Linked Social Accounts</h3>` + (accounts.length ? accounts.map(a => `
+        <div class="row">
+          <div>
+            <strong>${esc(a.platform)}</strong> — @${esc(a.username || "unlinked")}
+            <div class="muted">Status: ${esc(a.status || "")} · Unlinks: ${esc(a.change_count || 0)} · User: ${esc(a.user_id)}</div>
+          </div>
+          <div class="actions">
+            ${a.cooldown_until ? `<button class="ok" onclick="unlockAcc('${esc(a.id)}')">Unlock</button>` : ""}
+          </div>
+        </div>
+      `).join("") : `<div class="muted">No linked accounts.</div>`);
+    }
+
+    async function unlockAcc(id){
+      await sb.from("linked_accounts").update({ cooldown_until: null }).eq("id", id);
+      await loadAdminAll();
+    }
+
+    (async () => {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session?.user) showAdminApp(session.user);
+    })();
+  </script>
+</body>
+</html>
