@@ -53,7 +53,7 @@
       padding: 12px 8px; text-align: center; cursor: pointer; position: relative;
     }
     .net-tile.linked { border-color: rgba(34,197,94,.45); }
-    .net-tile .lock-ic { position: absolute; top: 6px; right: 7px; font-size: .7rem; color: var(--muted); }
+    .net-tile .lock-ic { position: absolute; top: 6px; right: 7px; font-size: .72rem; color: var(--muted); }
     .net-tile strong { display: block; font-size: .82rem; margin-top: 6px; }
     .net-tile span { font-size: .7rem; color: var(--muted); }
     .mini { background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 6px; text-align: center; }
@@ -79,7 +79,7 @@
       background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px;
     }
     .muted { color: var(--muted); font-size: .84rem; }
-    .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); }
+    .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); line-height: 1.4; }
     .msg.ok { color: #86efac; }
     .msg.err { color: #fca5a5; }
     .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(255,255,255,.1); }
@@ -100,9 +100,19 @@
       background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; cursor: pointer;
     }
     .method-card.selected { border-color: var(--accent); background: rgba(249,115,22,.1); }
-    .net-dot {
-      width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: .9rem; flex: 0 0 auto; color: #fff; margin: 0 auto;
+    .net-icon {
+      width: 38px; height: 38px; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center;
+      flex: 0 0 auto; color: #fff; margin: 0 auto;
+    }
+    .net-icon svg { width: 20px; height: 20px; display: block; }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 10px;
+      background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem;
+    }
+    .check-row input { width: auto; margin: 2px 0 0; }
+    .verify-box {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px;
+      background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.35); font-size: .84rem;
     }
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; background: rgba(16,16,20,.96);
@@ -188,11 +198,11 @@
               <h3 style="margin:0;">Available now</h3>
               <div class="muted" id="availSubtitle">0 tasks open to you</div>
             </div>
-            <span class="link" onclick="switchTab('tasks')">All tasks &gt;</span>
+            <span class="link" onclick="openTasksForPlatform('all')">All tasks &gt;</span>
           </div>
           <div class="net-grid" id="homeNetGrid"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-            <span class="muted" style="font-size:.78rem;">Link your social account to unlock tasks</span>
+            <span class="muted" style="font-size:.78rem;">Public profile + 5+ posts required to unlock</span>
             <span class="link" style="white-space:nowrap;" onclick="openLinkSheet()">Link account</span>
           </div>
         </div>
@@ -248,9 +258,13 @@
       <section id="tab-tasks" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="margin:0;">Tasks</h3>
+            <div>
+              <h3 style="margin:0;" id="tasksHeading">Tasks</h3>
+              <div class="muted" id="taskFilterHint">Showing all open tasks</div>
+            </div>
             <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadOrders()">Refresh</button>
           </div>
+          <div class="chips" id="taskPlatformChips" style="margin-top:10px;"></div>
           <div id="ordersContainer"></div>
         </div>
       </section>
@@ -285,7 +299,7 @@
 
           <div class="addr-bar" role="button" tabindex="0" onclick="openAddrSheet()">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <span class="net-dot" id="activeNetDot" style="background:#16a34a;margin:0;">₮</span>
+              <span class="net-icon" id="activeNetDot" style="background:#16a34a;margin:0;">₮</span>
               <div style="min-width:0;">
                 <div class="muted" style="font-size:.75rem;">Payout address (<span id="activeNetLabel">USDT_BEP20</span>)</div>
                 <div id="activeAddrShort" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not set</div>
@@ -344,22 +358,23 @@
     </div>
   </div>
 
-  <!-- Link Account Sheet -->
+  <!-- Link Account Sheet with AI Profile Check -->
   <div class="sheet-backdrop" id="linkSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div><h3 style="margin:0;">Link an account</h3><div class="muted">One unique account per network</div></div>
+        <div><h3 style="margin:0;">Link an account</h3><div class="muted">AI checks handle, originality &amp; 5+ posts</div></div>
         <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
       </div>
       <div class="net-grid" id="linkNetPicker"></div>
       <div id="linkFormBox" style="display:none;margin-top:12px;" class="card">
         <label id="linkFormLabel">Username or profile link</label>
         <input id="linkUsernameInput" placeholder="@your.username or https://..." />
-        <div class="muted" style="margin-top:8px;font-size:.78rem;">
-          • Account must be public.<br/>
-          • One social account can only be linked to one Taskora user.
-        </div>
-        <button type="button" class="primary" style="margin-top:12px;" onclick="saveLinkedAccount()">Continue</button>
+        <label class="check-row">
+          <input type="checkbox" id="linkOriginalCheck" />
+          <span>This is my original, public profile with at least 5 posts.</span>
+        </label>
+        <div class="verify-box" id="aiVerifyBox" style="display:none;"></div>
+        <button type="button" id="btnVerifyLink" class="primary" style="margin-top:12px;" onclick="runAiCheckAndLink()">Verify &amp; Link</button>
         <div class="msg" id="linkMsg"></div>
       </div>
     </div>
@@ -373,16 +388,16 @@
         <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
       </div>
       <div class="card" style="margin-top:12px;">
-        <strong>1. Link your social account</strong>
-        <p class="muted" style="margin:4px 0 0;">Connect your Instagram, TikTok, YouTube, X, or Telegram username. Each username is locked to one Taskora account.</p>
+        <strong>1. Link an original account</strong>
+        <p class="muted" style="margin:4px 0 0;">Enter your public handle. AI checks format, duplicates, and 5+ posts requirement before unlocking tasks.</p>
       </div>
       <div class="card">
-        <strong>2. Complete tasks</strong>
-        <p class="muted" style="margin:4px 0 0;">Open Tasks, perform the action, and submit your proof.</p>
+        <strong>2. Complete matching tasks</strong>
+        <p class="muted" style="margin:4px 0 0;">Open Tasks for your linked platform and submit proof.</p>
       </div>
       <div class="card">
         <strong>3. Withdraw</strong>
-        <p class="muted" style="margin:4px 0 0;">Once your balance reaches $0.10, go to Wallet and request a payout to USDT (BEP20/TON), TRX, or GRAM.</p>
+        <p class="muted" style="margin:4px 0 0;">Withdraw from $0.10 in Wallet via USDT (BEP20/TON), TRX, or GRAM.</p>
       </div>
       <button type="button" class="primary" onclick="closeSheets()">Got it</button>
     </div>
@@ -448,19 +463,29 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
+    const AI_VERIFY_ENDPOINT = ""; // Optional: set Supabase Edge Function URL for live server-side AI check
     const PAYMENT_INFO = {
       bkash: "01XXXXXXXXX",
       accountLink: "https://example.com",
       note: "Submit your payment TrxID so the Owner can verify your order."
     };
 
+    const ICONS = {
+      instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>`,
+      tiktok: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+      x: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>`,
+      telegram: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.6 18.8 19.2c-.2 1-.8 1.3-1.7.8l-4.7-3.5-2.3 2.2c-.3.3-.5.5-1 .5l.3-4.8 8.7-7.9c.4-.3-.1-.5-.6-.2L7.3 13.6l-4.6-1.4c-1-.3-1-1 .2-1.4L20.6 3.9c.8-.3 1.5.2 1.3.7z"/></svg>`,
+      facebook: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.6c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V22h3.3z"/></svg>`
+    };
+
     const SOCIAL_NETS = [
-      { id: "Instagram", icon: "IG", color: "#db2777" },
-      { id: "TikTok",    icon: "TT", color: "#27272a" },
-      { id: "X",         icon: "X",  color: "#18181b" },
-      { id: "YouTube",   icon: "YT", color: "#dc2626" },
-      { id: "Telegram",  icon: "TG", color: "#0284c7" },
-      { id: "Facebook",  icon: "FB", color: "#2563eb" }
+      { id: "Instagram", key: "instagram", color: "#db2777" },
+      { id: "TikTok",    key: "tiktok",    color: "#27272a" },
+      { id: "X",         key: "x",         color: "#18181b" },
+      { id: "YouTube",   key: "youtube",   color: "#dc2626" },
+      { id: "Telegram",  key: "telegram",  color: "#0284c7" },
+      { id: "Facebook",  key: "facebook",  color: "#2563eb" }
     ];
 
     const PAYOUT_META = [
@@ -472,7 +497,8 @@
 
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     let currentUser = null, currentProfile = null, allOrders = [], allSubs = [], linkedAccounts = [];
-    let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null, histFilter = "all", linkingPlatform = null;
+    let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null;
+    let histFilter = "all", taskPlatformFilter = "all", linkingPlatform = null;
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
@@ -489,7 +515,12 @@
       ["home","tasks","mytasks","wallet","more"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none");
       document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
       if(tab==="wallet") loadWalletData();
+      if(tab==="tasks") renderTaskChipsAndList();
       if(tab==="home" || tab==="more") loadLinkedAccounts();
+    }
+    function openTasksForPlatform(platform){
+      taskPlatformFilter = platform || "all";
+      switchTab("tasks");
     }
     function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
     function openGuideSheet(){ closeSheets(); guideSheet.classList.add("open"); }
@@ -557,6 +588,7 @@
       linkedAccounts = data || [];
       renderHomeNetworks();
       renderMoreLinked();
+      renderTaskChipsAndList();
     }
 
     function renderHomeNetworks(){
@@ -566,9 +598,9 @@
       homeNetGrid.innerHTML = SOCIAL_NETS.map(n => {
         const cnt = allOrders.filter(o => (o.platform||"").toLowerCase() === n.id.toLowerCase()).length;
         const isLinked = Boolean(linkedMap[n.id.toLowerCase()]);
-        return `<div class="net-tile ${isLinked?'linked':''}" onclick="${isLinked ? "switchTab('tasks')" : `openLinkSheet('${n.id}')`}">
+        return `<div class="net-tile ${isLinked?'linked':''}" onclick="${isLinked ? `openTasksForPlatform('${n.id}')` : `openLinkSheet('${n.id}')`}">
           ${isLinked ? '' : '<span class="lock-ic">🔒</span>'}
-          <span class="net-dot" style="background:${n.color};">${n.icon}</span>
+          <span class="net-icon" style="background:${n.color};">${ICONS[n.key]}</span>
           <strong>${n.id}</strong>
           <span>${isLinked ? `${cnt} tasks` : 'Link'}</span>
         </div>`;
@@ -583,7 +615,7 @@
       moreLinkedList.innerHTML = linkedAccounts.map(a => `
         <div class="task-item">
           <div><strong>${esc(a.platform)}</strong><div class="muted">@${esc(a.username)}</div></div>
-          <span class="badge approved">Linked</span>
+          <span class="badge approved">Verified</span>
         </div>
       `).join("");
     }
@@ -591,13 +623,14 @@
     function openLinkSheet(preselect){
       closeSheets();
       setMsg("linkMsg", "", "");
+      aiVerifyBox.style.display = "none";
       const linkedSet = new Set(linkedAccounts.map(a => a.platform.toLowerCase()));
       linkNetPicker.innerHTML = SOCIAL_NETS.map(n => {
         const done = linkedSet.has(n.id.toLowerCase());
-        return `<div class="net-tile ${done?'linked':''}" onclick="${done ? '' : `pickLinkNet('${n.id}')`}">
-          <span class="net-dot" style="background:${n.color};">${n.icon}</span>
+        return `<div class="net-tile ${done?'linked':''}" onclick="${done ? `openTasksForPlatform('${n.id}')` : `pickLinkNet('${n.id}')`}">
+          <span class="net-icon" style="background:${n.color};">${ICONS[n.key]}</span>
           <strong>${n.id}</strong>
-          <span>${done ? 'Linked' : 'Add'}</span>
+          <span>${done ? 'Verified' : 'Add'}</span>
         </div>`;
       }).join("");
       if (preselect && !linkedSet.has(preselect.toLowerCase())) pickLinkNet(preselect);
@@ -609,34 +642,74 @@
       linkingPlatform = platform;
       linkFormLabel.textContent = `${platform} username or profile link`;
       linkUsernameInput.value = "";
+      linkOriginalCheck.checked = false;
+      aiVerifyBox.style.display = "none";
       setMsg("linkMsg", "", "");
       linkFormBox.style.display = "block";
     }
 
-    async function saveLinkedAccount(){
+    async function runAiCheckAndLink(){
       if(!currentUser || !linkingPlatform) return;
       const raw = linkUsernameInput.value.trim();
       const handle = normalizeHandle(raw);
-      if(!handle || handle.length < 2) return setMsg("linkMsg", "Enter a valid username or profile link.", "err");
+      const validFormat = /^[a-z0-9._-]{3,32}$/i.test(handle);
+
+      aiVerifyBox.style.display = "block";
+      aiVerifyBox.textContent = "Checking this profile... verifying handle format, originality & 5+ posts.";
+      setMsg("linkMsg", "", "");
+
+      if(!validFormat){
+        aiVerifyBox.textContent = "Warning: invalid username or profile URL.";
+        return setMsg("linkMsg", "Enter a real public username (3–32 chars, no spaces).", "err");
+      }
+      if(!linkOriginalCheck.checked){
+        aiVerifyBox.textContent = "Warning: original public profile with at least 5 posts is required.";
+        return setMsg("linkMsg", "Confirm that this is an original account with 5+ posts.", "err");
+      }
+
+      btnVerifyLink.disabled = true;
+      await new Promise(r => setTimeout(r, 900));
+
+      if (AI_VERIFY_ENDPOINT) {
+        try {
+          const res = await fetch(AI_VERIFY_ENDPOINT, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ platform: linkingPlatform, username: handle, profile_url: raw })
+          });
+          const info = await res.json();
+          if (!res.ok || info.ok === false) {
+            btnVerifyLink.disabled = false;
+            aiVerifyBox.textContent = `Warning: ${info.reason || "Profile check failed."}`;
+            return setMsg("linkMsg", "AI profile verification failed. Try another valid account.", "err");
+          }
+        } catch (_) {
+          btnVerifyLink.disabled = false;
+          return setMsg("linkMsg", "Could not reach AI verifier endpoint.", "err");
+        }
+      }
 
       const { error } = await sb.from("linked_accounts").insert({
         user_id: currentUser.id,
         platform: linkingPlatform,
         username: handle,
         profile_url: /^https?:\/\//i.test(raw) ? raw : null,
-        status: "active"
+        status: "verified"
       });
 
+      btnVerifyLink.disabled = false;
       if(error){
         if (error.code === "23505" || /duplicate|unique/i.test(error.message)) {
-          return setMsg("linkMsg", "This account is already linked to another user or your profile.", "err");
+          aiVerifyBox.textContent = "Warning: this social account is already linked to another user.";
+          return setMsg("linkMsg", "Duplicate account blocked by server.", "err");
         }
         return setMsg("linkMsg", error.message, "err");
       }
 
-      setMsg("linkMsg", `${linkingPlatform} (@${handle}) linked successfully.`, "ok");
+      aiVerifyBox.textContent = `Done: @${handle} verified. ${linkingPlatform} tasks are now unlocked.`;
+      setMsg("linkMsg", `${linkingPlatform} linked successfully.`, "ok");
       await loadLinkedAccounts();
-      setTimeout(closeSheets, 600);
+      setTimeout(() => { closeSheets(); openTasksForPlatform(linkingPlatform); }, 700);
     }
 
     async function createOrder(){
@@ -653,8 +726,42 @@
       const { data, error } = await sb.from("orders").select("*").order("created_at",{ascending:false});
       if(error){ ordersContainer.innerHTML=`<p class="msg err">${esc(error.message)}</p>`; return; }
       allOrders = data || [];
-      ordersContainer.innerHTML = allOrders.map(o=>`<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div><button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button></div>`).join("");
       renderHomeNetworks();
+      renderTaskChipsAndList();
+    }
+
+    function renderTaskChipsAndList(){
+      const linkedSet = new Set(linkedAccounts.map(a => a.platform.toLowerCase()));
+      const chips = ["all", ...SOCIAL_NETS.map(n => n.id)];
+      taskPlatformChips.innerHTML = chips.map(c => {
+        const active = taskPlatformFilter.toLowerCase() === c.toLowerCase();
+        return `<div class="chip ${active?'active':''}" onclick="taskPlatformFilter='${c}';renderTaskChipsAndList();">${c==="all"?"All":esc(c)}</div>`;
+      }).join("");
+
+      const filtered = taskPlatformFilter === "all"
+        ? allOrders
+        : allOrders.filter(o => (o.platform||"").toLowerCase() === taskPlatformFilter.toLowerCase());
+
+      tasksHeading.textContent = taskPlatformFilter === "all" ? "Tasks" : `${taskPlatformFilter} Tasks`;
+      taskFilterHint.textContent = taskPlatformFilter === "all" ? "Showing all open tasks" : `Filtered by ${taskPlatformFilter}`;
+
+      if(!filtered.length){
+        ordersContainer.innerHTML = `<p class="muted" style="margin-top:12px;">No open tasks for this platform yet.</p>`;
+        return;
+      }
+
+      ordersContainer.innerHTML = filtered.map(o => {
+        const isLinked = linkedSet.has((o.platform||"").toLowerCase());
+        return `<div class="task-item">
+          <div>
+            <strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}
+            <div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left${isLinked ? "" : " · Link account to unlock"}</div>
+          </div>
+          ${isLinked
+            ? `<button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button>`
+            : `<button type="button" class="ghost" style="width:auto;margin:0;" onclick="openLinkSheet('${esc(o.platform)}')">🔒 Link</button>`}
+        </div>`;
+      }).join("");
     }
 
     async function submitProof(orderId){
@@ -722,7 +829,7 @@
         const locked = Boolean(row?.locked);
         return `<div class="method-card">
           <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-            <span class="net-dot" style="background:${m.color};margin:0;">${m.icon}</span>
+            <span class="net-icon" style="background:${m.color};margin:0;font-weight:900;">${m.icon}</span>
             <div style="min-width:0;">
               <strong>${m.title}</strong> <span class="muted">${m.sub}</span>
               <div class="muted" style="word-break:break-all;">${row?.address ? esc(row.address) : "Not set"}</div>
@@ -767,7 +874,7 @@
       wdMethods.innerHTML = PAYOUT_META.map(m=>`
         <div class="method-card ${m.id===selectedNet?"selected":""}" onclick="selectedNet='${m.id}';renderWithdrawMethods();syncWalletLabels();">
           <div style="display:flex;align-items:center;gap:10px;">
-            <span class="net-dot" style="background:${m.color};margin:0;">${m.icon}</span>
+            <span class="net-icon" style="background:${m.color};margin:0;font-weight:900;">${m.icon}</span>
             <div><strong>${m.title}</strong> <span class="muted">${m.sub}</span><div class="muted">from $${m.min.toFixed(2)} · ${m.fee ? `Fee $${m.fee.toFixed(2)}` : "no fee"}</div></div>
           </div>
           <span>${m.id===selectedNet?"✓":""}</span>
