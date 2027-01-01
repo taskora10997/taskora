@@ -114,6 +114,8 @@
       margin-top: 10px; padding: 10px 12px; border-radius: 12px;
       background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.35); font-size: .84rem;
     }
+    .chart-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .chart-svg { width: 100%; height: 120px; display: block; }
     nav.bottom {
       position: fixed; bottom: 0; left: 0; right: 0; background: rgba(16,16,20,.96);
       backdrop-filter: blur(10px); border-top: 1px solid var(--border);
@@ -189,6 +191,21 @@
             <div class="mini"><strong id="stReviewAmt">$0.00</strong><span id="stReview">0 tasks</span></div>
             <div class="mini"><strong id="stPaidAmt">$0.00</strong><span id="stPaid">0 payouts</span></div>
           </div>
+
+          <!-- Activity Graph (Last 4 days & 30 days) -->
+          <div class="chart-box">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+              <div>
+                <strong style="font-size:.86rem;">Earnings graph</strong>
+                <div class="muted" id="chartSummary" style="font-size:.74rem;">Last 4 days: $0.00 · 30 days: $0.00</div>
+              </div>
+              <div class="chips" style="padding:0;">
+                <div class="chip active" id="chip4d" onclick="setChartRange('4d', this)">4d</div>
+                <div class="chip" id="chip30d" onclick="setChartRange('30d', this)">30d</div>
+              </div>
+            </div>
+            <svg class="chart-svg" id="earningsChart" viewBox="0 0 360 120"></svg>
+          </div>
         </div>
 
         <!-- Available Now / Link Networks -->
@@ -202,7 +219,7 @@
           </div>
           <div class="net-grid" id="homeNetGrid"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-            <span class="muted" style="font-size:.78rem;">Public profile + 5+ posts required to unlock</span>
+            <span class="muted" style="font-size:.78rem;">Public profile + 5+ posts · Link stays open</span>
             <span class="link" style="white-space:nowrap;" onclick="openLinkSheet()">Link account</span>
           </div>
         </div>
@@ -219,12 +236,12 @@
           <div id="homeRecentTasks" style="margin-top:8px;"><p class="muted">No recent tasks yet.</p></div>
         </div>
 
-        <!-- Invite Friends -->
+        <!-- Invite Friends (unique per user) -->
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div>
               <h3 style="margin:0;">Invite friends</h3>
-              <div class="muted">Share your referral link</div>
+              <div class="muted" id="refCodeLabel">Your personal referral link</div>
             </div>
           </div>
           <input id="refLinkInput" readonly style="margin-top:10px;font-size:.82rem;" />
@@ -299,7 +316,7 @@
 
           <div class="addr-bar" role="button" tabindex="0" onclick="openAddrSheet()">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <span class="net-icon" id="activeNetDot" style="background:#16a34a;margin:0;">₮</span>
+              <span class="net-icon" id="activeNetDot" style="background:#16a34a;margin:0;font-weight:900;">₮</span>
               <div style="min-width:0;">
                 <div class="muted" style="font-size:.75rem;">Payout address (<span id="activeNetLabel">USDT_BEP20</span>)</div>
                 <div id="activeAddrShort" style="font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not set</div>
@@ -358,7 +375,7 @@
     </div>
   </div>
 
-  <!-- Link Account Sheet with AI Profile Check -->
+  <!-- Link Account Sheet (always accessible even if Instagram is linked) -->
   <div class="sheet-backdrop" id="linkSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -380,7 +397,7 @@
     </div>
   </div>
 
-  <!-- How It Works Guide Sheet -->
+  <!-- Guide Sheet -->
   <div class="sheet-backdrop" id="guideSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -389,15 +406,15 @@
       </div>
       <div class="card" style="margin-top:12px;">
         <strong>1. Link an original account</strong>
-        <p class="muted" style="margin:4px 0 0;">Enter your public handle. AI checks format, duplicates, and 5+ posts requirement before unlocking tasks.</p>
+        <p class="muted" style="margin:4px 0 0;">Link stays available in Home so you can add or update accounts anytime.</p>
       </div>
       <div class="card">
-        <strong>2. Complete matching tasks</strong>
-        <p class="muted" style="margin:4px 0 0;">Open Tasks for your linked platform and submit proof.</p>
+        <strong>2. Complete tasks &amp; track graph</strong>
+        <p class="muted" style="margin:4px 0 0;">Earnings update your 4-day and 30-day graph automatically.</p>
       </div>
       <div class="card">
         <strong>3. Withdraw</strong>
-        <p class="muted" style="margin:4px 0 0;">Withdraw from $0.10 in Wallet via USDT (BEP20/TON), TRX, or GRAM.</p>
+        <p class="muted" style="margin:4px 0 0;">Save your payout address once (unique per account) and request payouts from $0.10.</p>
       </div>
       <button type="button" class="primary" onclick="closeSheets()">Got it</button>
     </div>
@@ -407,23 +424,18 @@
   <div class="sheet-backdrop" id="addrSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div><h3 style="margin:0;">Payout addresses</h3><div class="muted">Where your payouts go</div></div>
+        <div><h3 style="margin:0;">Payout addresses</h3><div class="muted">Unique per account · Save to lock</div></div>
         <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
       </div>
       <div id="addrList"></div>
       <div id="addrEditor" style="display:none;margin-top:12px;" class="card">
         <label id="editNetLabel">Network</label>
-        <input id="editAddrInput" placeholder="Enter payout address" />
+        <input id="editAddrInput" placeholder="Paste payout address or link" />
         <div class="row" style="margin-top:10px;">
-          <button type="button" class="primary" onclick="saveSheetAddress(false)">Save</button>
+          <button type="button" class="primary" onclick="saveSheetAddress(false)">Continue (Save)</button>
           <button type="button" class="ghost" onclick="saveSheetAddress(true)">Save &amp; Lock</button>
         </div>
         <div class="msg" id="addrMsg"></div>
-      </div>
-      <div class="muted" style="margin-top:12px;line-height:1.5;">
-        <strong>GOOD TO KNOW</strong><br/>
-        • Each network has one address kept for your account.<br/>
-        • Until the first payout to it, you can change it if not locked.
       </div>
       <button type="button" class="primary" style="margin-top:14px;" onclick="closeSheets()">Done</button>
     </div>
@@ -463,7 +475,6 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    const AI_VERIFY_ENDPOINT = ""; // Optional: set Supabase Edge Function URL for live server-side AI check
     const PAYMENT_INFO = {
       bkash: "01XXXXXXXXX",
       accountLink: "https://example.com",
@@ -498,7 +509,7 @@
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
     let currentUser = null, currentProfile = null, allOrders = [], allSubs = [], linkedAccounts = [];
     let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null;
-    let histFilter = "all", taskPlatformFilter = "all", linkingPlatform = null;
+    let histFilter = "all", taskPlatformFilter = "all", linkingPlatform = null, chartRange = "4d";
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
@@ -518,10 +529,7 @@
       if(tab==="tasks") renderTaskChipsAndList();
       if(tab==="home" || tab==="more") loadLinkedAccounts();
     }
-    function openTasksForPlatform(platform){
-      taskPlatformFilter = platform || "all";
-      switchTab("tasks");
-    }
+    function openTasksForPlatform(platform){ taskPlatformFilter = platform || "all"; switchTab("tasks"); }
     function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
     function openGuideSheet(){ closeSheets(); guideSheet.classList.add("open"); }
 
@@ -568,18 +576,67 @@
       goalRemain.textContent = `$${Math.max(0, minGoal-bal).toFixed(2)} to go`;
       homeGoalRemain.textContent = `$${Math.max(0, minGoal-bal).toFixed(2)} to go`;
 
-      refLinkInput.value = `${location.origin}${location.pathname}?ref=${user.id.slice(0,8)}`;
+      const refCode = user.id.replace(/-/g,"").slice(0,8);
+      refCodeLabel.textContent = `Unique code: ${refCode}`;
+      refLinkInput.value = `${location.origin}${location.pathname}?ref=${refCode}`;
 
       await Promise.all([loadOrders(), loadSubs(), loadWalletData(), loadLinkedAccounts()]);
     }
 
-    function copyRefLink(){
-      navigator.clipboard?.writeText(refLinkInput.value);
-      setMsg("refMsg", "Referral link copied.", "ok");
+    function copyRefLink(){ navigator.clipboard?.writeText(refLinkInput.value); setMsg("refMsg","Personal referral link copied.","ok"); }
+    function shareRefLink(){ if(navigator.share) navigator.share({ title:"Taskora", url:refLinkInput.value }); else copyRefLink(); }
+
+    function setChartRange(range, el){
+      chartRange = range;
+      document.getElementById("chip4d").classList.toggle("active", range==="4d");
+      document.getElementById("chip30d").classList.toggle("active", range==="30d");
+      renderEarningsGraph();
     }
-    function shareRefLink(){
-      if (navigator.share) navigator.share({ title: "Taskora", url: refLinkInput.value });
-      else copyRefLink();
+
+    function renderEarningsGraph(){
+      const now = Date.now();
+      const dayMs = 86400000;
+      const approvedSubs = allSubs.filter(s => s.status === "approved");
+      const sumDays = days => approvedSubs.filter(s => (now - new Date(s.created_at || now).getTime()) <= days * dayMs)
+        .reduce((a,b) => a + Number(b.reward || 0), 0);
+
+      const d4 = sumDays(4);
+      const d30 = sumDays(30);
+      chartSummary.textContent = `Last 4 days: $${d4.toFixed(2)} · 30 days: $${d30.toFixed(2)}`;
+
+      const buckets = chartRange === "4d" ? 4 : 6;
+      const spanDays = chartRange === "4d" ? 1 : 5;
+      const vals = Array.from({ length: buckets }, (_, i) => {
+        const end = now - (buckets - 1 - i) * spanDays * dayMs;
+        const start = end - spanDays * dayMs;
+        return approvedSubs.filter(s => {
+          const t = new Date(s.created_at || now).getTime();
+          return t > start && t <= end;
+        }).reduce((a,b) => a + Number(b.reward || 0), 0);
+      });
+
+      const maxVal = Math.max(0.1, ...vals);
+      const w = 360, h = 120, padX = 24, padTop = 14, padBot = 24;
+      const step = (w - padX * 2) / Math.max(1, buckets - 1);
+      const pts = vals.map((v, i) => {
+        const x = padX + i * step;
+        const y = padTop + (1 - v / maxVal) * (h - padTop - padBot);
+        return [x, y, v];
+      });
+
+      const poly = pts.map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      const area = `${padX},${h-padBot} ${poly} ${pts[pts.length-1][0].toFixed(1)},${h-padBot}`;
+      const labels = pts.map((p, i) => {
+        const lbl = chartRange === "4d" ? `D${i+1}` : `${(i+1)*5}d`;
+        return `<text x="${p[0].toFixed(1)}" y="${h-6}" fill="#a1a1aa" font-size="10" text-anchor="middle">${lbl}</text><circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#f97316"/>`;
+      }).join("");
+
+      earningsChart.innerHTML = `
+        <line x1="${padX}" y1="${h-padBot}" x2="${w-padX}" y2="${h-padBot}" stroke="rgba(255,255,255,.15)" stroke-width="1"/>
+        <polygon points="${area}" fill="rgba(249,115,22,.18)"/>
+        <polyline points="${poly}" fill="none" stroke="#f97316" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        ${labels}
+      `;
     }
 
     async function loadLinkedAccounts(){
@@ -597,21 +654,18 @@
       availSubtitle.textContent = `${allOrders.length} tasks open to you`;
       homeNetGrid.innerHTML = SOCIAL_NETS.map(n => {
         const cnt = allOrders.filter(o => (o.platform||"").toLowerCase() === n.id.toLowerCase()).length;
-        const isLinked = Boolean(linkedMap[n.id.toLowerCase()]);
-        return `<div class="net-tile ${isLinked?'linked':''}" onclick="${isLinked ? `openTasksForPlatform('${n.id}')` : `openLinkSheet('${n.id}')`}">
-          ${isLinked ? '' : '<span class="lock-ic">🔒</span>'}
+        const acc = linkedMap[n.id.toLowerCase()];
+        return `<div class="net-tile ${acc?'linked':''}" onclick="openLinkSheet('${n.id}')">
+          ${acc ? '' : '<span class="lock-ic">🔒</span>'}
           <span class="net-icon" style="background:${n.color};">${ICONS[n.key]}</span>
           <strong>${n.id}</strong>
-          <span>${isLinked ? `${cnt} tasks` : 'Link'}</span>
+          <span>${acc ? `@${esc(acc.username)} · Link` : 'Link'}</span>
         </div>`;
       }).join("");
     }
 
     function renderMoreLinked(){
-      if(!linkedAccounts.length){
-        moreLinkedList.innerHTML = `<p class="muted">No social accounts linked yet.</p>`;
-        return;
-      }
+      if(!linkedAccounts.length){ moreLinkedList.innerHTML = `<p class="muted">No social accounts linked yet.</p>`; return; }
       moreLinkedList.innerHTML = linkedAccounts.map(a => `
         <div class="task-item">
           <div><strong>${esc(a.platform)}</strong><div class="muted">@${esc(a.username)}</div></div>
@@ -624,25 +678,27 @@
       closeSheets();
       setMsg("linkMsg", "", "");
       aiVerifyBox.style.display = "none";
-      const linkedSet = new Set(linkedAccounts.map(a => a.platform.toLowerCase()));
+      const linkedMap = {};
+      linkedAccounts.forEach(a => { linkedMap[a.platform.toLowerCase()] = a; });
       linkNetPicker.innerHTML = SOCIAL_NETS.map(n => {
-        const done = linkedSet.has(n.id.toLowerCase());
-        return `<div class="net-tile ${done?'linked':''}" onclick="${done ? `openTasksForPlatform('${n.id}')` : `pickLinkNet('${n.id}')`}">
+        const acc = linkedMap[n.id.toLowerCase()];
+        return `<div class="net-tile ${acc?'linked':''}" onclick="pickLinkNet('${n.id}')">
           <span class="net-icon" style="background:${n.color};">${ICONS[n.key]}</span>
           <strong>${n.id}</strong>
-          <span>${done ? 'Verified' : 'Add'}</span>
+          <span>${acc ? 'Change/Link' : 'Add'}</span>
         </div>`;
       }).join("");
-      if (preselect && !linkedSet.has(preselect.toLowerCase())) pickLinkNet(preselect);
+      if (preselect) pickLinkNet(preselect);
       else linkFormBox.style.display = "none";
       linkSheet.classList.add("open");
     }
 
     function pickLinkNet(platform){
       linkingPlatform = platform;
+      const existing = linkedAccounts.find(a => a.platform.toLowerCase() === platform.toLowerCase());
       linkFormLabel.textContent = `${platform} username or profile link`;
-      linkUsernameInput.value = "";
-      linkOriginalCheck.checked = false;
+      linkUsernameInput.value = existing ? existing.username : "";
+      linkOriginalCheck.checked = Boolean(existing);
       aiVerifyBox.style.display = "none";
       setMsg("linkMsg", "", "");
       linkFormBox.style.display = "block";
@@ -668,48 +724,29 @@
       }
 
       btnVerifyLink.disabled = true;
-      await new Promise(r => setTimeout(r, 900));
+      await new Promise(r => setTimeout(r, 700));
 
-      if (AI_VERIFY_ENDPOINT) {
-        try {
-          const res = await fetch(AI_VERIFY_ENDPOINT, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ platform: linkingPlatform, username: handle, profile_url: raw })
-          });
-          const info = await res.json();
-          if (!res.ok || info.ok === false) {
-            btnVerifyLink.disabled = false;
-            aiVerifyBox.textContent = `Warning: ${info.reason || "Profile check failed."}`;
-            return setMsg("linkMsg", "AI profile verification failed. Try another valid account.", "err");
-          }
-        } catch (_) {
-          btnVerifyLink.disabled = false;
-          return setMsg("linkMsg", "Could not reach AI verifier endpoint.", "err");
-        }
-      }
-
-      const { error } = await sb.from("linked_accounts").insert({
+      const { error } = await sb.from("linked_accounts").upsert({
         user_id: currentUser.id,
         platform: linkingPlatform,
         username: handle,
         profile_url: /^https?:\/\//i.test(raw) ? raw : null,
         status: "verified"
-      });
+      }, { onConflict: "user_id,platform" });
 
       btnVerifyLink.disabled = false;
       if(error){
         if (error.code === "23505" || /duplicate|unique/i.test(error.message)) {
           aiVerifyBox.textContent = "Warning: this social account is already linked to another user.";
-          return setMsg("linkMsg", "Duplicate account blocked by server.", "err");
+          return setMsg("linkMsg", "Duplicate account blocked.", "err");
         }
         return setMsg("linkMsg", error.message, "err");
       }
 
-      aiVerifyBox.textContent = `Done: @${handle} verified. ${linkingPlatform} tasks are now unlocked.`;
+      aiVerifyBox.textContent = `Done: @${handle} verified. ${linkingPlatform} tasks unlocked.`;
       setMsg("linkMsg", `${linkingPlatform} linked successfully.`, "ok");
       await loadLinkedAccounts();
-      setTimeout(() => { closeSheets(); openTasksForPlatform(linkingPlatform); }, 700);
+      setTimeout(closeSheets, 650);
     }
 
     async function createOrder(){
@@ -738,30 +775,19 @@
         return `<div class="chip ${active?'active':''}" onclick="taskPlatformFilter='${c}';renderTaskChipsAndList();">${c==="all"?"All":esc(c)}</div>`;
       }).join("");
 
-      const filtered = taskPlatformFilter === "all"
-        ? allOrders
-        : allOrders.filter(o => (o.platform||"").toLowerCase() === taskPlatformFilter.toLowerCase());
-
+      const filtered = taskPlatformFilter === "all" ? allOrders : allOrders.filter(o => (o.platform||"").toLowerCase() === taskPlatformFilter.toLowerCase());
       tasksHeading.textContent = taskPlatformFilter === "all" ? "Tasks" : `${taskPlatformFilter} Tasks`;
       taskFilterHint.textContent = taskPlatformFilter === "all" ? "Showing all open tasks" : `Filtered by ${taskPlatformFilter}`;
 
-      if(!filtered.length){
-        ordersContainer.innerHTML = `<p class="muted" style="margin-top:12px;">No open tasks for this platform yet.</p>`;
-        return;
-      }
-
-      ordersContainer.innerHTML = filtered.map(o => {
+      ordersContainer.innerHTML = filtered.length ? filtered.map(o => {
         const isLinked = linkedSet.has((o.platform||"").toLowerCase());
         return `<div class="task-item">
-          <div>
-            <strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}
-            <div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left${isLinked ? "" : " · Link account to unlock"}</div>
-          </div>
+          <div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div>
           ${isLinked
             ? `<button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button>`
             : `<button type="button" class="ghost" style="width:auto;margin:0;" onclick="openLinkSheet('${esc(o.platform)}')">🔒 Link</button>`}
         </div>`;
-      }).join("");
+      }).join("") : `<p class="muted" style="margin-top:12px;">No open tasks for this platform yet.</p>`;
     }
 
     async function submitProof(orderId){
@@ -782,6 +808,7 @@
       mtAll.textContent=allSubs.length; mtRev.textContent=pending; mtRej.textContent=rejected; mtPaid.textContent=approved;
       subsContainer.innerHTML = allSubs.map(s=>`<div class="task-item"><div><span class="badge ${esc(s.status)}">${esc(s.status)}</span><div>${esc(s.proof_text)}</div></div></div>`).join("");
       homeRecentTasks.innerHTML = allSubs.length ? allSubs.slice(0,4).map(s=>`<div class="task-item"><div><strong>Task submission</strong><div class="muted">${esc(s.proof_text)}</div></div><span class="badge ${esc(s.status)}">${esc(s.status)}</span></div>`).join("") : `<p class="muted">No recent tasks yet.</p>`;
+      renderEarningsGraph();
     }
 
     async function loadWalletData(){
@@ -793,7 +820,7 @@
       const { data: reqs, error: rErr } = await sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
       walletReqs = reqs || [];
 
-      const waitingSum = walletReqs.filter(r=>r.status==="waiting"||r.status==="pending").reduce((a,b)=>a+Number(b.amount||0),0);
+      const waitingSum = walletReqs.filter(r=>r.status==="pending"||r.status==="waiting").reduce((a,b)=>a+Number(b.amount||0),0);
       const paidReqs = walletReqs.filter(r=>r.status==="approved"||r.status==="paid");
       const paidSum = paidReqs.reduce((a,b)=>a+Number(b.amount||0),0);
       const earnedSum = allSubs.filter(s=>s.status==="approved").reduce((a,b)=>a+Number(b.reward||0),0) || Number(currentProfile?.balance||0);
@@ -843,7 +870,7 @@
 
     function startEditAddr(net){
       editingNet = net;
-      editNetLabel.textContent = `${net} Address`;
+      editNetLabel.textContent = `${net} Address / Link`;
       editAddrInput.value = walletAddrMap[net]?.address || "";
       setMsg("addrMsg","","");
       addrEditor.style.display = "block";
@@ -851,11 +878,28 @@
 
     async function saveSheetAddress(lockAfter){
       const address = editAddrInput.value.trim();
-      if(!editingNet || !address) return setMsg("addrMsg","Enter a valid payout address.","err");
-      const { error } = await sb.from("payout_addresses").upsert({
-        user_id:currentUser.id, network:editingNet, address, locked:lockAfter, updated_at:new Date().toISOString()
-      },{ onConflict:"user_id,network" });
-      if(error) return setMsg("addrMsg", error.message, "err");
+      if(!editingNet || address.length < 6) return setMsg("addrMsg","Enter a valid payout address or link.","err");
+
+      const { data: rpcRes, error: rpcErr } = await sb.rpc("claim_payout_address", {
+        p_network: editingNet,
+        p_address: address,
+        p_locked: lockAfter
+      });
+
+      if(rpcErr){
+        const { error } = await sb.from("payout_addresses").upsert({
+          user_id:currentUser.id, network:editingNet, address, locked:lockAfter, updated_at:new Date().toISOString()
+        }, { onConflict:"user_id,network" });
+        if(error){
+          if(error.code === "23505" || /duplicate|unique/i.test(error.message)){
+            return setMsg("addrMsg","This wallet address is already linked to another account.","err");
+          }
+          return setMsg("addrMsg", error.message, "err");
+        }
+      } else if(rpcRes && rpcRes.ok === false){
+        return setMsg("addrMsg", rpcRes.error || "Address already linked.", "err");
+      }
+
       selectedNet = editingNet;
       await loadWalletData();
       openAddrSheet();
@@ -889,13 +933,13 @@
       if(!amount || amount < meta.min) return setMsg("wdMsg",`Minimum withdrawal is $${meta.min.toFixed(2)}.`,"err");
 
       const { error } = await sb.from("payout_requests").insert({
-        user_id:currentUser.id, network:selectedNet, address, amount, status:"waiting"
+        user_id:currentUser.id, network:selectedNet, address, amount, status:"pending"
       });
       if(error) return setMsg("wdMsg", error.message, "err");
       wdAmount.value = "";
       await loadWalletData();
       closeSheets();
-      setMsg("walletMsg","Payout request submitted.","ok");
+      setMsg("walletMsg","Payout request sent (pending approval).","ok");
     }
 
     function setHistFilter(f, el){
@@ -909,7 +953,7 @@
       if(errMsg){ payoutHistory.innerHTML=`<p class="msg err">${esc(errMsg)}</p>`; return; }
       let rows = [];
       if(histFilter==="payouts" || histFilter==="all"){
-        rows = rows.concat(walletReqs.map(r=>({ kind:"payout", title:`Withdrawal · ${r.network}`, sub:r.address, amt:`-$${Number(r.amount||0).toFixed(2)}`, st:r.status||"waiting" })));
+        rows = rows.concat(walletReqs.map(r=>({ kind:"payout", title:`Withdrawal · ${r.network}`, sub:r.address, amt:`-$${Number(r.amount||0).toFixed(2)}`, st:r.status||"pending" })));
       }
       if(histFilter==="earnings" || histFilter==="all"){
         rows = rows.concat(allSubs.map(s=>({ kind:"earning", title:"Task submission", sub:s.proof_text, amt:s.status==="approved"?"+approved":"review", st:s.status||"pending" })));
