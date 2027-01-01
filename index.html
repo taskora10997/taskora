@@ -18,6 +18,7 @@
       --nav-bg: rgba(255,255,255,.97); --light-btn-bg: #111827; --light-btn-fg: #ffffff;
     }
     * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
     body {
       margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg); color: var(--text); padding-bottom: 86px; -webkit-font-smoothing: antialiased;
@@ -43,7 +44,7 @@
       border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; margin-bottom: 12px; font-size: .82rem;
     }
     .news-tag { background: var(--accent); color: #fff; font-weight: 800; font-size: .7rem; padding: 3px 9px; border-radius: 999px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; min-width: 0; }
     .hero-bal {
       background: radial-gradient(circle at 50% 0%, rgba(249,115,22,.28), rgba(249,115,22,.06) 52%, var(--panel) 100%);
       border: 1px solid rgba(249,115,22,.34);
@@ -57,7 +58,7 @@
     .prog-track { height: 6px; border-radius: 999px; background: rgba(128,128,128,.22); overflow: hidden; margin: 10px 0 8px; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .35s ease; }
     .row { display: flex; gap: 10px; }
-    .row > * { flex: 1; }
+    .row > * { flex: 1; min-width: 0; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
     .net-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
@@ -74,13 +75,24 @@
     }
     .net-tile strong { display: block; font-size: .86rem; margin-top: 8px; }
     .net-tile span.sub-lbl { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; }
-    .mini { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; }
+    .mini { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; min-width: 0; }
     .mini strong { display: block; font-size: 1.05rem; }
     .mini span { font-size: .74rem; color: var(--muted); }
     label { display: block; font-size: .8rem; color: var(--muted); margin-top: 10px; }
     input, select, textarea, button {
       width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border);
       background: var(--panel2); color: var(--text); font-size: .95rem; margin-top: 6px; outline: none;
+    }
+    select.period-select {
+      appearance: none; -webkit-appearance: none;
+      width: auto; min-width: 114px; margin: 0;
+      padding: 8px 30px 8px 12px; font-size: .82rem; font-weight: 700;
+      border-radius: 12px;
+      background-color: var(--panel2);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+      flex: 0 0 auto;
     }
     .pass-wrap { position: relative; display: flex; align-items: center; }
     .pass-wrap input { padding-right: 60px; }
@@ -105,7 +117,7 @@
     .chip.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
     .task-item, .list-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; min-width: 0;
     }
     .muted { color: var(--muted); font-size: .84rem; }
     .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); line-height: 1.4; }
@@ -165,12 +177,18 @@
     .addr-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: rgba(128,128,128,.08); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 14px; margin: 12px 0; cursor: pointer;
+      border-radius: 16px; padding: 12px 14px; margin: 12px 0; cursor: pointer; min-width: 0;
     }
+    .addr-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .addr-bar-meta { min-width: 0; flex: 1; }
+    .addr-bar-sub { font-size: .74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .addr-bar-val { font-weight: 800; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .addr-bar-action { white-space: nowrap; flex: 0 0 auto; font-size: .86rem; }
+
     .wallet-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .wallet-stat {
       background: rgba(128,128,128,.06); border: 1px solid var(--border);
-      border-radius: 15px; padding: 12px 10px; text-align: left;
+      border-radius: 15px; padding: 12px 10px; text-align: left; min-width: 0;
     }
     .wallet-stat .lbl { font-size: .78rem; color: var(--muted); display: block; }
     .wallet-stat .val { font-size: 1.15rem; font-weight: 800; display: block; margin-top: 3px; }
@@ -186,7 +204,7 @@
     .hist-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--panel2); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px 14px; margin-top: 10px;
+      padding: 12px 14px; margin-top: 10px; min-width: 0;
     }
     .hist-date-box {
       width: 44px; height: 44px; border-radius: 13px; background: rgba(249,115,22,.14);
@@ -249,7 +267,6 @@
       padding: 16px 8px; text-align: center; cursor: pointer; color: var(--text);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px;
     }
-    .more-tile.active-tile { border-color: var(--accent); color: var(--accent); }
     .more-tile span { font-size: .86rem; font-weight: 700; line-height: 1.25; }
     .more-list-card { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 6px 14px; margin-bottom: 14px; }
     .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
@@ -458,7 +475,7 @@
         </div>
       </section>
 
-      <!-- UPDATED WALLET TAB -->
+      <!-- WALLET TAB -->
       <section id="tab-wallet" style="display:none;">
         <div class="card hero-bal">
           <span class="muted" style="letter-spacing:.6px;" data-i18n="balance">BALANCE</span>
@@ -470,14 +487,14 @@
           </div>
 
           <div class="addr-bar" onclick="handleWalletAddressAction()">
-            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <div class="addr-bar-left">
               <span class="net-icon" id="activeNetDot" style="background:#16a34a;width:38px;height:38px;">₮</span>
-              <div style="min-width:0;">
-                <div class="muted" style="font-size:.75rem;">Payout address · <span id="activeNetLabel">USDT · BEP20</span></div>
-                <div id="activeAddrShort" style="font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Not set</div>
+              <div class="addr-bar-meta">
+                <div class="addr-bar-sub">Payout address · <span id="activeNetLabel">USDT · BEP20</span></div>
+                <div class="addr-bar-val" id="activeAddrShort">Not set</div>
               </div>
             </div>
-            <span class="link" id="walletAddrActionLbl" style="white-space:nowrap;">Add &gt;</span>
+            <span class="link addr-bar-action" id="walletAddrActionLbl">Add &gt;</span>
           </div>
 
           <div class="row">
@@ -511,14 +528,14 @@
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <div style="display:flex;align-items:center;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
               <span class="net-icon" style="background:#4f46e5;width:38px;height:38px;">📄</span>
-              <div>
+              <div style="min-width:0;">
                 <h3 style="margin:0;" data-i18n="history">History</h3>
-                <div class="muted" id="histSummarySub">0 requests</div>
+                <div class="muted" id="histSummarySub">0 records</div>
               </div>
             </div>
-            <select id="histPeriodSelect" style="width:auto;margin:0;padding:8px 12px;font-size:.82rem;" onchange="renderWalletHistory()">
+            <select id="histPeriodSelect" class="period-select" onchange="renderWalletHistory()">
               <option value="all">All time</option>
               <option value="7d">Last 7 days</option>
               <option value="30d">Last 30 days</option>
@@ -567,7 +584,7 @@
               <span style="font-size:1.35rem;">👥</span>
               <span data-i18n="referrals">Referrals</span>
             </button>
-            <button type="button" class="more-tile active-tile" onclick="openMoreTool('profile')">
+            <button type="button" class="more-tile" onclick="openMoreTool('profile')">
               <span style="font-size:1.35rem;">👤</span>
               <span data-i18n="profile_security">Profile and security</span>
             </button>
@@ -779,7 +796,6 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    // ঐচ্ছিক: উইথড্র রিকোয়েস্ট অ্যাডমিনের Telegram/Webhook-এ পাঠাতে চাইলে URL দিন
     const ADMIN_PAYOUT_WEBHOOK = "";
 
     const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7;
@@ -851,7 +867,7 @@
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
-    const shortAddr = a => !a ? "Not set" : (a.length > 16 ? a.slice(0,6)+"..."+a.slice(-4) : a);
+    const shortAddr = a => !a ? "Not set" : (a.length > 14 ? a.slice(0,5)+"..."+a.slice(-4) : a);
     const normalizeHandle = raw => String(raw||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?[^/]+\//i,"").replace(/^@+/,"").split(/[/?#]/)[0];
 
     function readCache(key){
@@ -1043,6 +1059,7 @@
 
     async function enterApp(user, forceSync = false){
       currentUser = user; authView.style.display="none"; appView.style.display="block"; bottomNav.style.display="grid"; topActions.style.display="flex";
+      switchTab("home");
       const email = user.email || "", cachedProf = readCache(`tk_prof_${user.id}`);
       currentProfile = cachedProf || { email, role: "worker", balance: 0 };
       const displayName = (currentProfile.email || email).split("@")[0];
@@ -1396,7 +1413,7 @@
       wdAddrLabel.textContent = `Your ${meta.shortNet} address`;
       const savedAddr = walletAddrMap[meta.id]?.address || "";
       if (savedAddr) {
-        wdAddrBox.innerHTML = `<div class="list-row" style="margin:0;"><div><strong>${esc(savedAddr)}</strong></div><button type="button" class="ghost" style="width:auto;margin:0;padding:7px 12px;" onclick="openAddrSheet('${meta.id}', ${isAddressLockedForNet(meta.id)})">Change</button></div>`;
+        wdAddrBox.innerHTML = `<div class="list-row" style="margin:0;"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(savedAddr)}</strong></div><button type="button" class="ghost" style="width:auto;margin:0;padding:7px 12px;flex:0 0 auto;" onclick="openAddrSheet('${meta.id}', ${isAddressLockedForNet(meta.id)})">Change</button></div>`;
       } else {
         wdAddrBox.innerHTML = `<div class="add-addr-dashed" onclick="openAddrSheet('${meta.id}', false)"><span>+ Add a payout address</span><span>&gt;</span></div>`;
       }
