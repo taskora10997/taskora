@@ -10,11 +10,18 @@
       --bg: #070709; --panel: #131317; --panel2: #1b1b21; --text: #f4f4f6;
       --muted: #9ca3af; --accent: #f97316; --accent-dark: #ea580c;
       --ok: #22c55e; --danger: #ef4444; --warn: #facc15; --border: rgba(255,255,255,.09);
+      --nav-bg: rgba(14,14,18,.97); --light-btn-bg: #f4f4f6; --light-btn-fg: #09090b;
+    }
+    body.light-theme {
+      --bg: #f5f6f8; --panel: #ffffff; --panel2: #eef0f4; --text: #111827;
+      --muted: #4b5563; --border: rgba(17,24,39,.12);
+      --nav-bg: rgba(255,255,255,.97); --light-btn-bg: #111827; --light-btn-fg: #ffffff;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       background: var(--bg); color: var(--text); padding-bottom: 86px; -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
     }
     .wrap { max-width: 540px; margin: 0 auto; padding: 14px; }
     .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 12px; }
@@ -23,7 +30,7 @@
       border: 1px solid var(--border); border-radius: 14px; padding: 8px 14px; font-weight: 900; letter-spacing: .4px;
     }
     .brand-badge { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 2px 6px; font-size: .78rem; color: #fdba74; }
-    .brand-word .w-white { color: #ffffff; }
+    .brand-word .w-white { color: var(--text); }
     .brand-word .w-orange { color: #f97316; }
     .top-actions { display: flex; gap: 8px; }
     .icon-btn {
@@ -38,15 +45,16 @@
     .news-tag { background: var(--accent); color: #fff; font-weight: 800; font-size: .7rem; padding: 3px 9px; border-radius: 999px; }
     .card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-bottom: 14px; }
     .hero-bal {
-      background: radial-gradient(circle at 50% 0%, rgba(249,115,22,.32), rgba(249,115,22,.07) 48%, #121216 100%);
+      background: radial-gradient(circle at 50% 0%, rgba(249,115,22,.28), rgba(249,115,22,.06) 52%, var(--panel) 100%);
       border: 1px solid rgba(249,115,22,.34);
     }
     .bal-num { font-size: 2.5rem; font-weight: 800; margin: 6px 0 10px; letter-spacing: -.6px; }
     .streak-pill {
       display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; background: rgba(249,115,22,.18); color: #fdba74; border: 1px solid rgba(249,115,22,.35);
+      padding: 4px 10px; border-radius: 999px; background: rgba(249,115,22,.18); color: #ea580c; border: 1px solid rgba(249,115,22,.35);
     }
-    .prog-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin: 10px 0 8px; }
+    body:not(.light-theme) .streak-pill { color: #fdba74; }
+    .prog-track { height: 6px; border-radius: 999px; background: rgba(128,128,128,.22); overflow: hidden; margin: 10px 0 8px; }
     .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .35s ease; }
     .row { display: flex; gap: 10px; }
     .row > * { flex: 1; }
@@ -62,11 +70,11 @@
     .net-tile.locked { border-color: rgba(239,68,68,.45); }
     .net-tile .lock-ic {
       position: absolute; right: 14px; top: 38px; width: 20px; height: 20px; border-radius: 999px;
-      background: #141418; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .68rem;
+      background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .68rem;
     }
     .net-tile strong { display: block; font-size: .86rem; margin-top: 8px; }
     .net-tile span.sub-lbl { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; }
-    .mini { background: rgba(255,255,255,.03); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; }
+    .mini { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; }
     .mini strong { display: block; font-size: 1.05rem; }
     .mini span { font-size: .74rem; color: var(--muted); }
     label { display: block; font-size: .8rem; color: var(--muted); margin-top: 10px; }
@@ -79,34 +87,37 @@
     .pass-toggle {
       position: absolute; right: 8px; top: 50%; transform: translateY(-42%);
       width: auto; margin: 0; padding: 6px 10px; font-size: .75rem; border-radius: 8px;
-      background: rgba(255,255,255,.08); border: 1px solid var(--border); color: var(--text);
+      background: rgba(128,128,128,.16); border: 1px solid var(--border); color: var(--text);
     }
     button { cursor: pointer; font-weight: 700; }
     button:disabled { opacity: .55; cursor: not-allowed; }
     button.primary { background: linear-gradient(90deg, var(--accent-dark), var(--accent)); color: #fff; border: 0; }
-    button.light { background: #f4f4f6; color: #09090b; border: 0; }
+    button.light { background: var(--light-btn-bg); color: var(--light-btn-fg); border: 0; }
     button.ghost { background: var(--panel2); color: var(--text); }
-    button.danger { background: rgba(239,68,68,.18); color: #fca5a5; border: 1px solid rgba(239,68,68,.4); }
-    button.warn-btn { background: rgba(250,204,21,.16); color: #fde047; border: 1px solid rgba(250,204,21,.45); }
+    button.danger { background: rgba(239,68,68,.18); color: #ef4444; border: 1px solid rgba(239,68,68,.4); }
+    button.warn-btn { background: rgba(250,204,21,.16); color: #d97706; border: 1px solid rgba(250,204,21,.45); }
     .seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
     .seg button { width: auto; margin: 0; padding: 6px 12px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font-size: .78rem; }
-    .seg button.active { background: rgba(255,255,255,.12); color: #fff; }
+    .seg button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem; }
-    .chip.active { background: #fff; color: #09090b; border-color: #fff; }
+    .chip.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
     .task-item, .list-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px;
     }
     .muted { color: var(--muted); font-size: .84rem; }
     .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); line-height: 1.4; }
-    .msg.ok { color: #86efac; }
-    .msg.err { color: #fca5a5; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(255,255,255,.1); }
-    .badge.pending, .badge.waiting { background: rgba(250,204,21,.18); color: #fde047; }
-    .badge.approved, .badge.paid { background: rgba(34,197,94,.2); color: #86efac; }
-    .badge.rejected { background: rgba(239,68,68,.2); color: #fca5a5; }
+    .msg.ok { color: #16a34a; }
+    .msg.err { color: #dc2626; }
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(128,128,128,.16); }
+    .badge.pending, .badge.waiting { background: rgba(250,204,21,.22); color: #b45309; }
+    .badge.approved, .badge.paid { background: rgba(34,197,94,.2); color: #15803d; }
+    .badge.rejected { background: rgba(239,68,68,.2); color: #dc2626; }
+    body:not(.light-theme) .badge.pending, body:not(.light-theme) .badge.waiting { color: #fde047; }
+    body:not(.light-theme) .badge.approved, body:not(.light-theme) .badge.paid { color: #86efac; }
+    body:not(.light-theme) .badge.rejected { color: #fca5a5; }
     .sheet-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,.74); display: none;
       align-items: flex-end; justify-content: center; z-index: 50; padding: 10px;
@@ -129,7 +140,6 @@
     .bg-yt { background: #FF0000; }
     .bg-tg { background: linear-gradient(180deg, #37AEE2 0%, #1E96C8 100%); }
     .bg-fb { background: #1877F2; }
-    .bg-mx { background: #2589f5; }
     .code-box {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--bg); border: 1px dashed rgba(249,115,22,.6); border-radius: 12px;
@@ -141,18 +151,81 @@
     }
     .check-row {
       display: flex; align-items: flex-start; gap: 10px; margin-top: 10px;
-      background: rgba(255,255,255,.04); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem;
+      background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem;
     }
     .check-row input { width: auto; margin: 2px 0 0; }
     .verify-box { margin-top: 10px; padding: 14px; border-radius: 14px; background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.35); font-size: .86rem; }
-    .warn-box { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); font-size: .84rem; color: #fef08a; }
+    .warn-box { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); font-size: .84rem; }
     .linked-card { text-align: center; padding: 18px 14px; border-radius: 16px; background: var(--panel2); border: 1px solid rgba(34,197,94,.4); }
-    .ok-check { width: 44px; height: 44px; border-radius: 999px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: rgba(34,197,94,.18); color: #86efac; font-size: 1.35rem; font-weight: 900; }
+    .ok-check { width: 44px; height: 44px; border-radius: 999px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: rgba(34,197,94,.18); color: #22c55e; font-size: 1.35rem; font-weight: 900; }
     .chart-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
     .chart-svg { width: 100%; height: 132px; display: block; }
-    .addr-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(255,255,255,.05); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; margin: 12px 0; cursor: pointer; }
+    .addr-bar { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: rgba(128,128,128,.08); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; margin: 12px 0; cursor: pointer; }
+
+    /* More tab matching screenshot */
+    .more-profile-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 16px; margin-bottom: 14px;
+    }
+    .more-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .more-user-meta { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .avatar-circle {
+      width: 48px; height: 48px; border-radius: 999px; flex: 0 0 auto;
+      background: linear-gradient(135deg, #38bdf8 0%, #34d399 65%, #a7f3d0 100%);
+      display: flex; align-items: center; justify-content: center; color: #06281e; font-weight: 900; font-size: 1.1rem;
+    }
+    .more-top-btns { display: flex; align-items: center; gap: 8px; }
+    .pill-btn {
+      width: auto; margin: 0; padding: 9px 14px; border-radius: 12px;
+      background: var(--panel2); border: 1px solid var(--border); color: var(--text); font-size: .86rem; font-weight: 700;
+    }
+    .close-sq-btn {
+      width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 12px;
+      background: var(--panel2); border: 1px solid var(--border); color: var(--text); font-size: 1rem;
+    }
+    .more-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .more-tile {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 8px; text-align: center; cursor: pointer; color: var(--text);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px;
+      transition: border-color .15s ease, transform .12s ease;
+    }
+    .more-tile:active { transform: scale(.98); }
+    .more-tile.active-tile { border-color: var(--accent); color: var(--accent); }
+    .more-tile span { font-size: .86rem; font-weight: 700; line-height: 1.25; }
+    .more-list-card { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 6px 14px; margin-bottom: 14px; }
+    .setting-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 15px 4px; border-bottom: 1px solid var(--border); cursor: pointer;
+    }
+    .setting-row:last-child { border-bottom: 0; }
+    .setting-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .setting-ic { width: 24px; text-align: center; font-size: 1.05rem; flex: 0 0 auto; }
+    .switch-ui {
+      width: 52px; height: 30px; border-radius: 999px; background: #9ca3af;
+      position: relative; transition: background .2s ease; flex: 0 0 auto; border: 0; padding: 0; margin: 0;
+    }
+    .switch-ui.on { background: var(--accent); }
+    .switch-ui::after {
+      content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px;
+      border-radius: 999px; background: #fff; transition: transform .2s ease;
+    }
+    .switch-ui.on::after { transform: translateX(22px); }
+    .mode-seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 3px; }
+    .mode-seg button { width: auto; margin: 0; padding: 8px 16px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .86rem; font-weight: 700; }
+    .mode-seg button.active { background: var(--panel); color: var(--text); }
+    .tg-badge {
+      width: 28px; height: 28px; border-radius: 999px; background: #229ED9; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: .82rem; font-weight: 900;
+    }
+    .lang-option {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border-radius: 14px; background: var(--panel2);
+      border: 1px solid var(--border); margin-top: 8px; cursor: pointer; font-weight: 700;
+    }
+    .lang-option.active { border-color: var(--accent); background: rgba(249,115,22,.12); }
+
     nav.bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; background: rgba(14,14,18,.97);
+      position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg);
       backdrop-filter: blur(12px); border-top: 1px solid var(--border);
       display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px; z-index: 20;
     }
@@ -179,43 +252,43 @@
     <div id="authView">
       <div class="card hero-bal">
         <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>Live platform stats</strong>
+          <strong data-i18n="live_stats">Live platform stats</strong>
           <span class="streak-pill">AI Guard Active</span>
         </div>
         <div class="grid3">
-          <div class="mini"><strong id="liveAccounts">0</strong><span>Accounts</span></div>
-          <div class="mini"><strong id="liveWorkers">0</strong><span>Working</span></div>
-          <div class="mini"><strong id="liveTasksDone">0</strong><span>Tasks done</span></div>
+          <div class="mini"><strong id="liveAccounts">0</strong><span data-i18n="accounts">Accounts</span></div>
+          <div class="mini"><strong id="liveWorkers">0</strong><span data-i18n="working">Working</span></div>
+          <div class="mini"><strong id="liveTasksDone">0</strong><span data-i18n="tasks_done">Tasks done</span></div>
         </div>
       </div>
       <div class="card">
         <div id="loginBox">
-          <h2 style="margin:0 0 6px;">Sign in</h2>
-          <label>Email</label>
+          <h2 style="margin:0 0 6px;" data-i18n="sign_in">Sign in</h2>
+          <label data-i18n="email">Email</label>
           <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" />
-          <label>Password</label>
+          <label data-i18n="password">Password</label>
           <div class="pass-wrap">
             <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" />
             <button type="button" class="pass-toggle" onclick="togglePass('loginPass', this)">Show</button>
           </div>
-          <button type="button" class="primary" id="btnSignIn" style="margin-top:14px;" onclick="signIn()">Sign in</button>
+          <button type="button" class="primary" id="btnSignIn" style="margin-top:14px;" onclick="signIn()" data-i18n="sign_in">Sign in</button>
           <p class="muted" style="text-align:center;margin-top:12px;">
-            No account yet? <a href="#" class="link" onclick="toggleAuth(true);return false;">Create new account</a>
+            <span data-i18n="no_account">No account yet?</span> <a href="#" class="link" onclick="toggleAuth(true);return false;" data-i18n="create_account">Create new account</a>
           </p>
         </div>
         <div id="registerBox" style="display:none;">
-          <h2 style="margin:0 0 6px;">Create new account</h2>
-          <label>Username</label><input id="regUsername" type="text" placeholder="your_username" />
-          <label>Email</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" />
-          <label>Password (at least 6 characters)</label>
+          <h2 style="margin:0 0 6px;" data-i18n="create_account">Create new account</h2>
+          <label data-i18n="username">Username</label><input id="regUsername" type="text" placeholder="your_username" />
+          <label data-i18n="email">Email</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" />
+          <label data-i18n="password_min">Password (at least 6 characters)</label>
           <div class="pass-wrap">
             <input id="regPass" type="password" autocomplete="new-password" placeholder="••••••••" />
             <button type="button" class="pass-toggle" onclick="togglePass('regPass', this)">Show</button>
           </div>
-          <label>Invitation code (optional)</label><input id="regInvite" type="text" placeholder="Invite code" />
-          <button type="button" class="primary" id="btnSignUp" style="margin-top:14px;" onclick="signUp()">Create new account</button>
+          <label data-i18n="invite_opt">Invitation code (optional)</label><input id="regInvite" type="text" placeholder="Invite code" />
+          <button type="button" class="primary" id="btnSignUp" style="margin-top:14px;" onclick="signUp()" data-i18n="create_account">Create new account</button>
           <p class="muted" style="text-align:center;margin-top:12px;">
-            Already have an account? <a href="#" class="link" onclick="toggleAuth(false);return false;">Sign in</a>
+            <span data-i18n="have_account">Already have an account?</span> <a href="#" class="link" onclick="toggleAuth(false);return false;" data-i18n="sign_in">Sign in</a>
           </p>
         </div>
         <div class="msg" id="authMsg"></div>
@@ -226,32 +299,32 @@
     <div id="appView" style="display:none;">
       <section id="tab-home">
         <div class="news-bar" id="newsBar">
-          <span class="news-tag">News</span>
+          <span class="news-tag" data-i18n="news">News</span>
           <span id="newsTickerText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">1st unlink FREE · 2nd unlink $1.00</span>
           <span class="muted" id="newsTickerDate">Today</span>
-          <span class="link" onclick="openNewsSheet()">Read &gt;</span>
+          <span class="link" onclick="openNewsSheet()" data-i18n="read">Read &gt;</span>
           <span class="muted" style="cursor:pointer;" onclick="dismissNewsBar()">✕</span>
         </div>
 
         <div class="card hero-bal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="muted" style="letter-spacing:.6px;">BALANCE</span>
+            <span class="muted" style="letter-spacing:.6px;" data-i18n="balance">BALANCE</span>
             <span class="streak-pill" id="streakPill">🔥 Active</span>
           </div>
           <div class="bal-num" id="balHome">$0.0000</div>
           <div class="prog-track"><div class="prog-fill" id="homeGoalBar"></div></div>
           <div style="display:flex;justify-content:space-between;font-size:.82rem;" class="muted">
-            <span>You can withdraw from <strong style="color:#fff;">$0.10</strong></span>
+            <span><span data-i18n="withdraw_from">You can withdraw from</span> <strong style="color:var(--text);">$0.10</strong></span>
             <span id="homeGoalRemain">$0.10 to go</span>
           </div>
           <div class="row" style="margin-top:12px;">
-            <button type="button" class="light" onclick="switchTab('tasks')">Find tasks →</button>
-            <button type="button" class="ghost" onclick="openNewsSheet()">How it works</button>
+            <button type="button" class="light" onclick="switchTab('tasks')" data-i18n="find_tasks">Find tasks →</button>
+            <button type="button" class="ghost" onclick="openNewsSheet()" data-i18n="how_it_works">How it works</button>
           </div>
           <div class="grid3">
-            <div class="mini"><span class="muted">Today</span><strong id="stToday">$0.00</strong><span id="stTodayCount">0 tasks</span></div>
-            <div class="mini"><span class="muted">On review</span><strong id="stReview">$0.00</strong><span id="stReviewCount">0 tasks</span></div>
-            <div class="mini"><span class="muted">Paid out</span><strong id="stPaidAmt">$0.00</strong><span id="stPaid">0 payouts</span></div>
+            <div class="mini"><span class="muted" data-i18n="today">Today</span><strong id="stToday">$0.00</strong><span id="stTodayCount">0 tasks</span></div>
+            <div class="mini"><span class="muted" data-i18n="on_review">On review</span><strong id="stReview">$0.00</strong><span id="stReviewCount">0 tasks</span></div>
+            <div class="mini"><span class="muted" data-i18n="paid_out">Paid out</span><strong id="stPaidAmt">$0.00</strong><span id="stPaid">0 payouts</span></div>
           </div>
 
           <div class="chart-box">
@@ -261,8 +334,8 @@
                 <div style="font-size:.9rem;"><strong id="chartSum">+$0.00</strong> <span class="muted" id="chartCount">0 tasks</span></div>
               </div>
               <div class="seg">
-                <button type="button" class="active" id="chip7d" onclick="setChartRange('7d')">7 days</button>
-                <button type="button" id="chip30d" onclick="setChartRange('30d')">30 days</button>
+                <button type="button" class="active" id="chip7d" onclick="setChartRange('7d')">7d</button>
+                <button type="button" id="chip30d" onclick="setChartRange('30d')">30d</button>
               </div>
             </div>
             <svg class="chart-svg" id="earningsChart" viewBox="0 0 360 132"></svg>
@@ -274,24 +347,24 @@
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="net-icon" style="background:#0ea5e9;width:38px;height:38px;">✓</span>
               <div>
-                <h3 style="margin:0;">Available now</h3>
+                <h3 style="margin:0;" data-i18n="available_now">Available now</h3>
                 <div class="muted" id="availSubtitle">0 tasks open to you</div>
               </div>
             </div>
-            <span class="link" onclick="openTasksForPlatform('all')">All tasks &gt;</span>
+            <span class="link" onclick="openTasksForPlatform('all')" data-i18n="all_tasks">All tasks &gt;</span>
           </div>
           <div class="net-grid" id="homeNetGrid"></div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
             <span class="muted" style="font-size:.78rem;">1st unlink FREE · 2nd unlink $1.00 · 7d lock</span>
-            <span class="link" style="white-space:nowrap;" onclick="openAccountsPickerSheet()">Link account</span>
+            <span class="link" style="white-space:nowrap;" onclick="openAccountsPickerSheet()" data-i18n="link_account">Link account</span>
           </div>
         </div>
 
-        <div class="card" style="cursor:pointer;" onclick="openTasksForPlatform('all')">
+        <div class="card" style="cursor:pointer;" onclick="openPremiumTasks()">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div style="display:flex;align-items:center;gap:10px;">
               <span class="net-icon" style="background:#7c3aed;width:38px;height:38px;">★</span>
-              <div><h3 style="margin:0;">Premium tasks</h3><div class="muted">No Premium tasks right now</div></div>
+              <div><h3 style="margin:0;" data-i18n="premium_tasks">Premium tasks</h3><div class="muted" id="homePremiumSub">Open high-reward tasks</div></div>
             </div>
             <span class="muted">&gt;</span>
           </div>
@@ -300,16 +373,16 @@
         <div class="card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
             <span class="net-icon" style="background:#f97316;width:38px;height:38px;">📢</span>
-            <div><h3 style="margin:0;">News</h3><div class="muted">From the Taskora team</div></div>
+            <div><h3 style="margin:0;" data-i18n="news">News</h3><div class="muted">From the Taskora team</div></div>
           </div>
           <div id="homeNewsList"></div>
-          <button type="button" class="ghost" style="margin-top:10px;" onclick="openNewsSheet()">All posts</button>
+          <button type="button" class="ghost" style="margin-top:10px;" onclick="openNewsSheet()" data-i18n="all_posts">All posts</button>
         </div>
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><h3 style="margin:0;">Recent tasks</h3><div class="muted">Paid after review</div></div>
-            <span class="link" onclick="switchTab('mytasks')">My tasks &gt;</span>
+            <div><h3 style="margin:0;" data-i18n="recent_tasks">Recent tasks</h3><div class="muted">Paid after review</div></div>
+            <span class="link" onclick="switchTab('mytasks')" data-i18n="my_tasks">My tasks &gt;</span>
           </div>
           <div id="homeRecentTasks" style="margin-top:8px;"><p class="muted">No recent tasks yet.</p></div>
         </div>
@@ -319,7 +392,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div><h3 style="margin:0;" id="tasksHeading">Tasks</h3><div class="muted" id="taskFilterHint">Showing all open tasks</div></div>
-            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadOrders(true)">Refresh</button>
+            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadOrders(true)" data-i18n="refresh">Refresh</button>
           </div>
           <div class="chips" id="taskPlatformChips" style="margin-top:10px;"></div>
           <div id="ordersContainer"></div>
@@ -329,8 +402,8 @@
       <section id="tab-mytasks" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="margin:0;">My tasks</h3>
-            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadSubs(true)">Refresh</button>
+            <h3 style="margin:0;" data-i18n="my_tasks">My tasks</h3>
+            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadSubs(true)" data-i18n="refresh">Refresh</button>
           </div>
           <div class="grid4">
             <div class="mini"><strong id="mtAll">0</strong><span>Total</span></div>
@@ -344,7 +417,7 @@
 
       <section id="tab-wallet" style="display:none;">
         <div class="card hero-bal">
-          <span class="muted">BALANCE</span>
+          <span class="muted" data-i18n="balance">BALANCE</span>
           <div class="bal-num" id="balWallet">$0.0000</div>
           <div class="prog-track"><div class="prog-fill" id="goalBar"></div></div>
           <div class="addr-bar" onclick="openAddrSheet()">
@@ -358,41 +431,118 @@
             <span class="link">Change &gt;</span>
           </div>
           <div class="row">
-            <button type="button" class="light" onclick="switchTab('tasks')">Find tasks →</button>
-            <button type="button" class="ghost" onclick="openWithdrawSheet()">Withdraw</button>
+            <button type="button" class="light" onclick="switchTab('tasks')" data-i18n="find_tasks">Find tasks →</button>
+            <button type="button" class="ghost" onclick="openWithdrawSheet()" data-i18n="withdraw">Withdraw</button>
           </div>
           <div class="msg" id="walletMsg"></div>
         </div>
-        <div class="card"><h3 style="margin:0 0 8px;">History</h3><div id="payoutHistory">Loading...</div></div>
+        <div class="card"><h3 style="margin:0 0 8px;" data-i18n="history">History</h3><div id="payoutHistory">Loading...</div></div>
       </section>
 
+      <!-- UPDATED MORE TAB (Matching screenshot, without Leaderboard/Support/Guides/FAQ/Market/Developer) -->
       <section id="tab-more" style="display:none;">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><strong id="profName">User</strong><div class="muted" id="profEmail"></div></div>
-            <button type="button" class="danger" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
+        <div class="more-profile-card">
+          <div class="more-top-row">
+            <div class="more-user-meta">
+              <div class="avatar-circle" id="moreAvatar">TK</div>
+              <div style="min-width:0;">
+                <div style="font-weight:800;font-size:1.12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="profName">User</div>
+                <div style="color:#22c55e;font-size:.84rem;font-weight:700;">✓ Trusted</div>
+              </div>
+            </div>
+            <div class="more-top-btns">
+              <button type="button" class="pill-btn" onclick="signOut()" data-i18n="sign_out">Sign out</button>
+              <button type="button" class="close-sq-btn" onclick="switchTab('home')" title="Close">✕</button>
+            </div>
+          </div>
+
+          <div class="more-tiles">
+            <button type="button" class="more-tile" onclick="openPremiumTasks()">
+              <span style="font-size:1.35rem;">☆</span>
+              <span data-i18n="premium">Premium</span>
+            </button>
+            <button type="button" class="more-tile" onclick="openMoreTool('tools')">
+              <span style="font-size:1.35rem;">⚡</span>
+              <span data-i18n="tools">Tools</span>
+            </button>
+            <button type="button" class="more-tile" onclick="openMoreTool('referrals')">
+              <span style="font-size:1.35rem;">👥</span>
+              <span data-i18n="referrals">Referrals</span>
+            </button>
+            <button type="button" class="more-tile active-tile" onclick="openMoreTool('profile')">
+              <span style="font-size:1.35rem;">👤</span>
+              <span data-i18n="profile_security">Profile and security</span>
+            </button>
+            <button type="button" class="more-tile" onclick="openMoreTool('rules')">
+              <span style="font-size:1.35rem;">🛡️</span>
+              <span data-i18n="rules">Rules</span>
+            </button>
+            <button type="button" class="more-tile" onclick="openAccountsPickerSheet()">
+              <span style="font-size:1.35rem;">🔗</span>
+              <span data-i18n="accounts">Accounts</span>
+            </button>
           </div>
         </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><strong>Account protection</strong><div class="muted">1 of 2 on</div></div>
-            <span class="link" onclick="openAccountsPickerSheet()">Open &gt;</span>
+
+        <div class="more-list-card">
+          <div class="setting-row" onclick="openLanguageSheet()">
+            <div class="setting-left">
+              <span class="setting-ic">🌐</span>
+              <strong data-i18n="language">Language</strong>
+            </div>
+            <div style="display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;">
+              <span id="currentLangLabel">English</span>
+              <span>&gt;</span>
+            </div>
           </div>
-          <div class="list-row"><div><strong>Email</strong><div class="muted" id="protEmail">confirmed</div></div><span class="badge approved">✓</span></div>
-          <div class="list-row"><div><strong>Telegram</strong><div class="muted">Alerts and sign-in codes</div></div><button type="button" class="ghost" style="width:auto;margin:0;padding:7px 14px;" onclick="openAccountPopup('Telegram')">Connect</button></div>
-        </div>
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>See my accounts</strong>
-            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="openAccountsPickerSheet()">Manage</button>
+
+          <div class="setting-row" onclick="toggleTheme()">
+            <div class="setting-left">
+              <span class="setting-ic">☾</span>
+              <strong data-i18n="dark_theme">Dark theme</strong>
+            </div>
+            <button type="button" class="switch-ui on" id="themeSwitch" aria-label="Toggle dark theme"></button>
           </div>
-          <div id="moreLinkedList" style="margin-top:8px;"></div>
+
+          <div class="setting-row" style="cursor:default;">
+            <div class="setting-left">
+              <span class="setting-ic">☑</span>
+              <strong data-i18n="mode">Mode</strong>
+            </div>
+            <div class="mode-seg">
+              <button type="button" class="active" id="modeWorkerBtn" onclick="setUserMode('worker')" data-i18n="worker">Worker</button>
+              <button type="button" id="modeAdvBtn" onclick="setUserMode('advertiser')" data-i18n="advertiser">Advertiser</button>
+            </div>
+          </div>
+
+          <div class="setting-row" onclick="openTelegramCommunity()">
+            <div class="setting-left">
+              <span class="tg-badge">✈</span>
+              <div>
+                <strong style="display:block;" data-i18n="community">Community</strong>
+                <span class="muted" data-i18n="chat_telegram">Chat in Telegram</span>
+              </div>
+            </div>
+            <span class="muted" style="font-size:1.1rem;">↗</span>
+          </div>
         </div>
+
+        <div class="card" id="moreDetailCard" style="display:none;"></div>
       </section>
     </div>
   </div>
 
   <!-- Sheets -->
+  <div class="sheet-backdrop" id="langSheet" onclick="if(event.target===this)closeSheets()">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 style="margin:0;" data-i18n="language">Language</h3>
+        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+      </div>
+      <div id="langOptionsList" style="margin-top:8px;"></div>
+    </div>
+  </div>
+
   <div class="sheet-backdrop" id="accountsPickerSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -507,11 +657,11 @@
   </div>
 
   <nav class="bottom" id="bottomNav" style="display:none;">
-    <button type="button" class="active" data-tab="home" onclick="switchTab('home')"><span>⊞</span>Home</button>
-    <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><span>☑</span>Tasks</button>
-    <button type="button" data-tab="mytasks" onclick="switchTab('mytasks')"><span>📄</span>My tasks</button>
-    <button type="button" data-tab="wallet" onclick="switchTab('wallet')"><span>👛</span>Wallet</button>
-    <button type="button" data-tab="more" onclick="switchTab('more')"><span>☰</span>More</button>
+    <button type="button" class="active" data-tab="home" onclick="switchTab('home')"><span>⊞</span><span data-i18n="nav_home">Home</span></button>
+    <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><span>☑</span><span data-i18n="nav_tasks">Tasks</span></button>
+    <button type="button" data-tab="mytasks" onclick="switchTab('mytasks')"><span>📄</span><span data-i18n="my_tasks">My tasks</span></button>
+    <button type="button" data-tab="wallet" onclick="switchTab('wallet')"><span>👛</span><span data-i18n="nav_wallet">Wallet</span></button>
+    <button type="button" data-tab="more" onclick="switchTab('more')"><span>☰</span><span data-i18n="nav_more">More</span></button>
   </nav>
 
   <script>
@@ -520,13 +670,181 @@
     const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7;
     const CACHE_TTL_MS = 90000;
     const NEWS_DISMISS_KEY = "taskora_news_dismissed_v1";
+    const THEME_KEY = "taskora_theme_mode_v1";
+    const LANG_KEY = "taskora_lang_v1";
+    const MODE_KEY = "taskora_user_mode_v1";
+
+    const LANGUAGES = [
+      { code: "en", label: "English", dir: "ltr" },
+      { code: "bn", label: "বাংলা", dir: "ltr" },
+      { code: "es", label: "Español", dir: "ltr" },
+      { code: "fr", label: "Français", dir: "ltr" },
+      { code: "de", label: "Deutsch", dir: "ltr" },
+      { code: "ar", label: "العربية", dir: "rtl" },
+      { code: "pt", label: "Português", dir: "ltr" },
+      { code: "hi", label: "हिन्दी", dir: "ltr" },
+      { code: "ru", label: "Русский", dir: "ltr" },
+      { code: "ja", label: "日本語", dir: "ltr" }
+    ];
+
+    const I18N = {
+      en: {
+        live_stats:"Live platform stats", accounts:"Accounts", working:"Working", tasks_done:"Tasks done",
+        sign_in:"Sign in", email:"Email", password:"Password", no_account:"No account yet?",
+        create_account:"Create new account", username:"Username", password_min:"Password (at least 6 characters)",
+        invite_opt:"Invitation code (optional)", have_account:"Already have an account?",
+        news:"News", read:"Read >", balance:"BALANCE", withdraw_from:"You can withdraw from",
+        find_tasks:"Find tasks →", how_it_works:"How it works", today:"Today", on_review:"On review",
+        paid_out:"Paid out", available_now:"Available now", all_tasks:"All tasks >", link_account:"Link account",
+        premium_tasks:"Premium tasks", all_posts:"All posts", recent_tasks:"Recent tasks", my_tasks:"My tasks",
+        refresh:"Refresh", withdraw:"Withdraw", history:"History", sign_out:"Sign out", premium:"Premium",
+        tools:"Tools", referrals:"Referrals", profile_security:"Profile and security", rules:"Rules",
+        language:"Language", dark_theme:"Dark theme", mode:"Mode", worker:"Worker", advertiser:"Advertiser",
+        community:"Community", chat_telegram:"Chat in Telegram", nav_home:"Home", nav_tasks:"Tasks",
+        nav_wallet:"Wallet", nav_more:"More"
+      },
+      bn: {
+        live_stats:"লাইভ প্ল্যাটফর্ম পরিসংখ্যান", accounts:"অ্যাকাউন্ট", working:"সক্রিয়", tasks_done:"কাজ সম্পন্ন",
+        sign_in:"সাইন ইন", email:"ইমেইল", password:"পাসওয়ার্ড", no_account:"অ্যাকাউন্ট নেই?",
+        create_account:"নতুন অ্যাকাউন্ট তৈরি করুন", username:"ইউজারনেম", password_min:"পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)",
+        invite_opt:"ইনভাইট কোড (ঐচ্ছিক)", have_account:"আগে থেকেই অ্যাকাউন্ট আছে?",
+        news:"খবর", read:"পড়ুন >", balance:"ব্যালেন্স", withdraw_from:"উইথড্র শুরু",
+        find_tasks:"কাজ খুঁজুন →", how_it_works:"কিভাবে কাজ করে", today:"আজকে", on_review:"রিভিউতে",
+        paid_out:"পরিশোধিত", available_now:"এখনই উপলব্ধ", all_tasks:"সব কাজ >", link_account:"অ্যাকাউন্ট লিংক",
+        premium_tasks:"প্রিমিয়াম কাজ", all_posts:"সব পোস্ট", recent_tasks:"সাম্প্রতিক কাজ", my_tasks:"আমার কাজ",
+        refresh:"রিফ্রেশ", withdraw:"উইথড্র", history:"ইতিহাস", sign_out:"সাইন আউট", premium:"প্রিমিয়াম",
+        tools:"টুলস", referrals:"রেফারেল", profile_security:"প্রোফাইল ও নিরাপত্তা", rules:"নিয়মাবলি",
+        language:"ভাষা", dark_theme:"ডার্ক থিম", mode:"মোড", worker:"ওয়ার্কার", advertiser:"অ্যাডভার্টাইজার",
+        community:"কমিউনিটি", chat_telegram:"টেলিগ্রামে চ্যাট", nav_home:"হোম", nav_tasks:"কাজ",
+        nav_wallet:"ওয়ালেট", nav_more:"আরও"
+      },
+      es: {
+        live_stats:"Estadísticas en vivo", accounts:"Cuentas", working:"Activos", tasks_done:"Tareas hechas",
+        sign_in:"Iniciar sesión", email:"Correo", password:"Contraseña", no_account:"¿Sin cuenta?",
+        create_account:"Crear cuenta", username:"Usuario", password_min:"Contraseña (mín. 6 caracteres)",
+        invite_opt:"Código de invitación (opcional)", have_account:"¿Ya tienes cuenta?",
+        news:"Noticias", read:"Leer >", balance:"SALDO", withdraw_from:"Retiro desde",
+        find_tasks:"Buscar tareas →", how_it_works:"Cómo funciona", today:"Hoy", on_review:"En revisión",
+        paid_out:"Pagado", available_now:"Disponible ahora", all_tasks:"Todas >", link_account:"Vincular cuenta",
+        premium_tasks:"Tareas premium", all_posts:"Ver todo", recent_tasks:"Tareas recientes", my_tasks:"Mis tareas",
+        refresh:"Actualizar", withdraw:"Retirar", history:"Historial", sign_out:"Salir", premium:"Premium",
+        tools:"Herramientas", referrals:"Referidos", profile_security:"Perfil y seguridad", rules:"Reglas",
+        language:"Idioma", dark_theme:"Tema oscuro", mode:"Modo", worker:"Trabajador", advertiser:"Anunciante",
+        community:"Comunidad", chat_telegram:"Chat en Telegram", nav_home:"Inicio", nav_tasks:"Tareas",
+        nav_wallet:"Billetera", nav_more:"Más"
+      },
+      fr: {
+        live_stats:"Stats en direct", accounts:"Comptes", working:"Actifs", tasks_done:"Tâches faites",
+        sign_in:"Connexion", email:"E-mail", password:"Mot de passe", no_account:"Pas de compte ?",
+        create_account:"Créer un compte", username:"Nom d'utilisateur", password_min:"Mot de passe (6+ car.)",
+        invite_opt:"Code d'invitation (optionnel)", have_account:"Déjà inscrit ?",
+        news:"Actus", read:"Lire >", balance:"SOLDE", withdraw_from:"Retrait dès",
+        find_tasks:"Trouver des tâches →", how_it_works:"Comment ça marche", today:"Aujourd'hui", on_review:"En revue",
+        paid_out:"Payé", available_now:"Disponible", all_tasks:"Tout voir >", link_account:"Lier un compte",
+        premium_tasks:"Tâches premium", all_posts:"Tous les posts", recent_tasks:"Tâches récentes", my_tasks:"Mes tâches",
+        refresh:"Actualiser", withdraw:"Retirer", history:"Historique", sign_out:"Déconnexion", premium:"Premium",
+        tools:"Outils", referrals:"Parrainage", profile_security:"Profil et sécurité", rules:"Règles",
+        language:"Langue", dark_theme:"Thème sombre", mode:"Mode", worker:"Travailleur", advertiser:"Annonceur",
+        community:"Communauté", chat_telegram:"Chat Telegram", nav_home:"Accueil", nav_tasks:"Tâches",
+        nav_wallet:"Portefeuille", nav_more:"Plus"
+      },
+      de: {
+        live_stats:"Live-Statistiken", accounts:"Konten", working:"Aktiv", tasks_done:"Erledigt",
+        sign_in:"Anmelden", email:"E-Mail", password:"Passwort", no_account:"Kein Konto?",
+        create_account:"Konto erstellen", username:"Benutzername", password_min:"Passwort (mind. 6 Zeichen)",
+        invite_opt:"Einladungscode (optional)", have_account:"Schon ein Konto?",
+        news:"Neuigkeiten", read:"Lesen >", balance:"GUTHABEN", withdraw_from:"Auszahlung ab",
+        find_tasks:"Aufgaben finden →", how_it_works:"So funktioniert's", today:"Heute", on_review:"In Prüfung",
+        paid_out:"Ausgezahlt", available_now:"Jetzt verfügbar", all_tasks:"Alle >", link_account:"Konto verknüpfen",
+        premium_tasks:"Premium-Aufgaben", all_posts:"Alle Beiträge", recent_tasks:"Letzte Aufgaben", my_tasks:"Meine Aufgaben",
+        refresh:"Aktualisieren", withdraw:"Auszahlen", history:"Verlauf", sign_out:"Abmelden", premium:"Premium",
+        tools:"Tools", referrals:"Empfehlungen", profile_security:"Profil & Sicherheit", rules:"Regeln",
+        language:"Sprache", dark_theme:"Dunkles Design", mode:"Modus", worker:"Worker", advertiser:"Werbetreibender",
+        community:"Community", chat_telegram:"Telegram-Chat", nav_home:"Start", nav_tasks:"Aufgaben",
+        nav_wallet:"Wallet", nav_more:"Mehr"
+      },
+      ar: {
+        live_stats:"إحصائيات مباشرة", accounts:"الحسابات", working:"نشط", tasks_done:"المهام المنجزة",
+        sign_in:"تسجيل الدخول", email:"البريد الإلكتروني", password:"كلمة المرور", no_account:"ليس لديك حساب؟",
+        create_account:"إنشاء حساب جديد", username:"اسم المستخدم", password_min:"كلمة المرور (6 أحرف على الأقل)",
+        invite_opt:"رمز الدعوة (اختياري)", have_account:"لديك حساب بالفعل؟",
+        news:"الأخبار", read:"اقرأ >", balance:"الرصيد", withdraw_from:"السحب من",
+        find_tasks:"ابحث عن مهام →", how_it_works:"كيف يعمل", today:"اليوم", on_review:"قيد المراجعة",
+        paid_out:"المدفوع", available_now:"متاح الآن", all_tasks:"الكل >", link_account:"ربط حساب",
+        premium_tasks:"مهام مميزة", all_posts:"كل المنشورات", recent_tasks:"المهام الأخيرة", my_tasks:"مهامي",
+        refresh:"تحديث", withdraw:"سحب", history:"السجل", sign_out:"خروج", premium:"مميز",
+        tools:"الأدوات", referrals:"الإحالات", profile_security:"الملف والأمان", rules:"القواعد",
+        language:"اللغة", dark_theme:"الوضع الداكن", mode:"الوضع", worker:"منفذ", advertiser:"معلن",
+        community:"المجتمع", chat_telegram:"دردشة تيليجرام", nav_home:"الرئيسية", nav_tasks:"المهام",
+        nav_wallet:"المحفظة", nav_more:"المزيد"
+      },
+      pt: {
+        live_stats:"Estatísticas ao vivo", accounts:"Contas", working:"Ativos", tasks_done:"Concluídas",
+        sign_in:"Entrar", email:"E-mail", password:"Senha", no_account:"Sem conta?",
+        create_account:"Criar conta", username:"Usuário", password_min:"Senha (mín. 6 caracteres)",
+        invite_opt:"Código de convite (opcional)", have_account:"Já tem conta?",
+        news:"Notícias", read:"Ler >", balance:"SALDO", withdraw_from:"Saque a partir de",
+        find_tasks:"Ver tarefas →", how_it_works:"Como funciona", today:"Hoje", on_review:"Em análise",
+        paid_out:"Pago", available_now:"Disponível", all_tasks:"Todas >", link_account:"Vincular conta",
+        premium_tasks:"Tarefas premium", all_posts:"Ver tudo", recent_tasks:"Recentes", my_tasks:"Minhas tarefas",
+        refresh:"Atualizar", withdraw:"Sacar", history:"Histórico", sign_out:"Sair", premium:"Premium",
+        tools:"Ferramentas", referrals:"Indicações", profile_security:"Perfil e segurança", rules:"Regras",
+        language:"Idioma", dark_theme:"Tema escuro", mode:"Modo", worker:"Trabalhador", advertiser:"Anunciante",
+        community:"Comunidade", chat_telegram:"Chat no Telegram", nav_home:"Início", nav_tasks:"Tarefas",
+        nav_wallet:"Carteira", nav_more:"Mais"
+      },
+      hi: {
+        live_stats:"लाइव आंकड़े", accounts:"खाते", working:"सक्रिय", tasks_done:"पूर्ण कार्य",
+        sign_in:"साइन इन", email:"ईमेल", password:"पासवर्ड", no_account:"खाता नहीं है?",
+        create_account:"नया खाता बनाएं", username:"यूज़रनेम", password_min:"पासवर्ड (कम से कम 6 अक्षर)",
+        invite_opt:"इनवाइट कोड (वैकल्पिक)", have_account:"पहले से खाता है?",
+        news:"समाचार", read:"पढ़ें >", balance:"बैलेंस", withdraw_from:"निकासी शुरू",
+        find_tasks:"कार्य खोजें →", how_it_works:"यह कैसे काम करता है", today:"आज", on_review:"समीक्षा में",
+        paid_out:"भुगतान", available_now:"अभी उपलब्ध", all_tasks:"सभी >", link_account:"खाता जोड़ें",
+        premium_tasks:"प्रीमियम कार्य", all_posts:"सभी पोस्ट", recent_tasks:"हाल के कार्य", my_tasks:"मेरे कार्य",
+        refresh:"रिफ्रेश", withdraw:"निकासी", history:"इतिहास", sign_out:"साइन आउट", premium:"प्रीमियम",
+        tools:"टूल्स", referrals:"रेफरल", profile_security:"प्रोफ़ाइल और सुरक्षा", rules:"नियम",
+        language:"भाषा", dark_theme:"डार्क थीम", mode:"मोड", worker:"वर्कर", advertiser:"विज्ञापनदाता",
+        community:"समुदाय", chat_telegram:"टेलीग्राम चैट", nav_home:"होम", nav_tasks:"कार्य",
+        nav_wallet:"वॉलेट", nav_more:"अधिक"
+      },
+      ru: {
+        live_stats:"Статистика", accounts:"Аккаунты", working:"Активно", tasks_done:"Выполнено",
+        sign_in:"Войти", email:"Email", password:"Пароль", no_account:"Нет аккаунта?",
+        create_account:"Создать аккаунт", username:"Имя пользователя", password_min:"Пароль (от 6 символов)",
+        invite_opt:"Код приглашения (необязательно)", have_account:"Уже есть аккаунт?",
+        news:"Новости", read:"Читать >", balance:"БАЛАНС", withdraw_from:"Вывод от",
+        find_tasks:"Найти задачи →", how_it_works:"Как это работает", today:"Сегодня", on_review:"На проверке",
+        paid_out:"Выплачено", available_now:"Доступно", all_tasks:"Все >", link_account:"Привязать",
+        premium_tasks:"Премиум задачи", all_posts:"Все посты", recent_tasks:"Недавние", my_tasks:"Мои задачи",
+        refresh:"Обновить", withdraw:"Вывести", history:"История", sign_out:"Выйти", premium:"Премиум",
+        tools:"Инструменты", referrals:"Рефералы", profile_security:"Профиль и защита", rules:"Правила",
+        language:"Язык", dark_theme:"Тёмная тема", mode:"Режим", worker:"Исполнитель", advertiser:"Рекламодатель",
+        community:"Сообщество", chat_telegram:"Чат в Telegram", nav_home:"Главная", nav_tasks:"Задачи",
+        nav_wallet:"Кошелёк", nav_more:"Ещё"
+      },
+      ja: {
+        live_stats:"ライブ統計", accounts:"アカウント", working:"稼働中", tasks_done:"完了タスク",
+        sign_in:"ログイン", email:"メール", password:"パスワード", no_account:"アカウント未登録？",
+        create_account:"新規作成", username:"ユーザー名", password_min:"パスワード（6文字以上）",
+        invite_opt:"招待コード（任意）", have_account:"既にアカウントをお持ちですか？",
+        news:"ニュース", read:"読む >", balance:"残高", withdraw_from:"出金可能額",
+        find_tasks:"タスクを探す →", how_it_works:"使い方", today:"今日", on_review:"審査中",
+        paid_out:"出金済み", available_now:"利用可能", all_tasks:"すべて >", link_account:"連携する",
+        premium_tasks:"プレミアムタスク", all_posts:"全投稿", recent_tasks:"最近のタスク", my_tasks:"マイタスク",
+        refresh:"更新", withdraw:"出金", history:"履歴", sign_out:"ログアウト", premium:"プレミアム",
+        tools:"ツール", referrals:"紹介", profile_security:"プロフィールと保護", rules:"ルール",
+        language:"言語", dark_theme:"ダークテーマ", mode:"モード", worker:"ワーカー", advertiser:"広告主",
+        community:"コミュニティ", chat_telegram:"Telegramチャット", nav_home:"ホーム", nav_tasks:"タスク",
+        nav_wallet:"ウォレット", nav_more:"その他"
+      }
+    };
 
     const ICONS = {
       instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>`,
       youtube: `<svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"/><polygon points="9.8,8.3 16.5,12 9.8,15.7" fill="#FFFFFF"/></svg>`,
       x: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2.25h3.3l-7.2 8.26 8.5 11.24h-6.6l-5.2-6.8-6 6.8H2.2l7.7-8.8L1.7 2.25h6.8l4.7 6.2 5-6.2zm-1.1 17.5h1.8L7.5 4.1H5.6l11.5 15.65z"/></svg>`,
       tiktok: `<svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M18.9 6.2a4.3 4.3 0 0 1-3.2-3.6h-2.7v12.8a2.5 2.5 0 0 1-4.6 1.5l-.9 1.1a3.9 3.9 0 0 0 6.9-2.6V7.7a5.7 5.7 0 0 0 3.4 1.1V6.2z"/><path fill="#FE2C55" d="M19.6 6.8a4.3 4.3 0 0 1-3.2-3.6h-.7v12.8a2.5 2.5 0 0 1-2.5 2.5 2.5 2.5 0 0 1-2.1-1.2l-1.1 1a3.9 3.9 0 0 0 3.2 1.6 3.9 3.9 0 0 0 3.9-3.9V9.1a5.7 5.7 0 0 0 3.4 1.1V6.8z"/><path fill="#fff" d="M19.2 6.5a4.3 4.3 0 0 1-3.2-3.6h-2.7v12.8a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6.1.9.2v-2.7a5.2 5.2 0 1 0 4.8 5.2V9.1a6.9 6.9 0 0 0 4 1.3V7.6a4.2 4.2 0 0 1-1.3-1.1z"/></svg>`,
-      max: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg>`,
       telegram: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.4 4.8 18.4 19c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.3 13.4l-4.4-1.4c-1-.3-1-1 .2-1.4l17.1-6.5c.8-.3 1.4.2 1.2.7z"/></svg>`,
       facebook: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.6 21.5v-8.1h2.7l.4-3.1h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H8v3.1h2.7v8.1h2.9z"/></svg>`
     };
@@ -535,7 +853,6 @@
       { id: "YouTube",   key: "youtube",   bgClass: "bg-yt", baseUrl: "https://youtube.com/@" },
       { id: "X",         key: "x",         bgClass: "bg-x",  baseUrl: "https://x.com/" },
       { id: "TikTok",    key: "tiktok",    bgClass: "bg-tt", baseUrl: "https://www.tiktok.com/@" },
-      { id: "MAX",       key: "max",       bgClass: "bg-mx", baseUrl: "https://max.ru/" },
       { id: "Telegram",  key: "telegram",  bgClass: "bg-tg", baseUrl: "https://t.me/" },
       { id: "Facebook",  key: "facebook",  bgClass: "bg-fb", baseUrl: "https://facebook.com/" }
     ];
@@ -552,7 +869,7 @@
 
     let currentUser = null, currentProfile = null, allOrders = [], allSubs = [], linkedAccounts = [];
     let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null;
-    let taskPlatformFilter = "all", popupPlatform = null, chartRange = "7d";
+    let taskPlatformFilter = "all", premiumOnlyFilter = false, popupPlatform = null, chartRange = "7d";
     let pendingRawHandle = "", pendingHandle = "", pendingBioCode = "";
     let bootPromise = null, syncPromise = null, lastSyncAt = 0, isSigningOut = false;
     const inflight = new Map();
@@ -570,10 +887,7 @@
     }
     function coalesce(key, fn){
       if(inflight.has(key)) return inflight.get(key);
-      const p = (async () => {
-        try { return await fn(); }
-        finally { inflight.delete(key); }
-      })();
+      const p = (async () => { try { return await fn(); } finally { inflight.delete(key); } })();
       inflight.set(key, p);
       return p;
     }
@@ -586,10 +900,88 @@
       throw lastErr;
     }
 
+    function applyTheme(){
+      let isDark = true;
+      try { const saved = localStorage.getItem(THEME_KEY); if (saved === "light") isDark = false; } catch(_){}
+      document.body.classList.toggle("light-theme", !isDark);
+      themeSwitch.classList.toggle("on", isDark);
+    }
+    function toggleTheme(){
+      const nextDark = document.body.classList.contains("light-theme");
+      document.body.classList.toggle("light-theme", !nextDark);
+      themeSwitch.classList.toggle("on", nextDark);
+      try { localStorage.setItem(THEME_KEY, nextDark ? "dark" : "light"); } catch(_){}
+    }
+
+    function applyLanguage(code){
+      const langObj = LANGUAGES.find(l => l.code === code) || LANGUAGES[0];
+      const dict = I18N[langObj.code] || I18N.en;
+      document.documentElement.lang = langObj.code;
+      document.documentElement.dir = langObj.dir;
+      currentLangLabel.textContent = langObj.label;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      try { localStorage.setItem(LANG_KEY, langObj.code); } catch(_){}
+    }
+    function openLanguageSheet(){
+      closeSheets();
+      let cur = "en";
+      try { cur = localStorage.getItem(LANG_KEY) || "en"; } catch(_){}
+      langOptionsList.innerHTML = LANGUAGES.map(l => `
+        <div class="lang-option ${l.code === cur ? 'active' : ''}" onclick="selectLanguage('${l.code}')">
+          <span>${esc(l.label)}</span>
+          <span>${l.code === cur ? '✓' : ''}</span>
+        </div>
+      `).join("");
+      langSheet.classList.add("open");
+    }
+    function selectLanguage(code){
+      applyLanguage(code);
+      closeSheets();
+    }
+
+    function applyUserMode(){
+      let mode = "worker";
+      try { mode = localStorage.getItem(MODE_KEY) || "worker"; } catch(_){}
+      modeWorkerBtn.classList.toggle("active", mode === "worker");
+      modeAdvBtn.classList.toggle("active", mode === "advertiser");
+    }
+    function setUserMode(mode){
+      try { localStorage.setItem(MODE_KEY, mode); } catch(_){}
+      applyUserMode();
+      renderTaskChipsAndList();
+    }
+
+    function openTelegramCommunity(){
+      window.open("https://t.me/", "_blank", "noopener");
+    }
+
+    function openPremiumTasks(){
+      premiumOnlyFilter = true;
+      taskPlatformFilter = "all";
+      switchTab("tasks");
+    }
+
+    function openMoreTool(tool){
+      moreDetailCard.style.display = "block";
+      const uid = currentUser?.id ? currentUser.id.slice(0, 8) : "guest";
+      if (tool === "tools") {
+        moreDetailCard.innerHTML = `<h3 style="margin:0 0 6px;">Tools</h3><div class="muted">Quick bio-code generator & cache sync.</div><button type="button" class="ghost" style="margin-top:10px;" onclick="syncAll(true)">Force Sync Data</button>`;
+      } else if (tool === "referrals") {
+        const refLink = `${location.origin}${location.pathname}?ref=${uid}`;
+        moreDetailCard.innerHTML = `<h3 style="margin:0 0 6px;">Referrals</h3><div class="muted">Share your invite link:</div><div class="code-box"><span>${esc(refLink)}</span><button type="button" class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="navigator.clipboard?.writeText('${esc(refLink)}')">Copy</button></div>`;
+      } else if (tool === "rules") {
+        moreDetailCard.innerHTML = `<h3 style="margin:0 0 6px;">Rules</h3><div class="muted">1. Original public profiles only.<br/>2. 1st unlink FREE, 2nd unlink $1.00, 7-day lock after 2 unlinks.<br/>3. Minimum withdraw $0.10.</div>`;
+      } else {
+        moreDetailCard.innerHTML = `<h3 style="margin:0 0 6px;">Profile and security</h3><div class="muted">Email: ${esc(currentUser?.email || "")}<br/>Status: Verified &amp; AI Guard Active</div>`;
+      }
+      moreDetailCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    }
+
     function applyNewsDismissState(){
-      try {
-        if (localStorage.getItem(NEWS_DISMISS_KEY) === "1") newsBar.style.display = "none";
-      } catch(_){}
+      try { if (localStorage.getItem(NEWS_DISMISS_KEY) === "1") newsBar.style.display = "none"; } catch(_){}
     }
     function dismissNewsBar(){
       newsBar.style.display = "none";
@@ -601,11 +993,12 @@
     function switchTab(tab){
       ["home","tasks","mytasks","wallet","more"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none");
       document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+      if(tab!=="tasks") premiumOnlyFilter = false;
       if(tab==="wallet") loadWalletData(false);
       if(tab==="tasks") renderTaskChipsAndList();
-      if(tab==="home" || tab==="more") loadLinkedAccounts(false);
+      if(tab==="home") loadLinkedAccounts(false);
     }
-    function openTasksForPlatform(platform){ taskPlatformFilter = platform || "all"; switchTab("tasks"); }
+    function openTasksForPlatform(platform){ premiumOnlyFilter = false; taskPlatformFilter = platform || "all"; switchTab("tasks"); }
     function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
 
     function showAuthView(message = "", type = ""){
@@ -690,9 +1083,9 @@
       const email = user.email || "";
       const cachedProf = readCache(`tk_prof_${user.id}`);
       currentProfile = cachedProf || { email, role: "worker", balance: 0 };
-      profEmail.textContent = currentProfile.email || email;
-      protEmail.textContent = `${(currentProfile.email || email).slice(0,2)}*** confirmed`;
-      profName.textContent = (currentProfile.email || email).split("@")[0];
+      const displayName = (currentProfile.email || email).split("@")[0];
+      profName.textContent = displayName;
+      moreAvatar.textContent = displayName.slice(0, 2).toUpperCase() || "TK";
       applyBalanceUI(currentProfile.balance || 0);
       renderNews();
       await syncAll(forceSync);
@@ -706,16 +1099,10 @@
         try {
           await new Promise(r => setTimeout(r, Math.random() * 120));
           await Promise.allSettled([
-            loadProfile(force),
-            loadOrders(force),
-            loadSubs(force),
-            loadWalletData(force),
-            loadLinkedAccounts(force)
+            loadProfile(force), loadOrders(force), loadSubs(force), loadWalletData(force), loadLinkedAccounts(force)
           ]);
           lastSyncAt = Date.now();
-        } finally {
-          syncPromise = null;
-        }
+        } finally { syncPromise = null; }
       })();
       return syncPromise;
     }
@@ -728,11 +1115,10 @@
         try {
           const { data: p } = await withRetry(() => sb.from("profiles").select("*").eq("id", currentUser.id).single(), 1);
           if(p){
-            currentProfile = p;
-            writeCache(`tk_prof_${currentUser.id}`, p);
-            profEmail.textContent = p.email || currentUser.email;
-            protEmail.textContent = `${(p.email || currentUser.email).slice(0,2)}*** confirmed`;
-            profName.textContent = (p.email || currentUser.email).split("@")[0];
+            currentProfile = p; writeCache(`tk_prof_${currentUser.id}`, p);
+            const displayName = (p.email || currentUser.email).split("@")[0];
+            profName.textContent = displayName;
+            moreAvatar.textContent = displayName.slice(0, 2).toUpperCase() || "TK";
             applyBalanceUI(p.balance || 0);
           }
         } catch(_){}
@@ -740,6 +1126,11 @@
     }
 
     async function bootApp(){
+      applyTheme();
+      applyUserMode();
+      let savedLang = "en";
+      try { savedLang = localStorage.getItem(LANG_KEY) || "en"; } catch(_){}
+      applyLanguage(savedLang);
       if(bootPromise) return bootPromise;
       bootPromise = (async () => {
         applyNewsDismissState();
@@ -772,9 +1163,9 @@
       const area = `${padX},${h-padBot} ${poly} ${pts[pts.length-1][0].toFixed(1)},${h-padBot}`;
       const dots = pts.map((p, i) => {
         const lbl = chartRange === "7d" ? `D${i+1}` : `${(i+1)*5}d`;
-        return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===pts.length-1?5:3.2}" fill="${i===pts.length-1?'#fff':'#f97316'}"/><text x="${p[0].toFixed(1)}" y="${h-8}" fill="#9ca3af" font-size="10" text-anchor="middle">${lbl}</text>`;
+        return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===pts.length-1?5:3.2}" fill="${i===pts.length-1?'#f97316':'#fb923c'}"/><text x="${p[0].toFixed(1)}" y="${h-8}" fill="#9ca3af" font-size="10" text-anchor="middle">${lbl}</text>`;
       }).join("");
-      earningsChart.innerHTML = `<defs><linearGradient id="gGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#fdba74"/></linearGradient><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(249,115,22,.28)"/><stop offset="100%" stop-color="rgba(249,115,22,0)"/></linearGradient></defs><line x1="${padX}" y1="${h-padBot}" x2="${w-padX}" y2="${h-padBot}" stroke="rgba(255,255,255,.1)" stroke-width="1"/><polygon points="${area}" fill="url(#gArea)"/><polyline points="${poly}" fill="none" stroke="url(#gGlow)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
+      earningsChart.innerHTML = `<defs><linearGradient id="gGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#fdba74"/></linearGradient><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(249,115,22,.28)"/><stop offset="100%" stop-color="rgba(249,115,22,0)"/></linearGradient></defs><line x1="${padX}" y1="${h-padBot}" x2="${w-padX}" y2="${h-padBot}" stroke="rgba(128,128,128,.22)" stroke-width="1"/><polygon points="${area}" fill="url(#gArea)"/><polyline points="${poly}" fill="none" stroke="url(#gGlow)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`;
     }
 
     function getAccountMeta(platform){
@@ -787,14 +1178,13 @@
     async function loadLinkedAccounts(force = false){
       if(!currentUser) return;
       const cached = !force && readCache(`tk_links_${currentUser.id}`);
-      if(cached){ linkedAccounts = cached; renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList(); }
+      if(cached){ linkedAccounts = cached; renderHomeNetworks(); renderTaskChipsAndList(); }
       return coalesce(`links_${currentUser.id}`, async () => {
         try {
           const { data, error } = await withRetry(() => sb.from("linked_accounts").select("*").eq("user_id", currentUser.id), 1);
           if(error) return;
-          linkedAccounts = data || [];
-          writeCache(`tk_links_${currentUser.id}`, linkedAccounts);
-          renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList();
+          linkedAccounts = data || []; writeCache(`tk_links_${currentUser.id}`, linkedAccounts);
+          renderHomeNetworks(); renderTaskChipsAndList();
         } catch(_){}
       });
     }
@@ -809,10 +1199,6 @@
       }).join("");
       const moreTile = `<div class="net-tile" onclick="openAccountsPickerSheet()"><strong style="font-size:1.25rem;margin:0;">+18</strong><span class="sub-lbl">more networks</span></div>`;
       homeNetGrid.innerHTML = tiles + moreTile;
-    }
-    function renderMoreLinked(){
-      const activeRows = linkedAccounts.filter(a => a.username);
-      moreLinkedList.innerHTML = activeRows.length ? activeRows.map(a => { const { locked, daysLeft, unlinkCount } = getAccountMeta(a.platform); return `<div class="list-row" style="cursor:pointer;" onclick="openAccountPopup('${esc(a.platform)}')"><div><strong>${esc(a.platform)}</strong><div class="muted">@${esc(a.username)} · ${unlinkCount}/${MAX_UNLINKS} unlinks</div></div><span class="badge ${locked?'rejected':'approved'}">${locked?`${daysLeft}d lock`:'Verified'}</span></div>`; }).join("") : `<p class="muted">No social accounts linked yet.</p>`;
     }
     function openAccountsPickerSheet(){
       closeSheets();
@@ -940,10 +1326,12 @@
     }
     function renderTaskChipsAndList(){
       const linkedSet = new Set(linkedAccounts.filter(a=>a.username).map(a=>a.platform.toLowerCase()));
-      taskPlatformChips.innerHTML = ["all", ...SOCIAL_NETS.map(n=>n.id)].map(c=>`<div class="chip ${taskPlatformFilter.toLowerCase()===c.toLowerCase()?'active':''}" onclick="taskPlatformFilter='${c}';renderTaskChipsAndList();">${c==="all"?"All":esc(c)}</div>`).join("");
-      const filtered = taskPlatformFilter==="all" ? allOrders : allOrders.filter(o=>(o.platform||"").toLowerCase()===taskPlatformFilter.toLowerCase());
-      tasksHeading.textContent = taskPlatformFilter==="all" ? "Tasks" : `${taskPlatformFilter} Tasks`;
-      ordersContainer.innerHTML = filtered.length ? filtered.map(o=>{ const ok=linkedSet.has((o.platform||"").toLowerCase()); return `<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div>${ok?`<button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button>`:`<button type="button" class="ghost" style="width:auto;margin:0;" onclick="openAccountPopup('${esc(o.platform)}')">🔒 Link</button>`}</div>`; }).join("") : `<p class="muted" style="margin-top:12px;">No open tasks for this platform yet.</p>`;
+      taskPlatformChips.innerHTML = ["all", ...SOCIAL_NETS.map(n=>n.id)].map(c=>`<div class="chip ${taskPlatformFilter.toLowerCase()===c.toLowerCase()?'active':''}" onclick="premiumOnlyFilter=false;taskPlatformFilter='${c}';renderTaskChipsAndList();">${c==="all"?"All":esc(c)}</div>`).join("");
+      let filtered = taskPlatformFilter==="all" ? allOrders : allOrders.filter(o=>(o.platform||"").toLowerCase()===taskPlatformFilter.toLowerCase());
+      if (premiumOnlyFilter) filtered = filtered.filter(o => Number(o.reward_per_task || 0) >= 0.05 || Boolean(o.is_premium));
+      tasksHeading.textContent = premiumOnlyFilter ? "Premium Tasks" : (taskPlatformFilter==="all" ? "Tasks" : `${taskPlatformFilter} Tasks`);
+      taskFilterHint.textContent = premiumOnlyFilter ? "Showing high-reward premium tasks" : "Showing all open tasks";
+      ordersContainer.innerHTML = filtered.length ? filtered.map(o=>{ const ok=linkedSet.has((o.platform||"").toLowerCase()); return `<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div>${ok?`<button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button>`:`<button type="button" class="ghost" style="width:auto;margin:0;" onclick="openAccountPopup('${esc(o.platform)}')">🔒 Link</button>`}</div>`; }).join("") : `<p class="muted" style="margin-top:12px;">No open tasks for this filter right now.</p>`;
     }
     async function submitProof(orderId){ const proof_text=prompt("Enter proof:"); if(!proof_text) return; await sb.from("submissions").insert({ order_id:orderId, worker_id:currentUser.id, proof_text, status:"pending" }); await loadSubs(true); switchTab("mytasks"); }
     async function loadSubs(force = false){
@@ -1005,9 +1393,7 @@
       if (isSigningOut) return;
       if (event === "SIGNED_OUT") { showAuthView(); return; }
       if (session?.user && session.user.email_confirmed_at) {
-        if (!currentUser || currentUser.id !== session.user.id) {
-          enterApp(session.user, false);
-        }
+        if (!currentUser || currentUser.id !== session.user.id) enterApp(session.user, false);
       }
     });
     window.addEventListener("online", () => { if(currentUser) syncAll(true); });
