@@ -23,11 +23,18 @@
       border: 1px solid var(--border); border-radius: 14px; padding: 8px 14px; font-weight: 900; letter-spacing: .4px;
     }
     .brand-badge { background: var(--panel2); border: 1px solid var(--border); border-radius: 8px; padding: 2px 6px; font-size: .78rem; color: #fdba74; }
+    .brand-word .w-white { color: #ffffff; }
+    .brand-word .w-orange { color: #f97316; }
     .top-actions { display: flex; gap: 8px; }
     .icon-btn {
       width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 12px;
       background: var(--panel); border: 1px solid var(--border); color: var(--text);
       display: flex; align-items: center; justify-content: center; font-size: .9rem;
+    }
+    .net-banner {
+      display: none; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(250,204,21,.14); border: 1px solid rgba(250,204,21,.4); color: #fef08a;
+      border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: .8rem;
     }
     .news-bar {
       display: flex; align-items: center; gap: 8px; background: var(--panel);
@@ -115,12 +122,12 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 22px; padding: 16px;
     }
     .net-icon {
-      width: 46px; height: 46px; border-radius: 14px;
+      width: 48px; height: 48px; border-radius: 14px;
       display: flex; align-items: center; justify-content: center;
       flex: 0 0 auto; color: #fff; overflow: hidden;
       border: 1px solid rgba(255,255,255,.14);
     }
-    .net-icon svg { width: 24px; height: 24px; display: block; flex-shrink: 0; }
+    .net-icon svg { width: 26px; height: 26px; display: block; flex-shrink: 0; }
     .bg-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .bg-tt { background: #0b0b0f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
     .bg-x  { background: #09090b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
@@ -162,12 +169,20 @@
 <body>
   <div class="wrap">
     <div class="topbar">
-      <div class="brand-pill"><span class="brand-badge">TK</span><span>TASKORA</span></div>
+      <div class="brand-pill">
+        <span class="brand-badge">TK</span>
+        <span class="brand-word"><span class="w-white">Task</span><span class="w-orange">ora</span></span>
+      </div>
       <div class="top-actions" id="topActions" style="display:none;">
         <button type="button" class="icon-btn" onclick="switchTab('wallet')" title="Stats">📊</button>
         <button type="button" class="icon-btn" onclick="openNewsSheet()" title="Guide">?</button>
         <button type="button" class="icon-btn" onclick="openNewsSheet()" title="News">💬</button>
       </div>
+    </div>
+
+    <div class="net-banner" id="netBanner">
+      <span id="netBannerText">Connection unstable — showing cached data.</span>
+      <button type="button" class="ghost" style="width:auto;margin:0;padding:4px 10px;font-size:.75rem;" onclick="syncAll(true)">Retry</button>
     </div>
 
     <!-- AUTH -->
@@ -187,13 +202,13 @@
         <div id="loginBox">
           <h2 style="margin:0 0 6px;">Sign in</h2>
           <label>Email</label>
-          <input id="loginEmail" type="email" placeholder="name@example.com" />
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" />
           <label>Password</label>
           <div class="pass-wrap">
-            <input id="loginPass" type="password" placeholder="••••••••" />
+            <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" />
             <button type="button" class="pass-toggle" onclick="togglePass('loginPass', this)">Show</button>
           </div>
-          <button type="button" class="primary" style="margin-top:14px;" onclick="signIn()">Sign in</button>
+          <button type="button" class="primary" id="btnSignIn" style="margin-top:14px;" onclick="signIn()">Sign in</button>
           <p class="muted" style="text-align:center;margin-top:12px;">
             No account yet? <a href="#" class="link" onclick="toggleAuth(true);return false;">Create new account</a>
           </p>
@@ -201,14 +216,14 @@
         <div id="registerBox" style="display:none;">
           <h2 style="margin:0 0 6px;">Create new account</h2>
           <label>Username</label><input id="regUsername" type="text" placeholder="your_username" />
-          <label>Email</label><input id="regEmail" type="email" placeholder="name@example.com" />
+          <label>Email</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" />
           <label>Password (at least 6 characters)</label>
           <div class="pass-wrap">
-            <input id="regPass" type="password" placeholder="••••••••" />
+            <input id="regPass" type="password" autocomplete="new-password" placeholder="••••••••" />
             <button type="button" class="pass-toggle" onclick="togglePass('regPass', this)">Show</button>
           </div>
           <label>Invitation code (optional)</label><input id="regInvite" type="text" placeholder="Invite code" />
-          <button type="button" class="primary" style="margin-top:14px;" onclick="signUp()">Create new account</button>
+          <button type="button" class="primary" id="btnSignUp" style="margin-top:14px;" onclick="signUp()">Create new account</button>
           <p class="muted" style="text-align:center;margin-top:12px;">
             Already have an account? <a href="#" class="link" onclick="toggleAuth(false);return false;">Sign in</a>
           </p>
@@ -314,7 +329,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div><h3 style="margin:0;" id="tasksHeading">Tasks</h3><div class="muted" id="taskFilterHint">Showing all open tasks</div></div>
-            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadOrders()">Refresh</button>
+            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadOrders(true)">Refresh</button>
           </div>
           <div class="chips" id="taskPlatformChips" style="margin-top:10px;"></div>
           <div id="ordersContainer"></div>
@@ -325,7 +340,7 @@
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <h3 style="margin:0;">My tasks</h3>
-            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadSubs()">Refresh</button>
+            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadSubs(true)">Refresh</button>
           </div>
           <div class="grid4">
             <div class="mini"><strong id="mtAll">0</strong><span>Total</span></div>
@@ -420,7 +435,6 @@
         </div>
         <div class="list-row" style="cursor:pointer;" onclick="openPopupProfile()"><span>Open profile</span><span>↗</span></div>
         <div class="row" style="margin-top:10px;">
-          <button type="button" class="ghost" id="popupChangeNameBtn" onclick="forceOpenLinkStep()">Change the name</button>
           <button type="button" class="warn-btn" id="popupRemoveBtn" onclick="openPopupUnlinkConfirm()">Remove</button>
         </div>
       </div>
@@ -513,10 +527,10 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7;
+    const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7, CACHE_TTL_MS = 25000;
     const ICONS = {
       instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>`,
-      youtube: `<svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="#FF0000"/><polygon points="10,8.8 16,12 10,15.2" fill="#fff"/></svg>`,
+      youtube: `<svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"/><polygon points="9.8,8.3 16.5,12 9.8,15.7" fill="#FFFFFF"/></svg>`,
       x: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2.25h3.3l-7.2 8.26 8.5 11.24h-6.6l-5.2-6.8-6 6.8H2.2l7.7-8.8L1.7 2.25h6.8l4.7 6.2 5-6.2zm-1.1 17.5h1.8L7.5 4.1H5.6l11.5 15.65z"/></svg>`,
       tiktok: `<svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M18.9 6.2a4.3 4.3 0 0 1-3.2-3.6h-2.7v12.8a2.5 2.5 0 0 1-4.6 1.5l-.9 1.1a3.9 3.9 0 0 0 6.9-2.6V7.7a5.7 5.7 0 0 0 3.4 1.1V6.2z"/><path fill="#FE2C55" d="M19.6 6.8a4.3 4.3 0 0 1-3.2-3.6h-.7v12.8a2.5 2.5 0 0 1-2.5 2.5 2.5 2.5 0 0 1-2.1-1.2l-1.1 1a3.9 3.9 0 0 0 3.2 1.6 3.9 3.9 0 0 0 3.9-3.9V9.1a5.7 5.7 0 0 0 3.4 1.1V6.8z"/><path fill="#fff" d="M19.2 6.5a4.3 4.3 0 0 1-3.2-3.6h-2.7v12.8a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6.1.9.2v-2.7a5.2 5.2 0 1 0 4.8 5.2V9.1a6.9 6.9 0 0 0 4 1.3V7.6a4.2 4.2 0 0 1-1.3-1.1z"/></svg>`,
       max: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.2" fill="#fff"/></svg>`,
@@ -539,16 +553,38 @@
       { id: "GRAM",       title: "GRAM", sub: "TON",   min: 0.10, icon: "▽", color: "#2563eb" }
     ];
 
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+
     let currentUser = null, currentProfile = null, allOrders = [], allSubs = [], linkedAccounts = [];
     let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null;
     let taskPlatformFilter = "all", popupPlatform = null, chartRange = "7d";
     let pendingRawHandle = "", pendingHandle = "", pendingBioCode = "";
+    let bootPromise = null, syncPromise = null, lastSyncAt = 0, isSigningOut = false;
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
     const shortAddr = a => !a ? "Not set" : (a.length > 16 ? a.slice(0,6)+"..."+a.slice(-4) : a);
     const normalizeHandle = raw => String(raw||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?[^/]+\//i,"").replace(/^@+/,"").split(/[/?#]/)[0];
+
+    function readCache(key){
+      try { const raw = sessionStorage.getItem(key); if(!raw) return null; const obj = JSON.parse(raw); return obj?.data ?? null; } catch(_){ return null; }
+    }
+    function writeCache(key, data){
+      try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch(_){}
+    }
+    async function withRetry(fn, retries = 2){
+      let lastErr;
+      for(let i = 0; i <= retries; i++){
+        try { return await fn(); } catch(e){ lastErr = e; await new Promise(r => setTimeout(r, 350 * (i + 1))); }
+      }
+      throw lastErr;
+    }
+    function setNetBanner(show, text = ""){
+      netBanner.style.display = show ? "flex" : "none";
+      if(text) netBannerText.textContent = text;
+    }
 
     function togglePass(id, btn){ const inp=document.getElementById(id); const show=inp.type==="password"; inp.type=show?"text":"password"; btn.textContent=show?"Hide":"Show"; }
     function toggleAuth(isReg){ registerBox.style.display=isReg?"block":"none"; loginBox.style.display=isReg?"none":"block"; setMsg("authMsg","",""); }
@@ -562,7 +598,15 @@
     function openTasksForPlatform(platform){ taskPlatformFilter = platform || "all"; switchTab("tasks"); }
     function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
 
+    function showAuthView(message = "", type = ""){
+      currentUser = null;
+      appView.style.display = "none"; bottomNav.style.display = "none"; topActions.style.display = "none";
+      authView.style.display = "block";
+      if(message) setMsg("authMsg", message, type);
+    }
+
     function applyBalanceUI(bal){
+      currentProfile = currentProfile || { balance: 0 };
       currentProfile.balance = Number(bal || 0);
       const b = currentProfile.balance;
       balHome.textContent = `$${b.toFixed(4)}`; balWallet.textContent = `$${b.toFixed(4)}`;
@@ -572,10 +616,16 @@
     }
 
     async function loadLiveStats(){
-      const { data } = await sb.rpc("get_live_stats");
-      liveAccounts.textContent = Number(data?.accounts || 0);
-      liveWorkers.textContent = Number(data?.workers || 0);
-      liveTasksDone.textContent = Number(data?.tasks_done || 0);
+      const cached = readCache("tk_live_stats");
+      if(cached){ liveAccounts.textContent=cached.accounts||0; liveWorkers.textContent=cached.workers||0; liveTasksDone.textContent=cached.tasks_done||0; }
+      try {
+        const { data, error } = await withRetry(() => sb.rpc("get_live_stats"), 1);
+        if(error || !data) return;
+        writeCache("tk_live_stats", data);
+        liveAccounts.textContent = Number(data.accounts || 0);
+        liveWorkers.textContent = Number(data.workers || 0);
+        liveTasksDone.textContent = Number(data.tasks_done || 0);
+      } catch(_){}
     }
 
     function getNewsItems(){
@@ -597,35 +647,91 @@
     async function signUp(){
       const username = regUsername.value.trim(), email = regEmail.value.trim(), password = regPass.value, invite = regInvite.value.trim();
       if(!email || password.length < 6) return setMsg("authMsg","Enter a valid email and password (min 6 chars).","err");
+      btnSignUp.disabled = true;
       const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}${location.pathname}`, data: { username, invited_by: invite || null } } });
+      btnSignUp.disabled = false;
       if (error) return setMsg("authMsg", error.message, "err");
       setMsg("authMsg", "AI Guard: Check your email and click Confirm to return here and sign in.", "ok");
     }
     async function signIn(){
       const email = loginEmail.value.trim(), password = loginPass.value;
+      if(!email || !password) return setMsg("authMsg","Enter email and password.","err");
+      btnSignIn.disabled = true; setMsg("authMsg","Signing in...","ok");
       const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      btnSignIn.disabled = false;
       if(error) return setMsg("authMsg", error.message, "err");
       if(!data.user.email_confirmed_at){ await sb.auth.signOut(); return setMsg("authMsg","AI Guard: Confirm from your email first.","err"); }
-      await bootApp();
+      await enterApp(data.user, true);
     }
-    async function signOut(){ await sb.auth.signOut(); location.reload(); }
+    async function signOut(){
+      isSigningOut = true;
+      try { sessionStorage.clear(); } catch(_){}
+      await sb.auth.signOut();
+      isSigningOut = false;
+      showAuthView("Signed out.", "ok");
+    }
 
-    async function bootApp(){
-      await loadLiveStats();
-      const { data:{ user } } = await sb.auth.getUser();
-      if(!user) return;
-      if(!user.email_confirmed_at){ await sb.auth.signOut(); return setMsg("authMsg","AI Guard: Confirm from your email first.","err"); }
+    async function enterApp(user, forceSync = false){
       currentUser = user;
-      const { data: p } = await sb.from("profiles").select("*").eq("id", user.id).single();
-      currentProfile = p || { email: user.email, role: "worker", balance: 0 };
-
       authView.style.display="none"; appView.style.display="block"; bottomNav.style.display="grid"; topActions.style.display="flex";
-      profEmail.textContent = currentProfile.email || user.email;
-      protEmail.textContent = `${(currentProfile.email || user.email).slice(0,2)}*** confirmed`;
-      profName.textContent = (currentProfile.email||user.email).split("@")[0];
+      const email = user.email || "";
+      const cachedProf = readCache(`tk_prof_${user.id}`);
+      currentProfile = cachedProf || { email, role: "worker", balance: 0 };
+      profEmail.textContent = currentProfile.email || email;
+      protEmail.textContent = `${(currentProfile.email || email).slice(0,2)}*** confirmed`;
+      profName.textContent = (currentProfile.email || email).split("@")[0];
       applyBalanceUI(currentProfile.balance || 0);
       renderNews();
-      await Promise.all([loadOrders(), loadSubs(), loadWalletData(), loadLinkedAccounts()]);
+      await syncAll(forceSync);
+    }
+
+    async function syncAll(force = false){
+      if(!currentUser) return;
+      if(syncPromise) return syncPromise;
+      if(!force && Date.now() - lastSyncAt < CACHE_TTL_MS) return;
+      syncPromise = (async () => {
+        try {
+          const results = await Promise.allSettled([
+            loadProfile(),
+            loadOrders(force),
+            loadSubs(force),
+            loadWalletData(force),
+            loadLinkedAccounts(force)
+          ]);
+          const failed = results.some(r => r.status === "rejected");
+          setNetBanner(failed, "Some live data failed to refresh — showing latest cached state.");
+          lastSyncAt = Date.now();
+        } finally {
+          syncPromise = null;
+        }
+      })();
+      return syncPromise;
+    }
+
+    async function loadProfile(){
+      if(!currentUser) return;
+      const { data: p } = await withRetry(() => sb.from("profiles").select("*").eq("id", currentUser.id).single(), 1);
+      if(p){
+        currentProfile = p;
+        writeCache(`tk_prof_${currentUser.id}`, p);
+        profEmail.textContent = p.email || currentUser.email;
+        protEmail.textContent = `${(p.email || currentUser.email).slice(0,2)}*** confirmed`;
+        profName.textContent = (p.email || currentUser.email).split("@")[0];
+        applyBalanceUI(p.balance || 0);
+      }
+    }
+
+    async function bootApp(){
+      if(bootPromise) return bootPromise;
+      bootPromise = (async () => {
+        await loadLiveStats();
+        const { data:{ session } } = await sb.auth.getSession();
+        const user = session?.user;
+        if(!user){ showAuthView(); return; }
+        if(!user.email_confirmed_at){ await sb.auth.signOut(); showAuthView("AI Guard: Confirm from your email first.","err"); return; }
+        await enterApp(user, false);
+      })().finally(() => { bootPromise = null; });
+      return bootPromise;
     }
 
     function setChartRange(range){ chartRange=range; chip7d.classList.toggle("active",range==="7d"); chip30d.classList.toggle("active",range==="30d"); renderEarningsGraph(); }
@@ -659,10 +765,14 @@
       const nextFee = unlinkCount === 0 ? 0 : SECOND_UNLINK_FEE;
       return { row, locked: cooldownUntil > now, daysLeft: cooldownUntil > now ? Math.ceil((cooldownUntil - now) / 86400000) : 0, unlinkCount, nextFee };
     }
-    async function loadLinkedAccounts(){
+    async function loadLinkedAccounts(force = false){
       if(!currentUser) return;
-      const { data } = await sb.from("linked_accounts").select("*").eq("user_id", currentUser.id);
+      const cached = !force && readCache(`tk_links_${currentUser.id}`);
+      if(cached){ linkedAccounts = cached; renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList(); }
+      const { data, error } = await withRetry(() => sb.from("linked_accounts").select("*").eq("user_id", currentUser.id), 1);
+      if(error) throw error;
       linkedAccounts = data || [];
+      writeCache(`tk_links_${currentUser.id}`, linkedAccounts);
       renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList();
     }
     function renderHomeNetworks(){
@@ -707,11 +817,10 @@
       popupLinkedView.style.display = isLinked ? "block" : "none";
       popupRemoveBtn.disabled = locked;
       popupRemoveBtn.textContent = nextFee > 0 ? `Remove ($${nextFee.toFixed(2)})` : "Remove (Free)";
-      popupChangeNameBtn.disabled = locked;
 
       if (locked) {
         popupAiBox.style.display = "block";
-        popupAiBox.innerHTML = `AI Guard: ${net.id} has a ${daysLeft}-day lock. <br/><button type="button" class="primary" style="margin-top:8px;" onclick="forceOpenLinkStep()">Link new account anyway</button>`;
+        popupAiBox.innerHTML = `AI Guard: ${net.id} has a ${daysLeft}-day lock after 2 unlinks. <br/><button type="button" class="primary" style="margin-top:8px;" onclick="forceOpenLinkStep()">Link new account ($${SECOND_UNLINK_FEE.toFixed(2)})</button>`;
         popupStep1.style.display = "none";
       } else {
         popupAiBox.style.display = "none";
@@ -756,13 +865,22 @@
     async function checkProfileAndLink(){
       if(!currentUser || !popupPlatform) return;
       if(!bioPastedCheck.checked) return setMsg("popupMsg","Bio check failed: Confirm you pasted the code in your Bio and saved.","err");
-      const { unlinkCount } = getAccountMeta(popupPlatform);
+      const { unlinkCount, locked } = getAccountMeta(popupPlatform);
+      const bal = Number(currentProfile?.balance || 0);
+      const relinkFee = locked ? SECOND_UNLINK_FEE : 0;
+      if (relinkFee > 0 && bal < relinkFee) return setMsg("popupMsg",`Insufficient balance. Need $${relinkFee.toFixed(2)} to link during lock.`,"err");
       btnCheckProfile.disabled = true; setMsg("popupMsg","AI checking profile & Bio code...","ok");
       await new Promise(r => setTimeout(r, 650));
+      if (relinkFee > 0) {
+        const newBal = Math.max(0, Number((bal - relinkFee).toFixed(4)));
+        const { error: balErr } = await sb.from("profiles").update({ balance: newBal }).eq("id", currentUser.id);
+        if (balErr) { btnCheckProfile.disabled = false; return setMsg("popupMsg", balErr.message, "err"); }
+        applyBalanceUI(newBal);
+      }
       const { error } = await sb.from("linked_accounts").upsert({ user_id:currentUser.id, platform:popupPlatform, username:pendingHandle, profile_url:/^https?:\/\//i.test(pendingRawHandle)?pendingRawHandle:null, status:"verified", change_count:unlinkCount, cooldown_until:null }, { onConflict:"user_id,platform" });
       btnCheckProfile.disabled = false;
       if(error) return setMsg("popupMsg",error.message,"err");
-      await loadLinkedAccounts(); openAccountPopup(popupPlatform); setMsg("popupMsg",`Verified & linked @${pendingHandle}.`,"ok");
+      await loadLinkedAccounts(true); openAccountPopup(popupPlatform); setMsg("popupMsg",`Verified & linked @${pendingHandle}.`,"ok");
     }
 
     async function confirmPopupUnlink(){
@@ -781,11 +899,18 @@
       const { error } = await sb.from("linked_accounts").update({ username:"", profile_url:null, status:"unlinked", change_count:nextCount, cooldown_until:nextCooldown }).eq("user_id",currentUser.id).eq("platform",popupPlatform);
       btnConfirmUnlink.disabled = false;
       if(error) return setMsg("popupMsg",error.message,"err");
-      await loadLinkedAccounts(); openAccountPopup(popupPlatform);
+      await loadLinkedAccounts(true); openAccountPopup(popupPlatform);
       setMsg("popupMsg", nextFee > 0 ? `Unlinked & $${nextFee.toFixed(2)} deducted.` : "Free unlink complete.", "ok");
     }
 
-    async function loadOrders(){ const { data } = await sb.from("orders").select("*").order("created_at",{ascending:false}); allOrders=data||[]; renderHomeNetworks(); renderTaskChipsAndList(); }
+    async function loadOrders(force = false){
+      const cached = !force && readCache("tk_orders");
+      if(cached){ allOrders = cached; renderHomeNetworks(); renderTaskChipsAndList(); }
+      const { data, error } = await withRetry(() => sb.from("orders").select("*").order("created_at",{ascending:false}), 1);
+      if(error) throw error;
+      allOrders = data || []; writeCache("tk_orders", allOrders);
+      renderHomeNetworks(); renderTaskChipsAndList();
+    }
     function renderTaskChipsAndList(){
       const linkedSet = new Set(linkedAccounts.filter(a=>a.username).map(a=>a.platform.toLowerCase()));
       taskPlatformChips.innerHTML = ["all", ...SOCIAL_NETS.map(n=>n.id)].map(c=>`<div class="chip ${taskPlatformFilter.toLowerCase()===c.toLowerCase()?'active':''}" onclick="taskPlatformFilter='${c}';renderTaskChipsAndList();">${c==="all"?"All":esc(c)}</div>`).join("");
@@ -793,10 +918,17 @@
       tasksHeading.textContent = taskPlatformFilter==="all" ? "Tasks" : `${taskPlatformFilter} Tasks`;
       ordersContainer.innerHTML = filtered.length ? filtered.map(o=>{ const ok=linkedSet.has((o.platform||"").toLowerCase()); return `<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div>${ok?`<button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button>`:`<button type="button" class="ghost" style="width:auto;margin:0;" onclick="openAccountPopup('${esc(o.platform)}')">🔒 Link</button>`}</div>`; }).join("") : `<p class="muted" style="margin-top:12px;">No open tasks for this platform yet.</p>`;
     }
-    async function submitProof(orderId){ const proof_text=prompt("Enter proof:"); if(!proof_text) return; await sb.from("submissions").insert({ order_id:orderId, worker_id:currentUser.id, proof_text, status:"pending" }); await loadSubs(); switchTab("mytasks"); }
-    async function loadSubs(){
-      const { data } = await sb.from("submissions").select("*").order("created_at",{ascending:false});
-      allSubs=data||[];
+    async function submitProof(orderId){ const proof_text=prompt("Enter proof:"); if(!proof_text) return; await sb.from("submissions").insert({ order_id:orderId, worker_id:currentUser.id, proof_text, status:"pending" }); await loadSubs(true); switchTab("mytasks"); }
+    async function loadSubs(force = false){
+      if(!currentUser) return;
+      const cached = !force && readCache(`tk_subs_${currentUser.id}`);
+      if(cached){ allSubs = cached; paintSubsUI(); }
+      const { data, error } = await withRetry(() => sb.from("submissions").select("*").order("created_at",{ascending:false}), 1);
+      if(error) throw error;
+      allSubs = data || []; writeCache(`tk_subs_${currentUser.id}`, allSubs);
+      paintSubsUI();
+    }
+    function paintSubsUI(){
       const pending=allSubs.filter(s=>s.status==="pending"), approved=allSubs.filter(s=>s.status==="approved"), rejected=allSubs.filter(s=>s.status==="rejected");
       const todayKey = new Date().toISOString().slice(0,10);
       const todayRows = approved.filter(s => String(s.created_at||"").startsWith(todayKey));
@@ -807,12 +939,22 @@
       homeRecentTasks.innerHTML = allSubs.length ? allSubs.slice(0,3).map(s=>`<div class="task-item"><div><strong>Task submission</strong><div class="muted">${esc(s.proof_text)}</div></div><span class="badge ${esc(s.status)}">${esc(s.status)}</span></div>`).join("") : `<p class="muted">No recent tasks yet.</p>`;
       renderEarningsGraph();
     }
-    async function loadWalletData(){
+    async function loadWalletData(force = false){
       if(!currentUser) return;
-      const { data: addrs } = await sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id);
-      walletAddrMap={}; (addrs||[]).forEach(r=>walletAddrMap[r.network]=r);
-      const { data: reqs } = await sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false});
-      walletReqs=reqs||[];
+      const cached = !force && readCache(`tk_wallet_${currentUser.id}`);
+      if(cached){ walletAddrMap = cached.addrs || {}; walletReqs = cached.reqs || []; paintWalletUI(); }
+      const [aRes, rRes] = await Promise.all([
+        withRetry(() => sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id), 1),
+        withRetry(() => sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}), 1)
+      ]);
+      if(aRes.error) throw aRes.error;
+      if(rRes.error) throw rRes.error;
+      walletAddrMap = {}; (aRes.data||[]).forEach(r=>walletAddrMap[r.network]=r);
+      walletReqs = rRes.data || [];
+      writeCache(`tk_wallet_${currentUser.id}`, { addrs: walletAddrMap, reqs: walletReqs });
+      paintWalletUI();
+    }
+    function paintWalletUI(){
       const paidReqs = walletReqs.filter(r=>r.status==="approved"||r.status==="paid");
       stPaidAmt.textContent = `$${paidReqs.reduce((a,b)=>a+Number(b.amount||0),0).toFixed(2)}`;
       stPaid.textContent = `${paidReqs.length} payouts`;
@@ -821,9 +963,22 @@
       payoutHistory.innerHTML=walletReqs.length?walletReqs.map(r=>`<div class="task-item"><div><strong>${esc(r.network)}</strong><div class="muted">${esc(r.address)}</div></div><span class="badge ${esc(r.status)}">$${Number(r.amount||0).toFixed(2)}</span></div>`).join(""):"<p class='muted'>No records yet.</p>";
     }
     function openAddrSheet(){ closeSheets(); addrEditor.style.display="none"; addrList.innerHTML=PAYOUT_META.map(m=>`<div class="list-row" style="cursor:pointer;" onclick="editingNet='${m.id}';editNetLabel.textContent='${m.id}';editAddrInput.value=walletAddrMap['${m.id}']?.address||'';addrEditor.style.display='block';"><div><strong>${m.title}</strong> <span class="muted">${m.sub}</span><div class="muted">${walletAddrMap[m.id]?.address||'Not set'}</div></div><span>Edit</span></div>`).join(""); addrSheet.classList.add("open"); }
-    async function saveSheetAddress(){ const address=editAddrInput.value.trim(); if(!editingNet||address.length<6) return setMsg("addrMsg","Enter valid address.","err"); await sb.from("payout_addresses").upsert({user_id:currentUser.id,network:editingNet,address,locked:false,updated_at:new Date().toISOString()},{onConflict:"user_id,network"}); selectedNet=editingNet; await loadWalletData(); closeSheets(); }
+    async function saveSheetAddress(){ const address=editAddrInput.value.trim(); if(!editingNet||address.length<6) return setMsg("addrMsg","Enter valid address.","err"); await sb.from("payout_addresses").upsert({user_id:currentUser.id,network:editingNet,address,locked:false,updated_at:new Date().toISOString()},{onConflict:"user_id,network"}); selectedNet=editingNet; await loadWalletData(true); closeSheets(); }
     function openWithdrawSheet(){ closeSheets(); setMsg("wdMsg","",""); withdrawSheet.classList.add("open"); }
-    async function submitWithdrawSheet(){ const amount=parseFloat(wdAmount.value), address=walletAddrMap[selectedNet]?.address; if(!address) return setMsg("wdMsg","Set payout address first.","err"); if(!amount||amount<0.10) return setMsg("wdMsg","Min $0.10.","err"); await sb.from("payout_requests").insert({user_id:currentUser.id,network:selectedNet,address,amount,status:"pending"}); wdAmount.value=""; await loadWalletData(); closeSheets(); }
+    async function submitWithdrawSheet(){ const amount=parseFloat(wdAmount.value), address=walletAddrMap[selectedNet]?.address; if(!address) return setMsg("wdMsg","Set payout address first.","err"); if(!amount||amount<0.10) return setMsg("wdMsg","Min $0.10.","err"); await sb.from("payout_requests").insert({user_id:currentUser.id,network:selectedNet,address,amount,status:"pending"}); wdAmount.value=""; await loadWalletData(true); closeSheets(); }
+
+    sb.auth.onAuthStateChange((event, session) => {
+      if (isSigningOut) return;
+      if (event === "SIGNED_OUT") { showAuthView(); return; }
+      if (session?.user && session.user.email_confirmed_at) {
+        if (!currentUser || currentUser.id !== session.user.id) {
+          enterApp(session.user, false);
+        }
+      }
+    });
+    window.addEventListener("online", () => { setNetBanner(false); if(currentUser) syncAll(true); });
+    window.addEventListener("offline", () => setNetBanner(true, "Offline — showing cached data."));
+    document.addEventListener("visibilitychange", () => { if(!document.hidden && currentUser) syncAll(false); });
 
     bootApp();
   </script>
