@@ -31,11 +31,6 @@
       background: var(--panel); border: 1px solid var(--border); color: var(--text);
       display: flex; align-items: center; justify-content: center; font-size: .9rem;
     }
-    .net-banner {
-      display: none; align-items: center; justify-content: space-between; gap: 8px;
-      background: rgba(250,204,21,.14); border: 1px solid rgba(250,204,21,.4); color: #fef08a;
-      border-radius: 12px; padding: 8px 12px; margin-bottom: 10px; font-size: .8rem;
-    }
     .news-bar {
       display: flex; align-items: center; gap: 8px; background: var(--panel);
       border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; margin-bottom: 12px; font-size: .82rem;
@@ -52,7 +47,7 @@
       padding: 4px 10px; border-radius: 999px; background: rgba(249,115,22,.18); color: #fdba74; border: 1px solid rgba(249,115,22,.35);
     }
     .prog-track { height: 6px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; margin: 10px 0 8px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .25s; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .35s ease; }
     .row { display: flex; gap: 10px; }
     .row > * { flex: 1; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
@@ -180,11 +175,6 @@
       </div>
     </div>
 
-    <div class="net-banner" id="netBanner">
-      <span id="netBannerText">Connection unstable — showing cached data.</span>
-      <button type="button" class="ghost" style="width:auto;margin:0;padding:4px 10px;font-size:.75rem;" onclick="syncAll(true)">Retry</button>
-    </div>
-
     <!-- AUTH -->
     <div id="authView">
       <div class="card hero-bal">
@@ -240,7 +230,7 @@
           <span id="newsTickerText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">1st unlink FREE · 2nd unlink $1.00</span>
           <span class="muted" id="newsTickerDate">Today</span>
           <span class="link" onclick="openNewsSheet()">Read &gt;</span>
-          <span class="muted" style="cursor:pointer;" onclick="newsBar.style.display='none'">✕</span>
+          <span class="muted" style="cursor:pointer;" onclick="dismissNewsBar()">✕</span>
         </div>
 
         <div class="card hero-bal">
@@ -527,7 +517,10 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7, CACHE_TTL_MS = 25000;
+    const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7;
+    const CACHE_TTL_MS = 90000;
+    const NEWS_DISMISS_KEY = "taskora_news_dismissed_v1";
+
     const ICONS = {
       instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>`,
       youtube: `<svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"/><polygon points="9.8,8.3 16.5,12 9.8,15.7" fill="#FFFFFF"/></svg>`,
@@ -562,6 +555,7 @@
     let taskPlatformFilter = "all", popupPlatform = null, chartRange = "7d";
     let pendingRawHandle = "", pendingHandle = "", pendingBioCode = "";
     let bootPromise = null, syncPromise = null, lastSyncAt = 0, isSigningOut = false;
+    const inflight = new Map();
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
@@ -569,21 +563,37 @@
     const normalizeHandle = raw => String(raw||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?[^/]+\//i,"").replace(/^@+/,"").split(/[/?#]/)[0];
 
     function readCache(key){
-      try { const raw = sessionStorage.getItem(key); if(!raw) return null; const obj = JSON.parse(raw); return obj?.data ?? null; } catch(_){ return null; }
+      try { const raw = localStorage.getItem(key) || sessionStorage.getItem(key); if(!raw) return null; const obj = JSON.parse(raw); return obj?.data ?? null; } catch(_){ return null; }
     }
     function writeCache(key, data){
-      try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch(_){}
+      try { const val = JSON.stringify({ ts: Date.now(), data }); localStorage.setItem(key, val); sessionStorage.setItem(key, val); } catch(_){}
     }
-    async function withRetry(fn, retries = 2){
+    function coalesce(key, fn){
+      if(inflight.has(key)) return inflight.get(key);
+      const p = (async () => {
+        try { return await fn(); }
+        finally { inflight.delete(key); }
+      })();
+      inflight.set(key, p);
+      return p;
+    }
+    async function withRetry(fn, retries = 1){
       let lastErr;
       for(let i = 0; i <= retries; i++){
-        try { return await fn(); } catch(e){ lastErr = e; await new Promise(r => setTimeout(r, 350 * (i + 1))); }
+        try { return await fn(); }
+        catch(e){ lastErr = e; await new Promise(r => setTimeout(r, 250 * (i + 1) + Math.random() * 150)); }
       }
       throw lastErr;
     }
-    function setNetBanner(show, text = ""){
-      netBanner.style.display = show ? "flex" : "none";
-      if(text) netBannerText.textContent = text;
+
+    function applyNewsDismissState(){
+      try {
+        if (localStorage.getItem(NEWS_DISMISS_KEY) === "1") newsBar.style.display = "none";
+      } catch(_){}
+    }
+    function dismissNewsBar(){
+      newsBar.style.display = "none";
+      try { localStorage.setItem(NEWS_DISMISS_KEY, "1"); } catch(_){}
     }
 
     function togglePass(id, btn){ const inp=document.getElementById(id); const show=inp.type==="password"; inp.type=show?"text":"password"; btn.textContent=show?"Hide":"Show"; }
@@ -591,9 +601,9 @@
     function switchTab(tab){
       ["home","tasks","mytasks","wallet","more"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none");
       document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
-      if(tab==="wallet") loadWalletData();
+      if(tab==="wallet") loadWalletData(false);
       if(tab==="tasks") renderTaskChipsAndList();
-      if(tab==="home" || tab==="more") loadLinkedAccounts();
+      if(tab==="home" || tab==="more") loadLinkedAccounts(false);
     }
     function openTasksForPlatform(platform){ taskPlatformFilter = platform || "all"; switchTab("tasks"); }
     function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
@@ -610,22 +620,24 @@
       currentProfile.balance = Number(bal || 0);
       const b = currentProfile.balance;
       balHome.textContent = `$${b.toFixed(4)}`; balWallet.textContent = `$${b.toFixed(4)}`;
-      const minGoal = 0.10, pct = Math.min(100, (b/minGoal)*100);
+      const minGoal = 0.10, pct = Math.max(0, Math.min(100, (b / minGoal) * 100));
       goalBar.style.width = `${pct}%`; homeGoalBar.style.width = `${pct}%`;
-      homeGoalRemain.textContent = `$${Math.max(0, minGoal-b).toFixed(2)} to go`;
+      homeGoalRemain.textContent = b >= minGoal ? "Ready to withdraw" : `$${(minGoal - b).toFixed(2)} to go`;
     }
 
     async function loadLiveStats(){
       const cached = readCache("tk_live_stats");
       if(cached){ liveAccounts.textContent=cached.accounts||0; liveWorkers.textContent=cached.workers||0; liveTasksDone.textContent=cached.tasks_done||0; }
-      try {
-        const { data, error } = await withRetry(() => sb.rpc("get_live_stats"), 1);
-        if(error || !data) return;
-        writeCache("tk_live_stats", data);
-        liveAccounts.textContent = Number(data.accounts || 0);
-        liveWorkers.textContent = Number(data.workers || 0);
-        liveTasksDone.textContent = Number(data.tasks_done || 0);
-      } catch(_){}
+      return coalesce("live_stats", async () => {
+        try {
+          const { data, error } = await withRetry(() => sb.rpc("get_live_stats"), 1);
+          if(error || !data) return;
+          writeCache("tk_live_stats", data);
+          liveAccounts.textContent = Number(data.accounts || 0);
+          liveWorkers.textContent = Number(data.workers || 0);
+          liveTasksDone.textContent = Number(data.tasks_done || 0);
+        } catch(_){}
+      });
     }
 
     function getNewsItems(){
@@ -641,6 +653,7 @@
       newsTickerDate.textContent = items[0]?.date || "";
       const html = items.slice(0,4).map(n => `<div class="list-row"><div><strong>${esc(n.text)}</strong></div><span class="muted">${esc(n.date)}</span></div>`).join("");
       homeNewsList.innerHTML = html; sheetNewsList.innerHTML = html;
+      applyNewsDismissState();
     }
     function openNewsSheet(){ closeSheets(); renderNews(); newsSheet.classList.add("open"); }
 
@@ -691,15 +704,14 @@
       if(!force && Date.now() - lastSyncAt < CACHE_TTL_MS) return;
       syncPromise = (async () => {
         try {
-          const results = await Promise.allSettled([
-            loadProfile(),
+          await new Promise(r => setTimeout(r, Math.random() * 120));
+          await Promise.allSettled([
+            loadProfile(force),
             loadOrders(force),
             loadSubs(force),
             loadWalletData(force),
             loadLinkedAccounts(force)
           ]);
-          const failed = results.some(r => r.status === "rejected");
-          setNetBanner(failed, "Some live data failed to refresh — showing latest cached state.");
           lastSyncAt = Date.now();
         } finally {
           syncPromise = null;
@@ -708,22 +720,29 @@
       return syncPromise;
     }
 
-    async function loadProfile(){
+    async function loadProfile(force = false){
       if(!currentUser) return;
-      const { data: p } = await withRetry(() => sb.from("profiles").select("*").eq("id", currentUser.id).single(), 1);
-      if(p){
-        currentProfile = p;
-        writeCache(`tk_prof_${currentUser.id}`, p);
-        profEmail.textContent = p.email || currentUser.email;
-        protEmail.textContent = `${(p.email || currentUser.email).slice(0,2)}*** confirmed`;
-        profName.textContent = (p.email || currentUser.email).split("@")[0];
-        applyBalanceUI(p.balance || 0);
-      }
+      const cached = !force && readCache(`tk_prof_${currentUser.id}`);
+      if(cached){ currentProfile = cached; applyBalanceUI(cached.balance || 0); }
+      return coalesce(`prof_${currentUser.id}`, async () => {
+        try {
+          const { data: p } = await withRetry(() => sb.from("profiles").select("*").eq("id", currentUser.id).single(), 1);
+          if(p){
+            currentProfile = p;
+            writeCache(`tk_prof_${currentUser.id}`, p);
+            profEmail.textContent = p.email || currentUser.email;
+            protEmail.textContent = `${(p.email || currentUser.email).slice(0,2)}*** confirmed`;
+            profName.textContent = (p.email || currentUser.email).split("@")[0];
+            applyBalanceUI(p.balance || 0);
+          }
+        } catch(_){}
+      });
     }
 
     async function bootApp(){
       if(bootPromise) return bootPromise;
       bootPromise = (async () => {
+        applyNewsDismissState();
         await loadLiveStats();
         const { data:{ session } } = await sb.auth.getSession();
         const user = session?.user;
@@ -769,11 +788,15 @@
       if(!currentUser) return;
       const cached = !force && readCache(`tk_links_${currentUser.id}`);
       if(cached){ linkedAccounts = cached; renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList(); }
-      const { data, error } = await withRetry(() => sb.from("linked_accounts").select("*").eq("user_id", currentUser.id), 1);
-      if(error) throw error;
-      linkedAccounts = data || [];
-      writeCache(`tk_links_${currentUser.id}`, linkedAccounts);
-      renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList();
+      return coalesce(`links_${currentUser.id}`, async () => {
+        try {
+          const { data, error } = await withRetry(() => sb.from("linked_accounts").select("*").eq("user_id", currentUser.id), 1);
+          if(error) return;
+          linkedAccounts = data || [];
+          writeCache(`tk_links_${currentUser.id}`, linkedAccounts);
+          renderHomeNetworks(); renderMoreLinked(); renderTaskChipsAndList();
+        } catch(_){}
+      });
     }
     function renderHomeNetworks(){
       const top5 = SOCIAL_NETS.slice(0, 5);
@@ -906,10 +929,14 @@
     async function loadOrders(force = false){
       const cached = !force && readCache("tk_orders");
       if(cached){ allOrders = cached; renderHomeNetworks(); renderTaskChipsAndList(); }
-      const { data, error } = await withRetry(() => sb.from("orders").select("*").order("created_at",{ascending:false}), 1);
-      if(error) throw error;
-      allOrders = data || []; writeCache("tk_orders", allOrders);
-      renderHomeNetworks(); renderTaskChipsAndList();
+      return coalesce("orders", async () => {
+        try {
+          const { data, error } = await withRetry(() => sb.from("orders").select("*").order("created_at",{ascending:false}), 1);
+          if(error) return;
+          allOrders = data || []; writeCache("tk_orders", allOrders);
+          renderHomeNetworks(); renderTaskChipsAndList();
+        } catch(_){}
+      });
     }
     function renderTaskChipsAndList(){
       const linkedSet = new Set(linkedAccounts.filter(a=>a.username).map(a=>a.platform.toLowerCase()));
@@ -923,10 +950,14 @@
       if(!currentUser) return;
       const cached = !force && readCache(`tk_subs_${currentUser.id}`);
       if(cached){ allSubs = cached; paintSubsUI(); }
-      const { data, error } = await withRetry(() => sb.from("submissions").select("*").order("created_at",{ascending:false}), 1);
-      if(error) throw error;
-      allSubs = data || []; writeCache(`tk_subs_${currentUser.id}`, allSubs);
-      paintSubsUI();
+      return coalesce(`subs_${currentUser.id}`, async () => {
+        try {
+          const { data, error } = await withRetry(() => sb.from("submissions").select("*").order("created_at",{ascending:false}), 1);
+          if(error) return;
+          allSubs = data || []; writeCache(`tk_subs_${currentUser.id}`, allSubs);
+          paintSubsUI();
+        } catch(_){}
+      });
     }
     function paintSubsUI(){
       const pending=allSubs.filter(s=>s.status==="pending"), approved=allSubs.filter(s=>s.status==="approved"), rejected=allSubs.filter(s=>s.status==="rejected");
@@ -943,16 +974,19 @@
       if(!currentUser) return;
       const cached = !force && readCache(`tk_wallet_${currentUser.id}`);
       if(cached){ walletAddrMap = cached.addrs || {}; walletReqs = cached.reqs || []; paintWalletUI(); }
-      const [aRes, rRes] = await Promise.all([
-        withRetry(() => sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id), 1),
-        withRetry(() => sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}), 1)
-      ]);
-      if(aRes.error) throw aRes.error;
-      if(rRes.error) throw rRes.error;
-      walletAddrMap = {}; (aRes.data||[]).forEach(r=>walletAddrMap[r.network]=r);
-      walletReqs = rRes.data || [];
-      writeCache(`tk_wallet_${currentUser.id}`, { addrs: walletAddrMap, reqs: walletReqs });
-      paintWalletUI();
+      return coalesce(`wallet_${currentUser.id}`, async () => {
+        try {
+          const [aRes, rRes] = await Promise.all([
+            withRetry(() => sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id), 1),
+            withRetry(() => sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}), 1)
+          ]);
+          if(aRes.error || rRes.error) return;
+          walletAddrMap = {}; (aRes.data||[]).forEach(r=>walletAddrMap[r.network]=r);
+          walletReqs = rRes.data || [];
+          writeCache(`tk_wallet_${currentUser.id}`, { addrs: walletAddrMap, reqs: walletReqs });
+          paintWalletUI();
+        } catch(_){}
+      });
     }
     function paintWalletUI(){
       const paidReqs = walletReqs.filter(r=>r.status==="approved"||r.status==="paid");
@@ -976,8 +1010,7 @@
         }
       }
     });
-    window.addEventListener("online", () => { setNetBanner(false); if(currentUser) syncAll(true); });
-    window.addEventListener("offline", () => setNetBanner(true, "Offline — showing cached data."));
+    window.addEventListener("online", () => { if(currentUser) syncAll(true); });
     document.addEventListener("visibilitychange", () => { if(!document.hidden && currentUser) syncAll(false); });
 
     bootApp();
