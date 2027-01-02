@@ -70,7 +70,7 @@
     }
     body:not(.light-theme) .streak-pill { color: #fdba74; }
     .prog-track { height: 6px; border-radius: 999px; background: rgba(128,128,128,.22); overflow: hidden; margin: 10px 0 8px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .35s ease; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #ef4444, #f97316, #fb7185); width: 0%; transition: width .35s ease; }
     .row { display: flex; gap: 10px; }
     .row > * { flex: 1; min-width: 0; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
@@ -83,10 +83,10 @@
     }
     .net-tile.linked { border-color: rgba(34,197,94,.48); }
     .net-tile strong { display: block; font-size: .84rem; margin-top: 8px; }
-    .net-tile span.sub-lbl { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; }
+    .net-tile span.sub-lbl { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .mini { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; min-width: 0; text-align: center; }
     .mini strong { display: block; font-size: 1.02rem; }
-    .mini span { font-size: .72rem; color: var(--muted); }
+    .mini span { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; }
     .status-tab {
       background: var(--panel2); border: 1px solid var(--border); border-radius: 15px;
       padding: 12px 6px; text-align: center; cursor: pointer; transition: .15s ease;
@@ -132,6 +132,8 @@
     button.primary { background: linear-gradient(90deg, var(--accent-dark), var(--accent)); color: #fff; border: 0; }
     button.light { background: var(--light-btn-bg); color: var(--light-btn-fg); border: 0; }
     button.ghost { background: var(--panel2); color: var(--text); }
+    button.danger-btn { background: rgba(239,68,68,.16); color: #f87171; border: 1px solid rgba(239,68,68,.38); }
+    button.danger-solid { background: #dc2626; color: #fff; border: 0; }
     .seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
     .seg button { width: auto; margin: 0; padding: 6px 12px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font-size: .78rem; }
     .seg button.active { background: var(--panel); color: var(--text); }
@@ -153,7 +155,7 @@
     .msg.ok { color: #16a34a; }
     .msg.err { color: #dc2626; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(128,128,128,.16); }
-    .badge.pending, .badge.waiting, .badge.review, .badge.open, .badge.in_progress { background: rgba(250,204,21,.22); color: #fde047; }
+    .badge.pending, .badge.waiting, .badge.review, .badge.open, .badge.in_progress, .badge.counting { background: rgba(250,204,21,.22); color: #fde047; }
     .badge.approved, .badge.paid, .badge.answered { background: rgba(34,197,94,.2); color: #86efac; }
     .badge.rejected, .badge.cancelled, .badge.closed { background: rgba(239,68,68,.2); color: #fca5a5; }
     .sheet-backdrop {
@@ -180,6 +182,8 @@
     .bg-gh { background: #24292e; }
     .bg-th { background: #111114; }
     .bg-sc { background: #FFFC00; color: #000; }
+    .bg-ton { background: #0098EA; }
+    .bg-trx { background: #EF0027; }
     .warn-box { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); font-size: .84rem; }
     .rule-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); margin-top: 8px; font-size: .86rem; }
     .code-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px dashed var(--accent); border-radius: 13px; padding: 11px 14px; margin-top: 8px; font-family: ui-monospace, monospace; font-weight: 800; color: #fdba74; }
@@ -213,6 +217,21 @@
     .empty-ic { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px; background: rgba(99,102,241,.22); color: #a5b4fc; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
     .pic-preview { width: 100%; max-height: 190px; object-fit: cover; border-radius: 12px; margin-top: 10px; border: 1px solid var(--border); display: none; }
     .addr-now-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; font-family: ui-monospace, monospace; word-break: break-all; font-size: .84rem; }
+    .info-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 12px; font-size: .82rem; color: var(--muted); line-height: 1.45; }
+    .stat-grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-cell { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+    .stat-cell small { display: block; font-size: .7rem; color: var(--muted); font-weight: 700; }
+    .stat-cell strong { display: block; font-size: 1rem; margin-top: 4px; }
+    .footer-actions { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; padding-top: 6px; }
+    .link-btn-inline { width: auto; margin: 0; padding: 6px 10px; background: transparent; border: 0; color: var(--text); font-size: .86rem; }
+    .unlink-btn-inline { width: auto; margin: 0; padding: 6px 12px; background: transparent; border: 0; color: #ef4444; font-size: .88rem; font-weight: 800; }
+    .hist-tabs { display: flex; gap: 6px; overflow-x: auto; margin-top: 12px; padding-bottom: 4px; scrollbar-width: none; }
+    .hist-tabs::-webkit-scrollbar { display: none; }
+    .hist-tab { flex: 0 0 auto; padding: 8px 14px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); font-size: .82rem; font-weight: 700; cursor: pointer; }
+    .hist-tab.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
+    .date-badge { width: 44px; text-align: center; flex: 0 0 auto; }
+    .date-badge strong { display: block; font-size: 1rem; color: #fb923c; line-height: 1.1; }
+    .date-badge span { display: block; font-size: .68rem; color: var(--muted); font-weight: 700; }
     .live-hero { background: radial-gradient(circle at 50% 0%, rgba(249,115,22,.32), rgba(249,115,22,.05) 62%, var(--panel2) 100%); border: 1px solid rgba(249,115,22,.35); border-radius: 18px; padding: 16px; margin-top: 10px; }
     .live-bars { display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; gap: 3px; height: 92px; margin-top: 14px; }
     .live-bar { background: linear-gradient(180deg, #fb923c, #ea580c); border-radius: 3px 3px 0 0; min-height: 4px; opacity: .9; }
@@ -307,7 +326,7 @@
           <div class="bal-num" id="homeBal">$0.0000</div>
           <div class="prog-track"><div class="prog-fill" id="wdProg"></div></div>
           <div style="display:flex;justify-content:space-between;font-size:.8rem;" class="muted">
-            <span>You can withdraw from $0.10</span>
+            <span id="wdLeftLabel">$0.00 of $0.10</span>
             <span id="wdRemain">$0.10 to go</span>
           </div>
           <div class="row" style="margin-top:12px;">
@@ -400,20 +419,56 @@
 
       <!-- WALLET -->
       <section id="tab-wallet" class="tab-pane" style="display:none;">
-        <div class="card">
+        <div class="card hero-bal">
           <div class="muted">BALANCE</div>
           <div class="bal-num" id="walletBal">$0.0000</div>
-          <div class="addr-bar" onclick="openPayoutModal()">
-            <div><div class="muted" style="font-size:.74rem;">USDT · BNB Smart Chain (BEP20)</div><div style="font-weight:800;" id="payoutAddrView">Not set</div></div>
-            <span>Change &gt;</span>
+          <div class="prog-track"><div class="prog-fill" id="walletProg"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:.8rem;" class="muted">
+            <span id="walletLeftLabel">$0.00 of $0.10</span>
+            <span id="walletRemain">$0.10 to go</span>
+          </div>
+          <div class="addr-bar" onclick="openPayoutAddressesModal()">
+            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+              <div class="net-icon" style="background:#0f766e;width:38px;height:38px;border-radius:11px;">₮</div>
+              <div style="min-width:0;">
+                <div class="muted" style="font-size:.74rem;">Payout address</div>
+                <div style="font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;" id="payoutAddrView">Not set</div>
+              </div>
+            </div>
+            <span style="color:var(--accent);font-weight:700;flex:0 0 auto;" id="payoutActionLbl">Add &gt;</span>
           </div>
           <div class="row">
             <button class="light" onclick="switchTab('tasks')">Find tasks →</button>
-            <button class="ghost" onclick="openWithdrawModal()">Withdraw</button>
+            <button class="ghost" id="walletWithdrawBtn" onclick="openWithdrawModal()">Withdraw</button>
           </div>
-          <div class="muted" id="walletEmail" style="margin-top:10px;"></div>
+          <div class="grid3">
+            <div class="mini"><span>In payout</span><strong id="wInPayout">$0.00</strong><span id="wInPayoutSub">no requests</span></div>
+            <div class="mini"><span>Paid out</span><strong id="wPaidOut">$0.00</strong><span id="wPaidOutSub">0 payouts</span></div>
+            <div class="mini"><span>Earned</span><strong id="wEarned">$0.00</strong><span>all time</span></div>
+          </div>
+          <div style="margin-top:12px;"><span class="auth-link" onclick="openHowPayoutsModal()">How payouts work &gt;</span></div>
         </div>
-        <div class="card"><strong>History</strong><div id="walletHistory"></div></div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="net-icon" style="background:rgba(99,102,241,.22);color:#a5b4fc;">📄</div>
+              <div><strong>History</strong><div class="muted">Earnings and payouts</div></div>
+            </div>
+            <select id="histPeriod" class="period-select" onchange="renderWalletHistory()">
+              <option value="all">All time</option>
+              <option value="30d">Last 30 days</option>
+              <option value="7d">Last 7 days</option>
+            </select>
+          </div>
+          <div class="hist-tabs" id="histTabs">
+            <div class="hist-tab active" data-ht="all" onclick="setHistTab('all')">All</div>
+            <div class="hist-tab" data-ht="earnings" onclick="setHistTab('earnings')">Earnings</div>
+            <div class="hist-tab" data-ht="payouts" onclick="setHistTab('payouts')">Payouts</div>
+            <div class="hist-tab" data-ht="other" onclick="setHistTab('other')">Other</div>
+          </div>
+          <div style="margin-top:8px;"><span class="chip" id="histRejectedChip" onclick="toggleHistRejected()">Rejected <strong id="histRejectedCnt" style="margin-left:4px;">0</strong></span></div>
+          <div id="walletHistory"></div>
+        </div>
       </section>
 
       <!-- MORE -->
@@ -491,6 +546,12 @@
       { id:"discord",   name:"Discord",   short:"DC", cls:"bg-dc", logo:"https://cdn.simpleicons.org/discord/ffffff" },
       { id:"github",    name:"GitHub",    short:"GH", cls:"bg-gh", logo:"https://cdn.simpleicons.org/github/ffffff" }
     ];
+    const PAYOUT_NETS = [
+      { id:"bep20", label:"USDT", sub:"BNB Smart Chain (BEP20)", badge:"₮", cls:"bg-ig", placeholder:"0x...", hint:"It starts with 0x and has 42 characters.", regex:/^0x[a-fA-F0-9]{40}$/ },
+      { id:"ton_usdt", label:"USDT", sub:"TON", badge:"₮", cls:"bg-ton", placeholder:"UQ...", hint:"It starts with UQ or EQ and has 48 characters.", regex:/^(UQ|EQ)[A-Za-z0-9_-]{46}$/ },
+      { id:"trx", label:"TRX", sub:"Tron", badge:"◈", cls:"bg-trx", placeholder:"T...", hint:"It starts with T and has 34 characters.", regex:/^T[A-Za-z1-9]{33}$/ },
+      { id:"gram", label:"GRAM", sub:"TON", badge:"▾", cls:"bg-ton", placeholder:"UQ...", hint:"It starts with UQ or EQ and has 48 characters.", regex:/^(UQ|EQ)[A-Za-z0-9_-]{46}$/ }
+    ];
     const DEFAULT_NEWS = [
       { title:"USDT BEP20 withdrawals running smoothly", date:"02 Jan 2027", body:"Withdrawals from $0.10 are processed in queue." },
       { title:"Instagram 30-minute task limit updated", date:"31 Dec 2026", body:"Up to 50 Instagram tasks per 30 minutes." },
@@ -498,12 +559,13 @@
     ];
 
     const PAGE_SIZE = 30, CACHE_TTL = 20000;
-    let user = null, profile = { balance:0, linked_accounts:{}, payout_address:"", referral_bonus:0.003 };
+    let user = null, profile = { balance:0, linked_accounts:{}, payout_address:"", payout_addresses:{}, referral_bonus:0.003 };
     let tasksPool = [], subs = [], payouts = [], tickets = [], newsItems = DEFAULT_NEWS;
     let activePlat = "all", chartDays = 7, liveRange = "24h", liveSort = "newest", offset = 0, hasMore = true, loading = false;
     let activeTask = null, timerId = null, inflight = new Map(), curLang = localStorage.getItem("tk_lang") || "en";
     let userMode = localStorage.getItem("tk_mode") || "worker";
     let mtTab = "review", mtSource = "site", mtNet = "all", mtShowAll = false, mtSortDesc = true, refFilter = "all";
+    let histTab = "all", histOnlyRejected = false;
     let pendingTicketCat = "A payout", pendingTicketImgData = "";
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -515,9 +577,13 @@
       const dbMap = (profile?.linked_accounts && typeof profile.linked_accounts === "object") ? profile.linked_accounts : {};
       try { const lsMap = JSON.parse(localStorage.getItem(`tk_linked_${user?.id || "anon"}`) || "{}"); return { ...lsMap, ...dbMap }; } catch { return dbMap; }
     }
-    function saveLinkedLocal(map){
-      try { localStorage.setItem(`tk_linked_${user?.id || "anon"}`, JSON.stringify(map)); } catch {}
+    function saveLinkedLocal(map){ try { localStorage.setItem(`tk_linked_${user?.id || "anon"}`, JSON.stringify(map)); } catch {} }
+    function payoutMap(){
+      const dbMap = (profile?.payout_addresses && typeof profile.payout_addresses === "object") ? profile.payout_addresses : {};
+      try { const lsMap = JSON.parse(localStorage.getItem(`tk_addrs_${user?.id || "anon"}`) || "{}"); const merged = { ...lsMap, ...dbMap }; if (profile.payout_address && !merged.bep20) merged.bep20 = profile.payout_address; return merged; }
+      catch { return profile.payout_address ? { bep20: profile.payout_address, ...dbMap } : dbMap; }
     }
+    function savePayoutMapLocal(map){ try { localStorage.setItem(`tk_addrs_${user?.id || "anon"}`, JSON.stringify(map)); } catch {} }
 
     function showAuthView(v){ ["signin","forgot","recovery","register"].forEach(k => { const el = document.getElementById("view-"+k); if (el) el.style.display = k===v ? "block" : "none"; }); }
     function togglePass(id){ const inp = document.getElementById(id); if (inp) inp.type = inp.type==="password" ? "text" : "password"; }
@@ -559,7 +625,6 @@
     function cacheSet(k,d){ try { sessionStorage.setItem(k, JSON.stringify({ ts: Date.now(), d })); } catch {} }
     function dedupe(k,fn){ if (inflight.has(k)) return inflight.get(k); const p = Promise.resolve().then(fn).finally(()=>inflight.delete(k)); inflight.set(k,p); return p; }
 
-    /* LIVE PAYOUTS GRAPH (TOP BAR BUTTON) */
     function openLiveGraphModal(){
       const cfg = {
         "24h": { total:"$22,100.96", sub:"sent to 41,010 people in the last 24 hours", payouts:"65,585", countries:"130", last:"just now", bars:[8,12,48,36,24,18,22,38,34,12,6,8,6,4,6,8,12,18,42,68,94,76,40,10] },
@@ -567,37 +632,13 @@
         "30d": { total:"$642,190.15", sub:"sent to 890,120 people in the last 30 days", payouts:"1,840,220", countries:"156", last:"just now", bars:[35,44,52,60,55,70,75,66,62,78,84,79,73,68,77,86,82,74,64,76,83,90,88,94] }
       }[liveRange];
       const rows = [
-        { u:"ak***2_", flag:"🇮🇩", id:"#1908554", addr:"0x9fa2...e369", amt:0.17, age:1 },
-        { u:"no***64", flag:"🇧🇩", id:"#1908553", addr:"0x1bef...699d", amt:0.21, age:2 },
-        { u:"ri***96", flag:"🇮🇩", id:"#1908552", addr:"0x68cc...559d", amt:0.16, age:3 },
-        { u:"tk***19", flag:"🇺🇸", id:"#1908551", addr:"0x44ab...812c", amt:0.34, age:4 }
+        { u:"ak***2_", flag:"🇮🇩", id:"#1908554", addr:"0x9fa2...e369", amt:0.17 },
+        { u:"no***64", flag:"🇧🇩", id:"#1908553", addr:"0x1bef...699d", amt:0.21 },
+        { u:"ri***96", flag:"🇮🇩", id:"#1908552", addr:"0x68cc...559d", amt:0.16 },
+        { u:"tk***19", flag:"🇺🇸", id:"#1908551", addr:"0x44ab...812c", amt:0.34 }
       ];
       const sorted = liveSort==="largest" ? [...rows].sort((a,b)=>b.amt-a.amt) : rows;
-      sheetBody.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>&lt; TASKORA LIVE</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div>
-        <div class="live-hero">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="muted">PAYOUTS</span><span style="color:var(--ok);font-size:.82rem;font-weight:700;">Updated just now</span></div>
-          <div class="bal-num">${cfg.total}</div>
-          <div class="muted">${cfg.sub}</div>
-          <div class="row" style="margin-top:12px;">
-            <button class="${liveRange==='24h'?'light':'ghost'}" onclick="liveRange='24h';openLiveGraphModal()">24 hours</button>
-            <button class="${liveRange==='7d'?'light':'ghost'}" onclick="liveRange='7d';openLiveGraphModal()">7 days</button>
-            <button class="${liveRange==='30d'?'light':'ghost'}" onclick="liveRange='30d';openLiveGraphModal()">30 days</button>
-          </div>
-          <div class="live-bars">${cfg.bars.map((h,i)=>`<div class="live-bar ${i===cfg.bars.length-1?'active':''}" style="height:${h}%;"></div>`).join("")}</div>
-          <div style="display:flex;justify-content:space-between;font-size:.74rem;margin-top:8px;" class="muted"><span>20:00</span><span>08:00</span><span>now</span></div>
-          <div class="grid3">
-            <div class="mini"><strong>${cfg.payouts}</strong><span>Payouts</span></div>
-            <div class="mini"><strong>${cfg.countries}</strong><span>Countries</span></div>
-            <div class="mini"><strong>${cfg.last}</strong><span>Last payout</span></div>
-          </div>
-        </div>
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
-          <div><strong>Latest payouts</strong><div class="muted">in the last 24 hours</div></div>
-          <div class="seg"><button class="${liveSort==='newest'?'active':''}" onclick="liveSort='newest';openLiveGraphModal()">Newest</button><button class="${liveSort==='largest'?'active':''}" onclick="liveSort='largest';openLiveGraphModal()">Largest</button></div>
-        </div>
-        ${sorted.map(r=>`<div class="list-row"><div><strong>${r.u} ${r.flag} <span class="muted">${r.id}</span></strong><div class="muted">USDT BEP20 · ${r.addr} ↗</div></div><div style="text-align:right;"><strong>$${r.amt.toFixed(2)}</strong><div class="muted">just now</div></div></div>`).join("")}
-      `;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>&lt; TASKORA LIVE</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="live-hero"><div style="display:flex;justify-content:space-between;align-items:center;"><span class="muted">PAYOUTS</span><span style="color:var(--ok);font-size:.82rem;font-weight:700;">Updated just now</span></div><div class="bal-num">${cfg.total}</div><div class="muted">${cfg.sub}</div><div class="row" style="margin-top:12px;"><button class="${liveRange==='24h'?'light':'ghost'}" onclick="liveRange='24h';openLiveGraphModal()">24 hours</button><button class="${liveRange==='7d'?'light':'ghost'}" onclick="liveRange='7d';openLiveGraphModal()">7 days</button><button class="${liveRange==='30d'?'light':'ghost'}" onclick="liveRange='30d';openLiveGraphModal()">30 days</button></div><div class="live-bars">${cfg.bars.map((h,i)=>`<div class="live-bar ${i===cfg.bars.length-1?'active':''}" style="height:${h}%;"></div>`).join("")}</div><div style="display:flex;justify-content:space-between;font-size:.74rem;margin-top:8px;" class="muted"><span>20:00</span><span>08:00</span><span>now</span></div><div class="grid3"><div class="mini"><strong>${cfg.payouts}</strong><span>Payouts</span></div><div class="mini"><strong>${cfg.countries}</strong><span>Countries</span></div><div class="mini"><strong>${cfg.last}</strong><span>Last payout</span></div></div></div><div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;"><div><strong>Latest payouts</strong><div class="muted">in the last 24 hours</div></div><div class="seg"><button class="${liveSort==='newest'?'active':''}" onclick="liveSort='newest';openLiveGraphModal()">Newest</button><button class="${liveSort==='largest'?'active':''}" onclick="liveSort='largest';openLiveGraphModal()">Largest</button></div></div>${sorted.map(r=>`<div class="list-row"><div><strong>${r.u} ${r.flag} <span class="muted">${r.id}</span></strong><div class="muted">USDT BEP20 · ${r.addr} ↗</div></div><div style="text-align:right;"><strong>$${r.amt.toFixed(2)}</strong><div class="muted">just now</div></div></div>`).join("")}`;
       sheetBackdrop.classList.add("open");
     }
 
@@ -631,7 +672,7 @@
         !force && cacheGet(tk) ? Promise.resolve({ data: cacheGet(tk) }) : sb.from("support_tickets").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(30),
         sb.from("site_news").select("*").order("created_at", { ascending: false }).limit(10)
       ]);
-      if (pRes.status==="fulfilled" && pRes.value?.data) { profile = pRes.value.data; if (profile.linked_accounts) saveLinkedLocal(profile.linked_accounts); cacheSet(pk, profile); }
+      if (pRes.status==="fulfilled" && pRes.value?.data) { profile = pRes.value.data; if (profile.linked_accounts) saveLinkedLocal(profile.linked_accounts); if (profile.payout_addresses) savePayoutMapLocal(profile.payout_addresses); cacheSet(pk, profile); }
       if (sRes.status==="fulfilled" && Array.isArray(sRes.value?.data)) { subs = sRes.value.data; cacheSet(sk, subs); }
       if (wRes.status==="fulfilled" && Array.isArray(wRes.value?.data)) { payouts = wRes.value.data; cacheSet(wpk, payouts); }
       if (tRes.status==="fulfilled" && Array.isArray(tRes.value?.data)) { tickets = tRes.value.data; cacheSet(tk, tickets); }
@@ -684,21 +725,42 @@
 
     function renderHome(){
       renderNews();
-      const bal = Number(profile.balance||0), linked = linkedMap();
+      const bal = Number(profile.balance||0), linked = linkedMap(), addrs = payoutMap();
+      const mainAddr = addrs.bep20 || profile.payout_address || "";
+      const pct = `${Math.min(100,(bal/0.1)*100)}%`;
       homeBal.textContent = `$${bal.toFixed(4)}`; walletBal.textContent = `$${bal.toFixed(4)}`;
-      payoutAddrView.textContent = profile.payout_address || "Not set";
-      wdProg.style.width = `${Math.min(100,(bal/0.1)*100)}%`;
-      wdRemain.textContent = bal>=0.1 ? "Ready to withdraw" : `$${(0.1-bal).toFixed(2)} to go`;
+      wdProg.style.width = pct; walletProg.style.width = pct;
+      wdLeftLabel.textContent = `$${bal.toFixed(2)} of $0.10`; walletLeftLabel.textContent = `$${bal.toFixed(2)} of $0.10`;
+      const remTxt = bal>=0.1 ? "Ready to withdraw" : `$${(0.1-bal).toFixed(2)} to go`;
+      wdRemain.textContent = remTxt; walletRemain.textContent = remTxt;
+      payoutAddrView.textContent = mainAddr ? `${mainAddr.slice(0,6)}...${mainAddr.slice(-4)}` : "Not set";
+      payoutActionLbl.textContent = mainAddr ? "Change >" : "Add >";
+      walletWithdrawBtn.disabled = bal < 0.1;
+
       const todayKey = new Date().toDateString();
-      statToday.textContent = `$${subs.filter(s=>new Date(s.created_at||0).toDateString()===todayKey).reduce((a,b)=>a+Number(b.reward||0),0).toFixed(4)}`;
-      statReview.textContent = `$${subs.filter(s=>s.status==="review"||s.status==="pending").reduce((a,b)=>a+Number(b.reward||0),0).toFixed(4)}`;
-      statPaid.textContent = `$${subs.filter(s=>s.status==="paid"||s.status==="approved").reduce((a,b)=>a+Number(b.reward||0),0).toFixed(2)}`;
+      const todaySum = subs.filter(s=>new Date(s.created_at||0).toDateString()===todayKey && s.status!=="rejected").reduce((a,b)=>a+Number(b.reward||0),0);
+      const revSum = subs.filter(s=>s.status==="review"||s.status==="pending").reduce((a,b)=>a+Number(b.reward||0),0);
+      const paidRows = subs.filter(s=>s.status==="paid"||s.status==="approved");
+      const paidSum = paidRows.reduce((a,b)=>a+Number(b.reward||0),0);
+      const pendingWd = payouts.filter(w=>w.status==="pending");
+      const pendingWdSum = pendingWd.reduce((a,b)=>a+Number(b.amount||0),0);
+      const bonus = Number(profile.referral_bonus ?? 0.003);
+
+      statToday.textContent = `$${todaySum.toFixed(4)}`;
+      statReview.textContent = `$${revSum.toFixed(4)}`;
+      statPaid.textContent = `$${paidSum.toFixed(2)}`;
+      wInPayout.textContent = `$${pendingWdSum.toFixed(2)}`;
+      wInPayoutSub.textContent = pendingWd.length ? `${pendingWd.length} requests` : "no requests";
+      wPaidOut.textContent = `$${paidSum.toFixed(2)}`;
+      wPaidOutSub.textContent = `${paidRows.length} payouts`;
+      wEarned.textContent = `$${(paidSum + revSum + bonus).toFixed(2)}`;
+
       renderChart();
       const linkedCnt = Object.keys(linked).length, availCnt = getLinkedTasks("all").length;
       availSummary.textContent = linkedCnt ? `${availCnt} tasks open to you in ${linkedCnt} network` : "Link networks to collect tasks";
       homeNetGrid.innerHTML = PLATFORMS.slice(0,6).map(p=>{
         const ok = Boolean(linked[p.id]), cnt = ok ? getLinkedTasks(p.id).length : 0;
-        return `<div class="net-tile ${ok?"linked":""}" onclick="openLinkFlow('${p.id}')">${platLogoHtml(p)}<strong>${esc(p.name)}</strong><span class="sub-lbl">${ok?`${cnt} tasks`:"🔒 Link"}</span></div>`;
+        return `<div class="net-tile ${ok?"linked":""}" onclick="openLinkedAccountCard('${p.id}')">${platLogoHtml(p)}<strong>${esc(p.name)}</strong><span class="sub-lbl">${ok?`${cnt} tasks`:"🔒 Link"}</span></div>`;
       }).join("");
       homeRecentTasks.innerHTML = subs.length ? subs.slice(0,3).map(s=>{
         const p = platById(s.platform||"instagram"), st = esc(s.status||"review");
@@ -708,9 +770,61 @@
 
     function openLinkPicker(){
       const linked = linkedMap();
-      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Link an account</strong><div class="muted">Choose the network</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="net-grid">${PLATFORMS.map(p=>`<div class="net-tile ${linked[p.id]?'linked':''}" onclick="openLinkFlow('${p.id}')">${platLogoHtml(p)}<strong>${esc(p.name)}</strong><span class="sub-lbl">${linked[p.id]?esc(linked[p.id]):'tap to link'}</span></div>`).join("")}</div>`;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Link an account</strong><div class="muted">Choose the network</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="net-grid">${PLATFORMS.map(p=>`<div class="net-tile ${linked[p.id]?'linked':''}" onclick="openLinkedAccountCard('${p.id}')">${platLogoHtml(p)}<strong>${esc(p.name)}</strong><span class="sub-lbl">${linked[p.id]?esc(linked[p.id]):'tap to link'}</span></div>`).join("")}</div>`;
       sheetBackdrop.classList.add("open");
     }
+
+    /* LINKED PROFILE DETAIL + UNLINK + CONFIRM UNLINK */
+    function openLinkedAccountCard(pId){
+      const p = platById(pId), handle = linkedMap()[pId];
+      if (!handle) { openLinkFlow(pId); return; }
+      const doneCnt = subs.filter(s=>String(s.platform||"").toLowerCase()===pId).length;
+      const url = `https://www.${p.id}.com/${encodeURIComponent(String(handle).replace(/^@/,""))}`;
+      sheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            ${platLogoHtml(p)}
+            <div><strong>${esc(handle)}</strong><div class="muted"><span class="badge paid">✓ Works</span> ${esc(p.name)}</div></div>
+          </div>
+          <button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button>
+        </div>
+        <div class="stat-grid-2">
+          <div class="stat-cell"><small>SOCIAL SCORE</small><strong>A · 950</strong></div>
+          <div class="stat-cell"><small>TASKS DONE</small><strong>${doneCnt}</strong></div>
+          <div class="stat-cell"><small>FOLLOWERS</small><strong>53</strong></div>
+          <div class="stat-cell"><small>LINKED</small><strong>02 Jan 2027</strong></div>
+        </div>
+        <button class="primary" style="margin-top:14px;" onclick="activePlat='${pId}';closeSheet();switchTab('tasks')">${esc(p.name)} tasks →</button>
+        <div class="footer-actions">
+          <button class="link-btn-inline" onclick="window.open('${esc(url)}','_blank','noopener')">↗ Open the profile</button>
+          <button class="unlink-btn-inline" onclick="openConfirmUnlink('${pId}')">Unlink</button>
+        </div>
+      `;
+      sheetBackdrop.classList.add("open");
+    }
+
+    function openConfirmUnlink(pId){
+      const p = platById(pId), handle = linkedMap()[pId] || "";
+      sheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Confirm unlink</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div>
+        <div class="warn-box" style="margin-top:12px;">Remove <strong>${esc(handle)}</strong> from <strong>${esc(p.name)}</strong>? You can link it again later.</div>
+        <div class="row" style="margin-top:14px;">
+          <button class="ghost" onclick="openLinkedAccountCard('${pId}')">Cancel</button>
+          <button class="danger-solid" onclick="confirmUnlink('${pId}')">Confirm unlink</button>
+        </div>
+      `;
+      sheetBackdrop.classList.add("open");
+    }
+
+    async function confirmUnlink(pId){
+      const next = { ...linkedMap() };
+      delete next[pId];
+      profile.linked_accounts = next; saveLinkedLocal(next);
+      if (user) { await sb.from("profiles").upsert({ id:user.id, linked_accounts:next }, { onConflict:"id" }); sessionStorage.removeItem(`tk_p_${user.id}`); }
+      if (activePlat === pId) activePlat = "all";
+      closeSheet(); renderHome(); renderTasks();
+    }
+
     function openLinkFlow(pId){
       const p = platById(pId), saved = linkedMap()[pId] || "";
       sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;">${platLogoHtml(p)}<div><strong>Link ${esc(p.name)}</strong><div class="muted">One account</div></div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><label>Your ${esc(p.name)} name or profile link</label><input id="linkHandleInp" value="${esc(saved)}" placeholder="@your.name" /><div class="rule-item">✓ Open to everyone</div><div class="rule-item">✓ At least 1 post</div><div class="rule-item">✓ A profile photo</div><div class="rule-item">✓ No 5 digits in a row in the name</div><button class="primary" style="margin-top:14px;" onclick="openBioCheckStep('${pId}')">Continue</button><div class="msg" id="linkErrMsg"></div>`;
@@ -730,8 +844,7 @@
       let bioText = (inp?.value || "").trim();
       if (!bioText) {
         try {
-          const url = `https://r.jina.ai/http://${pId}.com/${encodeURIComponent(handle)}`;
-          const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
+          const res = await fetch(`https://r.jina.ai/http://${pId}.com/${encodeURIComponent(handle)}`, { signal: AbortSignal.timeout(4500) });
           if (res.ok) { const txt = await res.text(); if (txt.toUpperCase().includes(code.toUpperCase())) { bioText = txt; if (inp) inp.value = code; } }
         } catch {}
       }
@@ -844,34 +957,110 @@
       }).join("");
     }
 
-    /* WALLET + BEP20 CHANGE ADDRESS */
-    function openPayoutModal(){
-      const cur = profile.payout_address || "Not set";
-      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Change the address</strong><div class="muted">USDT · BNB Smart Chain (BEP20)</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="muted" style="margin-top:10px;">Now</div><div class="addr-now-box">${esc(cur)}</div><label>New BEP20 address</label><div class="inp-inline-wrap"><input id="payInp" value="${esc(profile.payout_address||"")}" placeholder="0x..." /><button type="button" class="paste-btn" onclick="pasteAddr()">Paste</button></div><div class="field-hint">It starts with 0x and has 42 characters.</div><button class="primary" style="margin-top:14px;" onclick="savePayout()">Continue</button><button class="ghost" style="margin-top:8px;" onclick="closeSheet()">&lt; Back</button><div class="msg" id="payMsg"></div>`;
+    /* WALLET PAYOUT ADDRESSES (ADD / CHANGE) */
+    function openPayoutAddressesModal(){
+      const addrs = payoutMap();
+      sheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Payout addresses</strong><div class="muted">Where your payouts go</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div>
+        ${PAYOUT_NETS.map(n=>{
+          const val = addrs[n.id] || "";
+          return `<div class="list-row" style="flex-direction:column;align-items:stretch;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div style="display:flex;align-items:center;gap:10px;">
+                <div class="net-icon ${n.cls}" style="width:38px;height:38px;border-radius:11px;">${n.badge}</div>
+                <div><strong>${esc(n.label)}</strong><div class="muted">${esc(n.sub)}</div></div>
+              </div>
+              <button class="ghost" style="width:auto;margin:0;padding:8px 14px;" onclick="openAddOrChangeAddress('${n.id}')">${val?"Change":"Add"}</button>
+            </div>
+            ${val ? `<div class="addr-now-box" style="margin-top:0;">${esc(val)}</div><div class="muted" style="font-size:.76rem;">Payouts go here.</div>` : ""}
+          </div>`;
+        }).join("")}
+        <div class="info-box">
+          <div>🔒 Each network has one address, kept for your account: other accounts cannot use it.</div>
+          <div style="margin-top:6px;">↻ Until the first payout to it, you can change it at any time.</div>
+        </div>
+        <button class="primary" style="margin-top:14px;" onclick="closeSheet()">Done</button>
+      `;
+      sheetBackdrop.classList.add("open");
+    }
+
+    function openAddOrChangeAddress(netId){
+      const n = PAYOUT_NETS.find(x=>x.id===netId) || PAYOUT_NETS[0];
+      const cur = payoutMap()[netId] || "";
+      sheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>${cur?"Change the address":"Add an address"}</strong><div class="muted">${esc(n.label)} · ${esc(n.sub)}</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div>
+        ${cur ? `<div class="muted" style="margin-top:10px;">Now</div><div class="addr-now-box">${esc(cur)}</div>` : ""}
+        <label>Your ${esc(n.label)} address</label>
+        <div class="inp-inline-wrap">
+          <input id="payInp" value="${esc(cur)}" placeholder="${esc(n.placeholder)}" />
+          <button type="button" class="paste-btn" onclick="pasteAddr()">Paste</button>
+        </div>
+        <div class="field-hint">${esc(n.hint)}</div>
+        <div class="info-box">ⓘ This address will be kept for your account. Until the first payout to it, you can change it at any time.</div>
+        <button class="primary" style="margin-top:14px;" onclick="savePayoutNet('${netId}')">Continue</button>
+        <button class="ghost" style="margin-top:8px;" onclick="openPayoutAddressesModal()">&lt; Back</button>
+        <div class="msg" id="payMsg"></div>
+      `;
       sheetBackdrop.classList.add("open");
     }
     async function pasteAddr(){ try { const txt = await navigator.clipboard.readText(); if(txt) payInp.value = txt.trim(); } catch {} }
-    async function savePayout(){
+    async function savePayoutNet(netId){
+      const n = PAYOUT_NETS.find(x=>x.id===netId) || PAYOUT_NETS[0];
       const addr = (payInp.value||"").trim();
-      if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) { payMsg.className="msg err"; payMsg.textContent="Enter a valid BEP20 address (0x + 40 hex chars)."; return; }
-      profile.payout_address = addr;
-      if (user) { await sb.from("profiles").upsert({ id:user.id, payout_address:addr }, { onConflict:"id" }); sessionStorage.removeItem(`tk_p_${user.id}`); }
-      closeSheet(); renderHome();
+      if (!n.regex.test(addr)) { payMsg.className="msg err"; payMsg.textContent=n.hint; return; }
+      const nextMap = { ...payoutMap(), [netId]: addr };
+      profile.payout_addresses = nextMap; savePayoutMapLocal(nextMap);
+      if (netId==="bep20") profile.payout_address = addr;
+      if (user) { await sb.from("profiles").upsert({ id:user.id, payout_address:profile.payout_address||addr, payout_addresses:nextMap }, { onConflict:"id" }); sessionStorage.removeItem(`tk_p_${user.id}`); }
+      renderHome(); openPayoutAddressesModal();
     }
+
+    function openHowPayoutsModal(){
+      sheetBody.innerHTML = `<strong>How payouts work</strong><div class="rule-item">1. Add your BEP20 / TON / Tron address.</div><div class="rule-item">2. Minimum withdrawal is $0.10.</div><div class="rule-item">3. Approved payouts are sent automatically.</div><button class="ghost" style="margin-top:14px;" onclick="closeSheet()">Close</button>`;
+      sheetBackdrop.classList.add("open");
+    }
+
     function openWithdrawModal(){
       const bal = Number(profile.balance||0);
-      sheetBody.innerHTML = `<strong>Withdraw</strong><div class="muted" style="margin-top:6px;">Balance: $${bal.toFixed(4)} • Min: $0.10</div><label>Amount</label><input id="wdAmt" type="number" step="0.01" min="0.10" value="${bal>=0.1?bal.toFixed(2):"0.10"}" /><label>BEP20 Address</label><input id="wdAddr" value="${esc(profile.payout_address||"")}" /><button class="primary" style="margin-top:12px;" onclick="submitWithdraw()">Submit</button><div class="msg" id="wdMsg"></div>`;
+      if (bal < 0.1) {
+        sheetBody.innerHTML = `<strong>Withdraw</strong><div class="warn-box">Balance is $${bal.toFixed(4)}. You need at least $0.10 to withdraw.</div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Close</button>`;
+        sheetBackdrop.classList.add("open"); return;
+      }
+      const addrs = payoutMap(), mainAddr = addrs.bep20 || profile.payout_address || "";
+      sheetBody.innerHTML = `<strong>Withdraw</strong><div class="muted" style="margin-top:6px;">Balance: $${bal.toFixed(4)} • Min: $0.10</div><label>Amount</label><input id="wdAmt" type="number" step="0.01" min="0.10" max="${bal.toFixed(4)}" value="${bal.toFixed(2)}" /><label>BEP20 Address</label><input id="wdAddr" value="${esc(mainAddr)}" placeholder="0x..." /><button class="primary" style="margin-top:12px;" onclick="submitWithdraw()">Submit</button><div class="msg" id="wdMsg"></div>`;
       sheetBackdrop.classList.add("open");
     }
     async function submitWithdraw(){
       const amt = Number(wdAmt.value||0), addr = (wdAddr.value||"").trim(), bal = Number(profile.balance||0);
-      if (!/^0x[a-fA-F0-9]{40}$/.test(addr) || amt<0.1 || amt>bal) { wdMsg.className="msg err"; wdMsg.textContent="Check BEP20 address, min $0.10, and balance."; return; }
+      if (bal < 0.1 || !/^0x[a-fA-F0-9]{40}$/.test(addr) || amt<0.1 || amt>bal) { wdMsg.className="msg err"; wdMsg.textContent="Need balance >= $0.10, valid BEP20 address, and amount <= balance."; return; }
       const reqRow = { user_id:user.id, amount:amt, address:addr, status:"pending", created_at:new Date().toISOString() };
       const { error } = await sb.from("payout_requests").insert(reqRow);
       if (error) { wdMsg.className="msg err"; wdMsg.textContent=error.message; return; }
       profile.balance = Math.max(0,bal-amt); profile.payout_address = addr; payouts.unshift(reqRow);
       await sb.from("profiles").upsert({ id:user.id, balance:profile.balance, payout_address:addr }, { onConflict:"id" });
       renderHome(); renderWalletHistory(); wdMsg.className="msg ok"; wdMsg.textContent="Submitted (Pending).";
+    }
+
+    function setHistTab(t){ histTab = t; histOnlyRejected = false; document.querySelectorAll(".hist-tab").forEach(el=>el.classList.toggle("active", el.dataset.ht===t)); histRejectedChip.classList.remove("active"); renderWalletHistory(); }
+    function toggleHistRejected(){ histOnlyRejected = !histOnlyRejected; histRejectedChip.classList.toggle("active", histOnlyRejected); renderWalletHistory(); }
+    function renderWalletHistory(){
+      const period = histPeriod?.value || "all", now = Date.now(), dayMs = 86400000;
+      const inPeriod = ts => period==="all" ? true : period==="30d" ? (now-ts)<=30*dayMs : (now-ts)<=7*dayMs;
+      const rejRows = subs.filter(s=>s.status==="rejected" && inPeriod(new Date(s.created_at||0).getTime()));
+      histRejectedCnt.textContent = String(rejRows.length);
+      const earnItems = subs.filter(s=>inPeriod(new Date(s.created_at||0).getTime())).map(s=>({ kind:s.status==="rejected"?"rejected":"earnings", title:"Earned", sub:`${platById(s.platform||"instagram").name} • ${s.target_handle||""}`, amt:`+$${Number(s.reward||0).toFixed(4)}`, status:s.status==="paid"||s.status==="approved"?"paid":s.status==="rejected"?"rejected":"counting", at:s.created_at||"" }));
+      const payItems = payouts.filter(w=>inPeriod(new Date(w.created_at||0).getTime())).map(w=>({ kind:"payouts", title:`Withdrawal #${String(w.id||"").slice(-6)||"REQ"}`, sub:"USDT BEP20", amt:`-$${Number(w.amount||0).toFixed(2)}`, status:w.status||"pending", at:w.created_at||"" }));
+      const otherItems = tickets.filter(t=>inPeriod(new Date(t.created_at||0).getTime())).map(t=>({ kind:"other", title:`Ticket: ${t.subject||t.category||"Support"}`, sub:t.category||"Support", amt:"—", status:t.status||"open", at:t.created_at||"" }));
+      let combined = [...earnItems, ...payItems, ...otherItems];
+      if (histOnlyRejected) combined = combined.filter(x=>x.status==="rejected");
+      else if (histTab!=="all") combined = combined.filter(x=>x.kind===histTab);
+      combined.sort((a,b)=>new Date(b.at||0)-new Date(a.at||0));
+      walletHistory.innerHTML = combined.length ? combined.map(x=>{
+        const d = x.at ? new Date(x.at) : new Date();
+        const day = d.getDate(), mon = d.toLocaleString("en-US",{month:"short"}).toUpperCase();
+        const stLbl = x.status==="paid"?"✓ Paid":x.status==="counting"?"Counting":x.status==="rejected"?"Rejected":x.status;
+        return `<div class="list-row"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><div class="date-badge"><strong>${day}</strong><span>${mon}</span></div><div style="min-width:0;"><strong style="display:block;">${esc(x.title)}</strong><div class="muted">${esc(x.sub)}</div></div></div><div style="text-align:right;flex:0 0 auto;"><strong style="color:${x.amt.startsWith('+')?'var(--ok)':'var(--text)'};">${esc(x.amt)}</strong><div><span class="badge ${esc(x.status)}">${esc(stLbl)}</span></div></div></div>`;
+      }).join("") : `<div class="muted" style="margin-top:10px;">No history yet.</div>`;
     }
 
     /* MORE 3x3 MODALS */
@@ -893,7 +1082,7 @@
     function openMarketModal(){ sheetBody.innerHTML = `<strong>💼 Market</strong><div class="muted" style="margin-top:8px;">Buy engagement packages & task credits.</div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Close</button>`; sheetBackdrop.classList.add("open"); }
     function openDeveloperModal(){ sheetBody.innerHTML = `<strong>&lt;&gt; Developer</strong><div class="code-box"><span>TK_API_KEY_HIDDEN</span><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">OK</button></div><div class="muted" style="margin-top:8px;">Worker & Partner API docs available in Support.</div>`; sheetBackdrop.classList.add("open"); }
 
-    /* SUPPORT (FIXED INSERT) */
+    /* SUPPORT */
     function openSupportModal(){ pendingTicketImgData=""; sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Support</strong><div class="muted">Conversations with support</div></div><div style="display:flex;gap:8px;"><button class="primary" style="width:auto;margin:0;padding:8px 12px;" onclick="openTicketCategorySheet()">+ New ticket</button><button class="ghost" style="width:auto;margin:0;padding:8px 10px;" onclick="closeSheet()">✕</button></div><div style="margin-top:10px;">${tickets.length?tickets.map(t=>`<div class="list-row"><div><strong>${esc(t.subject||t.category||"Ticket")}</strong><div class="muted">${esc(t.category||"")}</div></div><span class="badge ${esc(t.status||"open")}">${esc(t.status||"open")}</span></div>`).join(""):`<div class="muted" style="margin-top:12px;">No tickets yet.</div>`}</div>`; sheetBackdrop.classList.add("open"); }
     function openTicketCategorySheet(){ const cats=["A payout","A task","Something does not work","API key"]; sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>New ticket</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="openSupportModal()">←</button></div>${cats.map(c=>`<div class="news-item" onclick="openTicketForm('${c}')"><strong>${c}</strong></div>`).join("")}`; }
     function openTicketForm(cat){ pendingTicketCat=cat; pendingTicketImgData=""; sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(cat)}</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="openTicketCategorySheet()">←</button></div><label>Subject</label><input id="supSub" /><label>Message</label><textarea id="supMsg" rows="4"></textarea><label>Picture (up to 5 MB)</label><input id="supPicInput" type="file" accept="image/*" onchange="handleTicketPic(this)" /><img id="supPicPreview" class="pic-preview" /><button class="primary" style="margin-top:14px;" onclick="sendTicket()">Send</button><div class="msg" id="supStatus"></div>`; }
@@ -906,11 +1095,7 @@
       const { data, error } = await sb.from("support_tickets").insert(row).select().single();
       if (error) {
         const { error: err2 } = await sb.from("support_tickets").insert({ user_id:user.id, subject, message:text, status:"open" });
-        if (err2) {
-          tickets.unshift({ ...row, id:`local_${Date.now()}` });
-          supStatus.className="msg ok"; supStatus.textContent="Saved locally (check Supabase RLS).";
-          setTimeout(openSupportModal, 700); return;
-        }
+        if (err2) { tickets.unshift({ ...row, id:`local_${Date.now()}` }); supStatus.className="msg ok"; supStatus.textContent="Saved locally (check Supabase RLS)."; setTimeout(openSupportModal,700); return; }
       }
       tickets.unshift(data || { ...row, id:`t_${Date.now()}` });
       sessionStorage.removeItem(`tk_tkt_${user.id}`);
@@ -919,11 +1104,6 @@
     }
     function closeSheet(){ clearInterval(timerId); sheetBackdrop.classList.remove("open"); activeTask=null; }
 
-    function renderWalletHistory(){
-      const combined=[...payouts.map(w=>({title:`Withdraw • ${String(w.address||"").slice(0,8)}...`,amt:`-$${Number(w.amount||0).toFixed(2)}`,status:w.status||"pending",at:w.created_at||""})),...subs.map(s=>({title:`${platById(s.platform||"instagram").name} task`,amt:`+$${Number(s.reward||0).toFixed(4)}`,status:s.status||"review",at:s.created_at||""}))].sort((a,b)=>new Date(b.at||0)-new Date(a.at||0));
-      walletHistory.innerHTML=combined.length?combined.map(x=>`<div class="list-row"><div><strong>${esc(x.title)}</strong><div class="muted">${esc(x.amt)}</div></div><span class="badge ${esc(x.status)}">${esc(x.status)}</span></div>`).join(""):`<div class="muted" style="margin-top:10px;">No history yet.</div>`;
-    }
-
     async function signIn(){ const id=loginId.value.trim(), pass=loginPass.value; if(!id||!pass){authMsg.className="msg err";authMsg.textContent="Enter email and password.";return;} const {data,error}=await sb.auth.signInWithPassword({email:id,password:pass}); if(error){authMsg.className="msg err";authMsg.textContent=error.message;return;} boot(data.user); }
     async function sendResetLink(){ const em=forgotEmail.value.trim(); if(!em) return; const {error}=await sb.auth.resetPasswordForEmail(em,{redirectTo:window.location.origin+window.location.pathname}); forgotMsg.className=error?"msg err":"msg ok"; forgotMsg.textContent=error?error.message:"Reset link sent."; }
     async function updateRecoveredPass(){ const pw=newPass.value; if(!pw||pw.length<6) return; const {data,error}=await sb.auth.updateUser({password:pw}); if(error){recMsg.className="msg err";recMsg.textContent=error.message;return;} if(data?.user) boot(data.user); }
@@ -931,7 +1111,7 @@
     async function signOut(){ await sb.auth.signOut(); location.reload(); }
     async function boot(u){
       user=u; authScreen.style.display="none"; appShell.style.display="block"; switchTab("home");
-      walletEmail.textContent=u.email||""; moreEmail.textContent=u.user_metadata?.username||u.email||"";
+      walletEmail?.textContent && (walletEmail.textContent=u.email||""); moreEmail.textContent=u.user_metadata?.username||u.email||"";
       modeWorkerBtn.classList.toggle("active", userMode==="worker"); modeAdvBtn.classList.toggle("active", userMode==="advertiser");
       await syncAll(false);
     }
