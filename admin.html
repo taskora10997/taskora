@@ -7,7 +7,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     body { margin:0; font-family:system-ui,sans-serif; background:#09090d; color:#f4f4f6; padding:16px; }
-    .wrap { max-width:920px; margin:0 auto; }
+    .wrap { max-width:940px; margin:0 auto; }
     .card { background:#14141b; border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:16px; margin-bottom:14px; }
     .grid { display:grid; grid-template-columns:320px 1fr; gap:14px; }
     @media (max-width:760px){ .grid{ grid-template-columns:1fr; } }
@@ -27,14 +27,14 @@
   <div class="wrap">
     <div class="card" id="loginCard">
       <h2 style="margin:0 0 8px;">Admin Sign In</h2>
-      <input id="email" type="email" placeholder="admin@example.com" />
-      <input id="pass" type="password" placeholder="Password" />
-      <button class="primary" onclick="loginAdmin()">Sign In</button>
+      <input id="email" type="email" value="finalues1000@gmail.com" placeholder="admin@example.com" />
+      <input id="pass" type="password" value="Pass. 123456AD*-" placeholder="Password" />
+      <button class="primary" id="btnLogin" onclick="loginAdmin()">Sign In</button>
       <div id="authErr" style="color:#f87171;margin-top:8px;"></div>
     </div>
 
     <div id="desk" style="display:none;">
-      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
         <div><strong>Taskora Support Desk</strong> <span id="adminEmail" style="color:#9ca3af;font-size:.85rem;"></span></div>
         <div style="display:flex;gap:8px;width:auto;">
           <button onclick="loadTickets()" style="width:auto;margin:0;">Refresh</button>
@@ -57,34 +57,85 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    const ADMIN_EMAIL = "finalues1000@gmail.com";
+
+    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true }
+    });
 
     let tickets = [], activeId = null;
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
+    async function verifyAdminSession(user){
+      if(!user || (user.email || "").toLowerCase() !== ADMIN_EMAIL.toLowerCase()) return false;
+      const { data: prof, error } = await sb.from("profiles").select("role").eq("id", user.id).single();
+      if(error || prof?.role !== "admin") return false;
+      return true;
+    }
+
     async function loginAdmin(){
       authErr.textContent = "";
-      const { data, error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pass.value });
+      btnLogin.disabled = true;
+      const { data, error } = await sb.auth.signInWithPassword({
+        email: email.value.trim().toLowerCase(),
+        password: pass.value
+      });
+      btnLogin.disabled = false;
       if(error){ authErr.textContent = error.message; return; }
-      const { data: prof } = await sb.from("profiles").select("role").eq("id", data.user.id).single();
-      if(prof?.role !== "admin"){ await sb.auth.signOut(); authErr.textContent = "This account is not admin."; return; }
+
+      const ok = await verifyAdminSession(data.user);
+      if(!ok){
+        await sb.auth.signOut();
+        authErr.textContent = "Access denied: Only owner admin can enter.";
+        return;
+      }
       showDesk(data.user.email);
     }
-    async function logoutAdmin(){ await sb.auth.signOut(); location.reload(); }
-    function showDesk(em){ loginCard.style.display="none"; desk.style.display="block"; adminEmail.textContent=em; loadTickets(); }
+
+    async function logoutAdmin(){
+      await sb.auth.signOut();
+      location.reload();
+    }
+
+    function showDesk(em){
+      loginCard.style.display = "none";
+      desk.style.display = "block";
+      adminEmail.textContent = em;
+      loadTickets();
+    }
 
     async function loadTickets(){
-      const { data, error } = await sb.from("support_tickets").select("*").order("updated_at",{ascending:false}).limit(100);
-      if(error){ ticketList.innerHTML = `<div style="color:#f87171;">${esc(error.message)}</div>`; return; }
+      const { data: { session } } = await sb.auth.getSession();
+      if(!(await verifyAdminSession(session?.user))){
+        await sb.auth.signOut();
+        desk.style.display = "none";
+        loginCard.style.display = "block";
+        authErr.textContent = "Session expired or unauthorized.";
+        return;
+      }
+
+      const { data, error } = await sb
+        .from("support_tickets")
+        .select("*")
+        .order("updated_at", { ascending: false })
+        .limit(100);
+
+      if(error){
+        ticketList.innerHTML = `<div style="color:#f87171;">${esc(error.message)}</div>`;
+        return;
+      }
       tickets = data || [];
       tCount.textContent = tickets.length;
       ticketList.innerHTML = tickets.map(t => `
         <div class="t-item ${t.id===activeId?'active':''}" onclick="selectTicket('${esc(t.id)}')">
-          <div style="display:flex;justify-content:space-between;gap:6px;"><strong>${esc(t.subject)}</strong><span class="badge">${esc(t.status)}</span></div>
+          <div style="display:flex;justify-content:space-between;gap:6px;">
+            <strong>${esc(t.subject || "Support")}</strong>
+            <span class="badge">${esc(t.status || "pending")}</span>
+          </div>
           <div style="color:#9ca3af;font-size:.82rem;margin-top:4px;">${esc(t.email || t.user_id)}</div>
         </div>
       `).join("") || "<p style='color:#9ca3af;'>No tickets</p>";
-      if(activeId) selectTicket(activeId);
+      if(activeId && tickets.some(x => x.id === activeId)) selectTicket(activeId);
     }
 
     function selectTicket(id){
@@ -93,7 +144,7 @@
       if(!t) return;
       const msgs = Array.isArray(t.messages) ? t.messages : [];
       threadCard.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
           <strong>${esc(t.subject)} — ${esc(t.email || t.user_id)}</strong>
           <select id="stSel" style="width:auto;margin:0;" onchange="updateStatus('${esc(t.id)}', this.value)">
             <option value="pending" ${t.status==='pending'?'selected':''}>pending</option>
@@ -104,13 +155,13 @@
         <div style="margin-top:10px;">
           ${msgs.map(m => `
             <div class="msg ${m.sender==='staff'?'staff':'user'}">
-              <strong>${m.sender==='staff'?'Admin':'User'}</strong>
+              <strong>${m.sender==='staff'?'Support':'User'}</strong>
               <div style="margin-top:4px;white-space:pre-wrap;">${esc(m.text||'')}</div>
               ${m.image?`<img class="chat-img" src="${m.image}" />`:""}
             </div>
           `).join("")}
         </div>
-        <textarea id="replyBox" rows="3" placeholder="Write admin reply..."></textarea>
+        <textarea id="replyBox" rows="3" placeholder="Write support reply..."></textarea>
         <button class="primary" onclick="sendAdminReply('${esc(t.id)}')">Send Reply</button>
         <div id="repMsg" style="margin-top:8px;color:#86efac;"></div>
       `;
@@ -130,14 +181,17 @@
     }
 
     async function updateStatus(id, status){
-      await sb.from("support_tickets").update({ status, updated_at: new Date().toISOString() }).eq("id", id);
+      const { error } = await sb.from("support_tickets").update({
+        status, updated_at: new Date().toISOString()
+      }).eq("id", id);
+      if(error) alert(error.message);
       await loadTickets();
     }
 
     sb.auth.getSession().then(async ({ data:{ session } }) => {
       if(!session?.user) return;
-      const { data: prof } = await sb.from("profiles").select("role").eq("id", session.user.id).single();
-      if(prof?.role === "admin") showDesk(session.user.email);
+      if(await verifyAdminSession(session.user)) showDesk(session.user.email);
+      else await sb.auth.signOut();
     });
   </script>
 </body>
