@@ -110,13 +110,8 @@
     .seg button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
-      background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem;
-    }
+    .chip { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem; }
     .chip.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
-    .chip-ic { width: 18px; height: 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 900; color: #fff; }
     .task-item, .list-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; min-width: 0;
@@ -174,282 +169,74 @@
     .ok-check { width: 44px; height: 44px; border-radius: 999px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: rgba(34,197,94,.18); color: #22c55e; font-size: 1.35rem; font-weight: 900; }
     .chart-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
     .chart-svg { width: 100%; height: 132px; display: block; }
+
+    .live-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-top: 12px; }
+    .live-tabs button { margin: 0; padding: 9px 6px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
+    .live-tabs button.active { background: var(--light-btn-bg); color: var(--light-btn-fg); }
+    .bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 118px; padding: 14px 4px 6px; border-bottom: 1px solid var(--border); }
+    .bar-col { flex: 1; background: linear-gradient(180deg, #fb923c 0%, #9a3412 100%); border-radius: 4px 4px 0 0; min-height: 4px; cursor: pointer; transition: opacity .15s ease; }
+    .bar-col:hover { opacity: .85; }
+    .bar-col.peak { background: linear-gradient(180deg, #fdba74 0%, #ea580c 100%); }
+
+    .sup-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-top: 12px; }
+    .sup-tabs button { margin: 0; padding: 9px 8px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
+    .sup-tabs button.active { background: var(--panel); color: var(--text); }
+    .ticket-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; margin-top: 10px; cursor: pointer; }
+    .chat-bubble { border-radius: 16px; padding: 12px 14px; margin-top: 10px; border: 1px solid var(--border); }
+    .chat-bubble.user { background: rgba(249,115,22,.14); border-color: rgba(249,115,22,.35); margin-left: 18px; }
+    .chat-bubble.staff { background: var(--panel2); margin-right: 18px; }
+    .chat-img { max-width: 100%; border-radius: 12px; margin-top: 8px; display: block; border: 1px solid var(--border); }
+    .chat-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    .chat-bar input { margin: 0; flex: 1; }
+    .chat-bar button { width: auto; margin: 0; padding: 11px 14px; }
+
+    .addr-bar {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: rgba(128,128,128,.08); border: 1px solid var(--border);
+      border-radius: 16px; padding: 12px 14px; margin: 12px 0; cursor: pointer; min-width: 0;
+    }
+    .addr-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+    .addr-bar-meta { min-width: 0; flex: 1; }
+    .addr-bar-sub { font-size: .74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .addr-bar-val { font-weight: 800; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .addr-bar-action { white-space: nowrap; flex: 0 0 auto; font-size: .86rem; }
+    .wallet-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .wallet-stat { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 15px; padding: 12px 10px; text-align: left; min-width: 0; }
+    .wallet-stat .lbl { font-size: .78rem; color: var(--muted); display: block; }
+    .wallet-stat .val { font-size: 1.15rem; font-weight: 800; display: block; margin-top: 3px; }
+    .wallet-stat .sub { font-size: .73rem; color: var(--muted); display: block; margin-top: 2px; }
+    .hist-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 4px; margin-top: 12px; }
+    .hist-tabs button { margin: 0; padding: 9px 6px; border-radius: 12px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
+    .hist-tabs button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.18); }
+    .pill-counts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .pill-count { padding: 7px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); font-size: .8rem; font-weight: 700; }
+    .pill-count.ok { color: #22c55e; }
+    .pill-count.bad { color: #ef4444; }
+    .pill-count.warn { color: #f59e0b; }
+    .hist-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-top: 10px; min-width: 0; }
+    .hist-date-box { width: 44px; height: 44px; border-radius: 13px; background: rgba(249,115,22,.14); border: 1px solid rgba(249,115,22,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1.05; }
+    .hist-date-box strong { font-size: .95rem; color: var(--accent); }
+    .hist-date-box span { font-size: .64rem; color: var(--muted); text-transform: uppercase; }
+    .method-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--panel2); border: 1px solid var(--border); margin-top: 9px; cursor: pointer; }
+    .method-card.selected { border-color: var(--accent); background: rgba(249,115,22,.09); }
+    .radio-circle { width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: .8rem; }
+    .method-card.selected .radio-circle { border-color: var(--accent); background: var(--accent); color: #fff; }
+    .addr-input-wrap { position: relative; display: flex; align-items: center; margin-top: 6px; }
+    .addr-input-wrap input { margin-top: 0; padding-right: 76px; }
+    .paste-btn { position: absolute; right: 7px; width: auto; margin: 0; padding: 7px 12px; border-radius: 10px; font-size: .8rem; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+    .add-addr-dashed { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 15px; border: 1px dashed var(--border); background: var(--panel2); margin-top: 8px; cursor: pointer; font-weight: 700; }
+    .wd-amt-box { position: relative; display: flex; align-items: center; margin-top: 6px; }
+    .wd-amt-prefix { position: absolute; left: 14px; font-size: 1.25rem; font-weight: 800; color: var(--muted); pointer-events: none; }
+    .wd-amt-box input { margin-top: 0; padding: 14px 72px 14px 34px; font-size: 1.35rem; font-weight: 800; }
+    .wd-all-btn { position: absolute; right: 8px; width: auto; margin: 0; padding: 7px 14px; border-radius: 10px; font-size: .82rem; font-weight: 800; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+    .wd-summary-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 4px 14px; margin-top: 12px; }
+    .wd-summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
+    .wd-summary-row:last-child { border-bottom: 0; }
+    .wd-summary-row span { color: var(--muted); flex: 0 0 auto; }
+    .wd-summary-row strong { text-align: right; word-break: break-all; }
+    .wd-success-icon { width: 64px; height: 64px; border-radius: 18px; margin: 14px auto 12px; background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; font-weight: 900; box-shadow: 0 8px 24px rgba(22,163,74,.32); }
+    .wd-bullet { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+    .wd-bullet strong { color: var(--text); }
+
     .ref-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 14px; }
-    .ref-code-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
-    .bottom-nav {
-      position: fixed; left: 0; right: 0; bottom: 0; background: var(--nav-bg);
-      border-top: 1px solid var(--border); backdrop-filter: blur(12px); z-index: 40;
-    }
-    .bottom-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
-    .nav-btn {
-      background: transparent; border: 0; border-radius: 0; margin: 0; padding: 10px 4px;
-      color: var(--muted); font-size: .74rem; display: flex; flex-direction: column; align-items: center; gap: 3px;
-    }
-    .nav-btn.active { color: var(--accent); }
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <div class="topbar">
-      <div class="brand-pill">
-        <span class="brand-badge">TK</span>
-        <span class="brand-word"><span class="w-white">TASK</span><span class="w-orange">ORA</span></span>
-      </div>
-      <div class="top-actions">
-        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
-        <button class="icon-btn" onclick="refreshAll()">↻</button>
-      </div>
-    </div>
-
-    <div class="news-bar">
-      <span class="news-tag">LIVE</span>
-      <span id="newsText">Link accounts to collect tasks in Tasks</span>
-    </div>
-
-    <div class="card" id="authCard">
-      <h2 style="margin:0 0 6px;">Sign In</h2>
-      <label>Email</label><input id="authEmail" type="email" />
-      <label>Password</label><input id="authPass" type="password" />
-      <button class="primary" style="margin-top:12px;" onclick="signIn()">Sign In</button>
-      <div class="msg" id="authMsg"></div>
-    </div>
-
-    <div id="appShell" style="display:none;">
-      <section id="tab-home" class="tab-pane">
-        <div class="card hero-bal">
-          <div class="muted">Balance</div>
-          <div class="bal-num" id="homeBal">$0.0000</div>
-          <div class="grid3">
-            <div class="mini"><strong id="homeLinkedCnt">0</strong><span>Linked</span></div>
-            <div class="mini"><strong id="homeTaskCnt">0</strong><span>Tasks</span></div>
-            <div class="mini"><strong id="homeDoneCnt">0</strong><span>Done</span></div>
-          </div>
-        </div>
-        <div class="card">
-          <strong>Link Accounts</strong>
-          <div class="net-grid" id="homeNetGrid"></div>
-        </div>
-      </section>
-
-      <section id="tab-tasks" class="tab-pane" style="display:none;">
-        <div class="card">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-            <div class="net-icon bg-ig" id="tasksHeaderIcon">IG</div>
-            <div>
-              <strong id="tasksHeaderTitle">Tasks</strong>
-              <div class="muted" id="tasksHeaderSub">Linked platforms collect tasks here</div>
-            </div>
-          </div>
-          <div class="chips" id="taskChips"></div>
-          <div id="tasksList"></div>
-        </div>
-      </section>
-
-      <section id="tab-wallet" class="tab-pane" style="display:none;">
-        <div class="card">
-          <strong>Wallet</strong>
-          <div class="bal-num" id="walletBal">$0.0000</div>
-          <div class="muted" id="walletEmail"></div>
-        </div>
-      </section>
-
-      <section id="tab-more" class="tab-pane" style="display:none;">
-        <div class="card">
-          <button class="ghost" onclick="signOut()">Sign Out</button>
-        </div>
-      </section>
-    </div>
-  </div>
-
-  <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this)closeSheet()">
-    <div class="sheet" id="sheetBody"></div>
-  </div>
-
-  <nav class="bottom-nav">
-    <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
-      <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">☑️<span>Tasks</span></button>
-      <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">👛<span>Wallet</span></button>
-      <button class="nav-btn" data-tab="more" onclick="switchTab('more')">☰<span>More</span></button>
-    </div>
-  </nav>
-
-  <script>
-    const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
-
-    const PLATFORMS = [
-      { id: "instagram", name: "Instagram", short: "IG", cls: "bg-ig" },
-      { id: "tiktok",    name: "TikTok",    short: "TT", cls: "bg-tt" },
-      { id: "x",         name: "X",         short: "X",  cls: "bg-x"  },
-      { id: "youtube",   name: "YouTube",   short: "YT", cls: "bg-yt" },
-      { id: "telegram",  name: "Telegram",  short: "TG", cls: "bg-tg" },
-      { id: "facebook",  name: "Facebook",  short: "FB", cls: "bg-fb" }
-    ];
-
-    let user = null;
-    let profile = { balance: 0, linked_accounts: {} };
-    let allTasks = [];
-    let selectedTaskPlatform = "all";
-
-    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const platById = id => PLATFORMS.find(p => p.id === id) || PLATFORMS[0];
-    const getLinked = () => (profile?.linked_accounts && typeof profile.linked_accounts === "object") ? profile.linked_accounts : {};
-
-    function toggleTheme(){
-      document.body.classList.toggle("light-theme");
-      themeBtn.textContent = document.body.classList.contains("light-theme") ? "🌙" : "☀️";
-    }
-
-    function switchTab(tab){
-      document.querySelectorAll(".tab-pane").forEach(el => el.style.display = "none");
-      document.getElementById("tab-" + tab).style.display = "block";
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      if (tab === "tasks") renderTasks();
-    }
-
-    function getLinkedTasks(platId = selectedTaskPlatform){
-      const linked = getLinked();
-      return allTasks.filter(t => {
-        const p = String(t.platform || "instagram").toLowerCase();
-        if (!linked[p]) return false; // Only linked accounts collect tasks into Tasks
-        return platId === "all" || p === platId;
-      });
-    }
-
-    function renderHomeNets(){
-      const linked = getLinked();
-      homeNetGrid.innerHTML = PLATFORMS.map(p => {
-        const isLinked = Boolean(linked[p.id]);
-        return `
-          <div class="net-tile ${isLinked ? "linked" : ""}" onclick="openLinkSheet('${p.id}')">
-            <div class="net-icon ${p.cls}">${p.short}</div>
-            <strong>${esc(p.name)}</strong>
-            <span class="sub-lbl">${isLinked ? esc(linked[p.id]) : "Tap to link"}</span>
-          </div>
-        `;
-      }).join("");
-      homeLinkedCnt.textContent = String(Object.keys(linked).length);
-      homeTaskCnt.textContent = String(getLinkedTasks("all").length);
-      homeBal.textContent = `$${Number(profile.balance || 0).toFixed(4)}`;
-      walletBal.textContent = `$${Number(profile.balance || 0).toFixed(4)}`;
-    }
-
-    function renderTasks(){
-      const linked = getLinked();
-      const linkedPlats = PLATFORMS.filter(p => Boolean(linked[p.id]));
-
-      // Show Instagram icon in Tasks header whenever Instagram is linked
-      const headerPlat = linked.instagram
-        ? platById("instagram")
-        : (linkedPlats[0] || platById("instagram"));
-      tasksHeaderIcon.className = `net-icon ${headerPlat.cls}`;
-      tasksHeaderIcon.textContent = headerPlat.short;
-      tasksHeaderTitle.textContent = linkedPlats.length ? "Tasks" : "No Linked Accounts";
-      tasksHeaderSub.textContent = linkedPlats.length
-        ? `Collected from: ${linkedPlats.map(p => p.name).join(", ")}`
-        : "Link Instagram or another network on Home to collect tasks";
-
-      if (selectedTaskPlatform !== "all" && !linked[selectedTaskPlatform]) {
-        selectedTaskPlatform = linked.instagram ? "instagram" : "all";
-      }
-
-      const chipList = [
-        `<div class="chip ${selectedTaskPlatform === "all" ? "active" : ""}" onclick="selectTaskPlat('all')">All (${getLinkedTasks("all").length})</div>`,
-        ...linkedPlats.map(p => `
-          <div class="chip ${selectedTaskPlatform === p.id ? "active" : ""}" onclick="selectTaskPlat('${p.id}')">
-            <span class="chip-ic ${p.cls}">${p.short}</span>
-            <span>${esc(p.name)}</span>
-          </div>
-        `)
-      ];
-      taskChips.innerHTML = chipList.join("");
-
-      const list = getLinkedTasks(selectedTaskPlatform);
-      if (!list.length) {
-        tasksList.innerHTML = `<div class="muted" style="margin-top:12px;">No tasks available for your linked accounts right now.</div>`;
-        return;
-      }
-
-      tasksList.innerHTML = list.map(t => {
-        const p = platById(String(t.platform || "instagram").toLowerCase());
-        return `
-          <div class="task-item">
-            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <div class="net-icon ${p.cls}">${p.short}</div>
-              <div style="min-width:0;">
-                <strong>${esc(t.title || `${p.name} Task`)}</strong>
-                <div class="muted">${esc(t.target_handle || t.target_url || "")}</div>
-              </div>
-            </div>
-            <strong style="white-space:nowrap;">$${Number(t.reward || 0).toFixed(4)}</strong>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function selectTaskPlat(platId){
-      selectedTaskPlatform = platId;
-      renderTasks();
-    }
-
-    function openLinkSheet(platId){
-      const p = platById(platId);
-      const currentHandle = getLinked()[platId] || "";
-      sheetBody.innerHTML = `
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="net-icon ${p.cls}">${p.short}</div>
-          <strong>Link ${esc(p.name)}</strong>
-        </div>
-        <label>Account Username / Handle</label>
-        <input id="linkHandle" value="${esc(currentHandle)}" placeholder="@your_${p.id}_handle" />
-        <button class="primary" style="margin-top:12px;" onclick="saveLink('${platId}')">Save & Send to Tasks</button>
-      `;
-      sheetBackdrop.classList.add("open");
-    }
-
-    async function saveLink(platId){
-      const handle = (document.getElementById("linkHandle")?.value || "").trim();
-      if (!handle || !user) return;
-      const nextLinked = { ...getLinked(), [platId]: handle };
-      profile.linked_accounts = nextLinked;
-      await sb.from("profiles").update({ linked_accounts: nextLinked }).eq("id", user.id);
-      if (platId === "instagram") selectedTaskPlatform = "instagram";
-      closeSheet();
-      renderHomeNets();
-      renderTasks();
-    }
-
-    function closeSheet(){ sheetBackdrop.classList.remove("open"); }
-
-    async function refreshAll(){
-      if (!user) return;
-      const [pRes, tRes] = await Promise.allSettled([
-        sb.from("profiles").select("*").eq("id", user.id).single(),
-        sb.from("tasks").select("*").eq("status", "active").limit(100)
-      ]);
-      if (pRes.status === "fulfilled" && pRes.value?.data) profile = pRes.value.data;
-      if (tRes.status === "fulfilled" && Array.isArray(tRes.value?.data)) allTasks = tRes.value.data;
-      renderHomeNets();
-      renderTasks();
-    }
-
-    async function signIn(){
-      const { data, error } = await sb.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPass.value });
-      if (error) { authMsg.className = "msg err"; authMsg.textContent = error.message; return; }
-      boot(data.user);
-    }
-    async function signOut(){ await sb.auth.signOut(); location.reload(); }
-    async function boot(u){
-      user = u;
-      authCard.style.display = "none";
-      appShell.style.display = "block";
-      walletEmail.textContent = u.email || "";
-      await refreshAll();
-    }
-
-    sb.auth.getSession().then(({ data: { session } }) => { if (session?.user) boot(session.user); });
-  </script>
-</body>
-</html>
+    .ref-code-box { display: flex; 
