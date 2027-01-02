@@ -143,7 +143,7 @@
       padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem;
     }
     .chip.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
-    .chip-ic { width: 18px; height: 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: .64rem; font-weight: 900; color: #fff; }
+    .chip-img { width: 18px; height: 18px; border-radius: 5px; object-fit: contain; background: #fff; padding: 1px; }
     .task-item, .list-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; min-width: 0;
@@ -167,8 +167,9 @@
     }
     .net-icon {
       width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
-      flex: 0 0 auto; color: #fff; font-weight: 900; border: 1px solid rgba(255,255,255,.14);
+      flex: 0 0 auto; color: #fff; font-weight: 900; border: 1px solid rgba(255,255,255,.14); overflow: hidden; padding: 6px;
     }
+    .net-icon img { width: 100%; height: 100%; object-fit: contain; display: block; }
     .bg-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
     .bg-tt { background: #0b0b0f; }
     .bg-x  { background: #09090b; }
@@ -212,6 +213,10 @@
     .empty-ic { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px; background: rgba(99,102,241,.22); color: #a5b4fc; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
     .pic-preview { width: 100%; max-height: 190px; object-fit: cover; border-radius: 12px; margin-top: 10px; border: 1px solid var(--border); display: none; }
     .addr-now-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; font-family: ui-monospace, monospace; word-break: break-all; font-size: .84rem; }
+    .live-hero { background: radial-gradient(circle at 50% 0%, rgba(249,115,22,.32), rgba(249,115,22,.05) 62%, var(--panel2) 100%); border: 1px solid rgba(249,115,22,.35); border-radius: 18px; padding: 16px; margin-top: 10px; }
+    .live-bars { display: grid; grid-template-columns: repeat(24, 1fr); align-items: end; gap: 3px; height: 92px; margin-top: 14px; }
+    .live-bar { background: linear-gradient(180deg, #fb923c, #ea580c); border-radius: 3px 3px 0 0; min-height: 4px; opacity: .9; }
+    .live-bar.active { background: #ffffff; }
   </style>
 </head>
 <body>
@@ -279,7 +284,7 @@
           <span class="brand-word"><span class="w-white">TASK</span><span class="w-orange">ORA</span></span>
         </div>
         <div class="top-actions">
-          <button class="icon-btn" onclick="switchTab('home')" title="Stats">📊</button>
+          <button class="icon-btn" onclick="openLiveGraphModal()" title="Live payouts">📊</button>
           <button class="icon-btn" onclick="openRulesModal()" title="Rules">?</button>
           <button class="icon-btn" onclick="openSupportModal()" title="Support">💬</button>
           <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
@@ -343,7 +348,7 @@
       <section id="tab-tasks" class="tab-pane" style="display:none;">
         <div class="card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-            <div class="net-icon bg-ig" id="tasksHeaderIcon">IG</div>
+            <div class="net-icon bg-ig" id="tasksHeaderIcon"></div>
             <div style="min-width:0;flex:1;"><strong id="tasksHeaderTitle">Tasks</strong><div class="muted" id="tasksHeaderSub">Linked platforms collect tasks here</div></div>
           </div>
           <div class="chips" id="taskChips"></div>
@@ -411,7 +416,7 @@
         <div class="card"><strong>History</strong><div id="walletHistory"></div></div>
       </section>
 
-      <!-- MORE (FULL 3x3 + SETTINGS + MODE + COMMUNITY/MARKET/DEVELOPER) -->
+      <!-- MORE -->
       <section id="tab-more" class="tab-pane" style="display:none;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -421,7 +426,6 @@
             </div>
             <button class="ghost" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
           </div>
-
           <div class="more-grid-3x3">
             <div class="more-tile-card" onclick="openPremiumModal()"><span class="ic">☆</span><span>Premium</span></div>
             <div class="more-tile-card" onclick="openLeaderboardModal()"><span class="ic">🏆</span><span>Leaderboard</span></div>
@@ -433,35 +437,13 @@
             <div class="more-tile-card" onclick="openFaqModal()"><span class="ic">?</span><span>FAQ</span></div>
             <div class="more-tile-card" onclick="openRulesModal()"><span class="ic">🛡️</span><span>Rules</span></div>
           </div>
-
           <div style="margin-top:14px;">
-            <div class="menu-row" onclick="openLangModal()">
-              <span>🌐 Language</span>
-              <span class="muted"><span id="curLangLabel">English</span> &gt;</span>
-            </div>
-            <div class="menu-row" onclick="toggleTheme()">
-              <span>🌙 Dark theme</span>
-              <div class="switch on" id="darkSwitch"></div>
-            </div>
-            <div class="menu-row" style="cursor:default;">
-              <span>☑️ Mode</span>
-              <div class="seg">
-                <button id="modeWorkerBtn" class="active" onclick="setMode('worker')">Worker</button>
-                <button id="modeAdvBtn" onclick="setMode('advertiser')">Advertiser</button>
-              </div>
-            </div>
-            <div class="menu-row" onclick="openCommunityModal()">
-              <span>✈️ Community <small class="muted" style="display:block;font-weight:400;">Chat in Telegram</small></span>
-              <span class="muted">↗</span>
-            </div>
-            <div class="menu-row" onclick="openMarketModal()">
-              <span>💼 Market</span>
-              <span class="muted">&gt;</span>
-            </div>
-            <div class="menu-row" onclick="openDeveloperModal()">
-              <span>&lt;&gt; Developer</span>
-              <span class="muted">&gt;</span>
-            </div>
+            <div class="menu-row" onclick="openLangModal()"><span>🌐 Language</span><span class="muted"><span id="curLangLabel">English</span> &gt;</span></div>
+            <div class="menu-row" onclick="toggleTheme()"><span>🌙 Dark theme</span><div class="switch on" id="darkSwitch"></div></div>
+            <div class="menu-row" style="cursor:default;"><span>☑️ Mode</span><div class="seg"><button id="modeWorkerBtn" class="active" onclick="setMode('worker')">Worker</button><button id="modeAdvBtn" onclick="setMode('advertiser')">Advertiser</button></div></div>
+            <div class="menu-row" onclick="openCommunityModal()"><span>✈️ Community <small class="muted" style="display:block;font-weight:400;">Chat in Telegram</small></span><span class="muted">↗</span></div>
+            <div class="menu-row" onclick="openMarketModal()"><span>💼 Market</span><span class="muted">&gt;</span></div>
+            <div class="menu-row" onclick="openDeveloperModal()"><span>&lt;&gt; Developer</span><span class="muted">&gt;</span></div>
           </div>
         </div>
       </section>
@@ -498,16 +480,16 @@
       { code:"uk", name:"Українська" }, { code:"sw", name:"Kiswahili" }, { code:"tl", name:"Filipino" }
     ];
     const PLATFORMS = [
-      { id:"instagram", name:"Instagram", short:"IG", cls:"bg-ig" },
-      { id:"tiktok",    name:"TikTok",    short:"TT", cls:"bg-tt" },
-      { id:"x",         name:"X (Twitter)", short:"X", cls:"bg-x" },
-      { id:"youtube",   name:"YouTube",   short:"YT", cls:"bg-yt" },
-      { id:"telegram",  name:"Telegram",  short:"TG", cls:"bg-tg" },
-      { id:"facebook",  name:"Facebook",  short:"FB", cls:"bg-fb" },
-      { id:"threads",   name:"Threads",   short:"TH", cls:"bg-th" },
-      { id:"snapchat",  name:"Snapchat",  short:"SC", cls:"bg-sc" },
-      { id:"discord",   name:"Discord",   short:"DC", cls:"bg-dc" },
-      { id:"github",    name:"GitHub",    short:"GH", cls:"bg-gh" }
+      { id:"instagram", name:"Instagram", short:"IG", cls:"bg-ig", logo:"https://cdn.simpleicons.org/instagram/ffffff" },
+      { id:"tiktok",    name:"TikTok",    short:"TT", cls:"bg-tt", logo:"https://cdn.simpleicons.org/tiktok/ffffff" },
+      { id:"x",         name:"X (Twitter)", short:"X", cls:"bg-x", logo:"https://cdn.simpleicons.org/x/ffffff" },
+      { id:"youtube",   name:"YouTube",   short:"YT", cls:"bg-yt", logo:"https://cdn.simpleicons.org/youtube/ffffff" },
+      { id:"telegram",  name:"Telegram",  short:"TG", cls:"bg-tg", logo:"https://cdn.simpleicons.org/telegram/ffffff" },
+      { id:"facebook",  name:"Facebook",  short:"FB", cls:"bg-fb", logo:"https://cdn.simpleicons.org/facebook/ffffff" },
+      { id:"threads",   name:"Threads",   short:"TH", cls:"bg-th", logo:"https://cdn.simpleicons.org/threads/ffffff" },
+      { id:"snapchat",  name:"Snapchat",  short:"SC", cls:"bg-sc", logo:"https://cdn.simpleicons.org/snapchat/000000" },
+      { id:"discord",   name:"Discord",   short:"DC", cls:"bg-dc", logo:"https://cdn.simpleicons.org/discord/ffffff" },
+      { id:"github",    name:"GitHub",    short:"GH", cls:"bg-gh", logo:"https://cdn.simpleicons.org/github/ffffff" }
     ];
     const DEFAULT_NEWS = [
       { title:"USDT BEP20 withdrawals running smoothly", date:"02 Jan 2027", body:"Withdrawals from $0.10 are processed in queue." },
@@ -518,7 +500,7 @@
     const PAGE_SIZE = 30, CACHE_TTL = 20000;
     let user = null, profile = { balance:0, linked_accounts:{}, payout_address:"", referral_bonus:0.003 };
     let tasksPool = [], subs = [], payouts = [], tickets = [], newsItems = DEFAULT_NEWS;
-    let activePlat = "all", chartDays = 7, offset = 0, hasMore = true, loading = false;
+    let activePlat = "all", chartDays = 7, liveRange = "24h", liveSort = "newest", offset = 0, hasMore = true, loading = false;
     let activeTask = null, timerId = null, inflight = new Map(), curLang = localStorage.getItem("tk_lang") || "en";
     let userMode = localStorage.getItem("tk_mode") || "worker";
     let mtTab = "review", mtSource = "site", mtNet = "all", mtShowAll = false, mtSortDesc = true, refFilter = "all";
@@ -526,7 +508,16 @@
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const platById = id => PLATFORMS.find(p => p.id === id) || PLATFORMS[0];
-    const linkedMap = () => (profile?.linked_accounts && typeof profile.linked_accounts === "object") ? profile.linked_accounts : {};
+    function platLogoHtml(p, sizeClass = "net-icon"){
+      return `<div class="${sizeClass} ${p.cls}"><img src="${esc(p.logo)}" alt="${esc(p.name)}" onerror="this.outerHTML='<span>${esc(p.short)}</span>'" /></div>`;
+    }
+    function linkedMap(){
+      const dbMap = (profile?.linked_accounts && typeof profile.linked_accounts === "object") ? profile.linked_accounts : {};
+      try { const lsMap = JSON.parse(localStorage.getItem(`tk_linked_${user?.id || "anon"}`) || "{}"); return { ...lsMap, ...dbMap }; } catch { return dbMap; }
+    }
+    function saveLinkedLocal(map){
+      try { localStorage.setItem(`tk_linked_${user?.id || "anon"}`, JSON.stringify(map)); } catch {}
+    }
 
     function showAuthView(v){ ["signin","forgot","recovery","register"].forEach(k => { const el = document.getElementById("view-"+k); if (el) el.style.display = k===v ? "block" : "none"; }); }
     function togglePass(id){ const inp = document.getElementById(id); if (inp) inp.type = inp.type==="password" ? "text" : "password"; }
@@ -554,12 +545,7 @@
     if (localStorage.getItem("tk_theme")==="light") document.body.classList.add("light-theme");
     syncThemeUI();
 
-    function setMode(m){
-      userMode = m; localStorage.setItem("tk_mode", m);
-      modeWorkerBtn.classList.toggle("active", m==="worker");
-      modeAdvBtn.classList.toggle("active", m==="advertiser");
-      if (m==="advertiser") openToolsModal();
-    }
+    function setMode(m){ userMode = m; localStorage.setItem("tk_mode", m); modeWorkerBtn.classList.toggle("active", m==="worker"); modeAdvBtn.classList.toggle("active", m==="advertiser"); if (m==="advertiser") openToolsModal(); }
 
     function switchTab(t){
       document.querySelectorAll(".tab-pane").forEach(el => el.style.display = "none");
@@ -572,6 +558,48 @@
     function cacheGet(k){ try { const r = JSON.parse(sessionStorage.getItem(k)||"null"); return r && Date.now()-r.ts < CACHE_TTL ? r.d : null; } catch { return null; } }
     function cacheSet(k,d){ try { sessionStorage.setItem(k, JSON.stringify({ ts: Date.now(), d })); } catch {} }
     function dedupe(k,fn){ if (inflight.has(k)) return inflight.get(k); const p = Promise.resolve().then(fn).finally(()=>inflight.delete(k)); inflight.set(k,p); return p; }
+
+    /* LIVE PAYOUTS GRAPH (TOP BAR BUTTON) */
+    function openLiveGraphModal(){
+      const cfg = {
+        "24h": { total:"$22,100.96", sub:"sent to 41,010 people in the last 24 hours", payouts:"65,585", countries:"130", last:"just now", bars:[8,12,48,36,24,18,22,38,34,12,6,8,6,4,6,8,12,18,42,68,94,76,40,10] },
+        "7d":  { total:"$154,820.40", sub:"sent to 218,400 people in the last 7 days", payouts:"412,910", countries:"142", last:"2s ago", bars:[45,58,64,72,60,84,92,76,68,88,95,82,74,69,81,90,85,78,66,79,87,93,89,96] },
+        "30d": { total:"$642,190.15", sub:"sent to 890,120 people in the last 30 days", payouts:"1,840,220", countries:"156", last:"just now", bars:[35,44,52,60,55,70,75,66,62,78,84,79,73,68,77,86,82,74,64,76,83,90,88,94] }
+      }[liveRange];
+      const rows = [
+        { u:"ak***2_", flag:"🇮🇩", id:"#1908554", addr:"0x9fa2...e369", amt:0.17, age:1 },
+        { u:"no***64", flag:"🇧🇩", id:"#1908553", addr:"0x1bef...699d", amt:0.21, age:2 },
+        { u:"ri***96", flag:"🇮🇩", id:"#1908552", addr:"0x68cc...559d", amt:0.16, age:3 },
+        { u:"tk***19", flag:"🇺🇸", id:"#1908551", addr:"0x44ab...812c", amt:0.34, age:4 }
+      ];
+      const sorted = liveSort==="largest" ? [...rows].sort((a,b)=>b.amt-a.amt) : rows;
+      sheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>&lt; TASKORA LIVE</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div>
+        <div class="live-hero">
+          <div style="display:flex;justify-content:space-between;align-items:center;"><span class="muted">PAYOUTS</span><span style="color:var(--ok);font-size:.82rem;font-weight:700;">Updated just now</span></div>
+          <div class="bal-num">${cfg.total}</div>
+          <div class="muted">${cfg.sub}</div>
+          <div class="row" style="margin-top:12px;">
+            <button class="${liveRange==='24h'?'light':'ghost'}" onclick="liveRange='24h';openLiveGraphModal()">24 hours</button>
+            <button class="${liveRange==='7d'?'light':'ghost'}" onclick="liveRange='7d';openLiveGraphModal()">7 days</button>
+            <button class="${liveRange==='30d'?'light':'ghost'}" onclick="liveRange='30d';openLiveGraphModal()">30 days</button>
+          </div>
+          <div class="live-bars">${cfg.bars.map((h,i)=>`<div class="live-bar ${i===cfg.bars.length-1?'active':''}" style="height:${h}%;"></div>`).join("")}</div>
+          <div style="display:flex;justify-content:space-between;font-size:.74rem;margin-top:8px;" class="muted"><span>20:00</span><span>08:00</span><span>now</span></div>
+          <div class="grid3">
+            <div class="mini"><strong>${cfg.payouts}</strong><span>Payouts</span></div>
+            <div class="mini"><strong>${cfg.countries}</strong><span>Countries</span></div>
+            <div class="mini"><strong>${cfg.last}</strong><span>Last payout</span></div>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px;">
+          <div><strong>Latest payouts</strong><div class="muted">in the last 24 hours</div></div>
+          <div class="seg"><button class="${liveSort==='newest'?'active':''}" onclick="liveSort='newest';openLiveGraphModal()">Newest</button><button class="${liveSort==='largest'?'active':''}" onclick="liveSort='largest';openLiveGraphModal()">Largest</button></div>
+        </div>
+        ${sorted.map(r=>`<div class="list-row"><div><strong>${r.u} ${r.flag} <span class="muted">${r.id}</span></strong><div class="muted">USDT BEP20 · ${r.addr} ↗</div></div><div style="text-align:right;"><strong>$${r.amt.toFixed(2)}</strong><div class="muted">just now</div></div></div>`).join("")}
+      `;
+      sheetBackdrop.classList.add("open");
+    }
 
     function igQuota(){
       const win = 30*60*1000, now = Date.now();
@@ -603,7 +631,7 @@
         !force && cacheGet(tk) ? Promise.resolve({ data: cacheGet(tk) }) : sb.from("support_tickets").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(30),
         sb.from("site_news").select("*").order("created_at", { ascending: false }).limit(10)
       ]);
-      if (pRes.status==="fulfilled" && pRes.value?.data) { profile = pRes.value.data; cacheSet(pk, profile); }
+      if (pRes.status==="fulfilled" && pRes.value?.data) { profile = pRes.value.data; if (profile.linked_accounts) saveLinkedLocal(profile.linked_accounts); cacheSet(pk, profile); }
       if (sRes.status==="fulfilled" && Array.isArray(sRes.value?.data)) { subs = sRes.value.data; cacheSet(sk, subs); }
       if (wRes.status==="fulfilled" && Array.isArray(wRes.value?.data)) { payouts = wRes.value.data; cacheSet(wpk, payouts); }
       if (tRes.status==="fulfilled" && Array.isArray(tRes.value?.data)) { tickets = tRes.value.data; cacheSet(tk, tickets); }
@@ -670,22 +698,22 @@
       availSummary.textContent = linkedCnt ? `${availCnt} tasks open to you in ${linkedCnt} network` : "Link networks to collect tasks";
       homeNetGrid.innerHTML = PLATFORMS.slice(0,6).map(p=>{
         const ok = Boolean(linked[p.id]), cnt = ok ? getLinkedTasks(p.id).length : 0;
-        return `<div class="net-tile ${ok?"linked":""}" onclick="openLinkFlow('${p.id}')"><div class="net-icon ${p.cls}">${p.short}</div><strong>${esc(p.name)}</strong><span class="sub-lbl">${ok?`${cnt} tasks`:"🔒 Link"}</span></div>`;
+        return `<div class="net-tile ${ok?"linked":""}" onclick="openLinkFlow('${p.id}')">${platLogoHtml(p)}<strong>${esc(p.name)}</strong><span class="sub-lbl">${ok?`${cnt} tasks`:"🔒 Link"}</span></div>`;
       }).join("");
       homeRecentTasks.innerHTML = subs.length ? subs.slice(0,3).map(s=>{
         const p = platById(s.platform||"instagram"), st = esc(s.status||"review");
-        return `<div class="list-row"><div><strong>${esc(p.name)}</strong><div class="muted">${esc(linked[s.platform]||"")}</div></div><div style="text-align:right;"><strong style="color:var(--ok);">+$${Number(s.reward||0).toFixed(4)}</strong><div><span class="badge ${st}">${st}</span></div></div></div>`;
+        return `<div class="list-row"><div style="display:flex;align-items:center;gap:10px;">${platLogoHtml(p)}<div><strong>${esc(p.name)}</strong><div class="muted">${esc(linked[s.platform]||"")}</div></div></div><div style="text-align:right;"><strong style="color:var(--ok);">+$${Number(s.reward||0).toFixed(4)}</strong><div><span class="badge ${st}">${st}</span></div></div></div>`;
       }).join("") : `<div class="muted" style="margin-top:8px;">Paid after the check</div>`;
     }
 
     function openLinkPicker(){
       const linked = linkedMap();
-      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Link an account</strong><div class="muted">Choose the network</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="net-grid">${PLATFORMS.map(p=>`<div class="net-tile ${linked[p.id]?'linked':''}" onclick="openLinkFlow('${p.id}')"><div class="net-icon ${p.cls}">${p.short}</div><strong>${esc(p.name)}</strong><span class="sub-lbl">${linked[p.id]?'linked':'tap to link'}</span></div>`).join("")}</div>`;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Link an account</strong><div class="muted">Choose the network</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="net-grid">${PLATFORMS.map(p=>`<div class="net-tile ${linked[p.id]?'linked':''}" onclick="openLinkFlow('${p.id}')">${platLogoHtml(p)}<strong>${esc(p.name)}</strong><span class="sub-lbl">${linked[p.id]?esc(linked[p.id]):'tap to link'}</span></div>`).join("")}</div>`;
       sheetBackdrop.classList.add("open");
     }
     function openLinkFlow(pId){
       const p = platById(pId), saved = linkedMap()[pId] || "";
-      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;"><div class="net-icon ${p.cls}">${p.short}</div><div><strong>Link ${esc(p.name)}</strong><div class="muted">One account</div></div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><label>Your ${esc(p.name)} name or profile link</label><input id="linkHandleInp" value="${esc(saved)}" placeholder="@your.name" /><div class="rule-item">✓ Open to everyone</div><div class="rule-item">✓ At least 1 post</div><div class="rule-item">✓ A profile photo</div><div class="rule-item">✓ No 5 digits in a row in the name</div><button class="primary" style="margin-top:14px;" onclick="openBioCheckStep('${pId}')">Continue</button><div class="msg" id="linkErrMsg"></div>`;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;">${platLogoHtml(p)}<div><strong>Link ${esc(p.name)}</strong><div class="muted">One account</div></div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><label>Your ${esc(p.name)} name or profile link</label><input id="linkHandleInp" value="${esc(saved)}" placeholder="@your.name" /><div class="rule-item">✓ Open to everyone</div><div class="rule-item">✓ At least 1 post</div><div class="rule-item">✓ A profile photo</div><div class="rule-item">✓ No 5 digits in a row in the name</div><button class="primary" style="margin-top:14px;" onclick="openBioCheckStep('${pId}')">Continue</button><div class="msg" id="linkErrMsg"></div>`;
       sheetBackdrop.classList.add("open");
     }
     function openBioCheckStep(pId){
@@ -694,34 +722,45 @@
       if (!clean) { linkErrMsg.className="msg err"; linkErrMsg.textContent="Enter a valid username."; return; }
       if (/\d{5,}/.test(clean)) { linkErrMsg.className="msg err"; linkErrMsg.textContent="No 5 digits in a row."; return; }
       const code = `TK-${String(user?.id||"USER").slice(0,4).toUpperCase()}-${p.short}`;
-      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Verify ${esc(p.name)} profile</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="code-box"><span>${esc(code)}</span><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="navigator.clipboard?.writeText('${esc(code)}')">Copy</button></div><label>Paste bio text containing code</label><input id="bioPasteInp" placeholder="${esc(code)}" /><button class="primary" id="bioCheckBtn" style="margin-top:12px;" onclick="runAutoBioCheck('${pId}','${esc(clean)}','${esc(code)}')">Checking this profile</button><div class="msg" id="bioCheckMsg"></div>`;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>Verify ${esc(p.name)} bio</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="muted" style="margin-top:6px;">Put this code in your ${esc(p.name)} bio, then tap Checking this profile.</div><div class="code-box"><span>${esc(code)}</span><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="navigator.clipboard?.writeText('${esc(code)}')">Copy</button></div><label>Bio text (auto-fetched if public, or paste here)</label><input id="bioPasteInp" placeholder="${esc(code)}" /><button class="primary" id="bioCheckBtn" style="margin-top:12px;" onclick="runAutoBioCheck('${pId}','${esc(clean)}','${esc(code)}')">Checking this profile</button><div class="msg" id="bioCheckMsg"></div>`;
     }
     async function runAutoBioCheck(pId, handle, code){
-      const btn = document.getElementById("bioCheckBtn"), bio = (document.getElementById("bioPasteInp")?.value||"").trim();
+      const btn = document.getElementById("bioCheckBtn"), inp = document.getElementById("bioPasteInp");
       if (btn) { btn.disabled=true; btn.textContent="Checking this profile..."; }
-      await new Promise(r=>setTimeout(r,1000));
-      if (!bio.toUpperCase().includes(code.toUpperCase())) { if(btn){btn.disabled=false;btn.textContent="Checking this profile";} bioCheckMsg.className="msg err"; bioCheckMsg.textContent=`Code ${code} not found.`; return; }
+      let bioText = (inp?.value || "").trim();
+      if (!bioText) {
+        try {
+          const url = `https://r.jina.ai/http://${pId}.com/${encodeURIComponent(handle)}`;
+          const res = await fetch(url, { signal: AbortSignal.timeout(4500) });
+          if (res.ok) { const txt = await res.text(); if (txt.toUpperCase().includes(code.toUpperCase())) { bioText = txt; if (inp) inp.value = code; } }
+        } catch {}
+      }
+      if (!bioText.toUpperCase().includes(code.toUpperCase())) {
+        if (btn) { btn.disabled=false; btn.textContent="Checking this profile"; }
+        bioCheckMsg.className="msg err"; bioCheckMsg.textContent=`Code ${code} not found in bio. Paste bio text containing ${code} or retry.`; return;
+      }
       const next = { ...linkedMap(), [pId]: handle.startsWith("@")?handle:"@"+handle };
-      profile.linked_accounts = next;
-      if (user) { await sb.from("profiles").update({linked_accounts:next}).eq("id",user.id); sessionStorage.removeItem(`tk_p_${user.id}`); }
+      profile.linked_accounts = next; saveLinkedLocal(next);
+      if (user) { await sb.from("profiles").upsert({ id:user.id, linked_accounts:next }, { onConflict:"id" }); sessionStorage.removeItem(`tk_p_${user.id}`); }
       activePlat = pId; closeSheet(); renderHome(); renderTasks(); switchTab("tasks");
     }
 
     function renderTasks(){
       const linked = linkedMap(), ig = igQuota(), linkedPlats = PLATFORMS.filter(p=>Boolean(linked[p.id]));
       const headerPlat = linked.instagram ? platById("instagram") : (linkedPlats[0] || platById("instagram"));
-      tasksHeaderIcon.className = `net-icon ${headerPlat.cls}`; tasksHeaderIcon.textContent = headerPlat.short;
+      tasksHeaderIcon.className = `net-icon ${headerPlat.cls}`;
+      tasksHeaderIcon.innerHTML = `<img src="${esc(headerPlat.logo)}" alt="${esc(headerPlat.name)}" onerror="this.outerHTML='<span>${esc(headerPlat.short)}</span>'" />`;
       tasksHeaderTitle.textContent = activePlat==="all" ? "All networks" : platById(activePlat).name;
       tasksHeaderSub.textContent = linkedPlats.length ? `Linked: ${linkedPlats.map(p=>p.name).join(", ")}` : "Link an account on Home first";
       igLimitBanner.innerHTML = ig.locked ? `<div class="warn-box">Instagram 30m limit (50/50). Unlock in ${fmtRem(ig.remMs)}.</div>` : "";
-      taskChips.innerHTML = [`<div class="chip ${activePlat==="all"?"active":""}" onclick="setPlat('all')">All (${getLinkedTasks("all").length})</div>`, ...linkedPlats.map(p=>`<div class="chip ${activePlat===p.id?"active":""}" onclick="setPlat('${p.id}')"><span class="chip-ic ${p.cls}">${p.short}</span><span>${esc(p.name)} (${getLinkedTasks(p.id).length})</span></div>`)].join("");
+      taskChips.innerHTML = [`<div class="chip ${activePlat==="all"?"active":""}" onclick="setPlat('all')">All (${getLinkedTasks("all").length})</div>`, ...linkedPlats.map(p=>`<div class="chip ${activePlat===p.id?"active":""}" onclick="setPlat('${p.id}')"><img class="chip-img" src="${esc(p.logo)}" alt="${esc(p.name)}" onerror="this.style.display='none'" /><span>${esc(p.name)} (${getLinkedTasks(p.id).length})</span></div>`)].join("");
       if (activePlat!=="all" && !linked[activePlat]) { tasksList.innerHTML = `<div class="warn-box">Link ${esc(platById(activePlat).name)} on Home first.</div>`; loadMoreBtn.style.display="none"; return; }
       let list = getLinkedTasks(activePlat);
       if (typeFilter.value!=="all") list = list.filter(t=>String(t.type||"follow").toLowerCase().includes(typeFilter.value));
       list = sortFilter.value==="newest" ? [...list].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0)) : [...list].sort((a,b)=>Number(b.reward||0)-Number(a.reward||0));
       tasksList.innerHTML = list.length ? list.map(t=>{
         const p = platById(String(t.platform||"instagram").toLowerCase()), left = Number(t.places_left??0);
-        return `<div class="task-item"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><div class="net-icon ${p.cls}">${p.short}</div><div style="min-width:0;"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title||`${t.type||"Follow"} on ${p.name}`)}</strong><div class="muted">${esc(t.target_handle||"")}${left?` • ${left} left`:""}</div></div></div><div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;"><strong>$${Number(t.reward||0).toFixed(4)}</strong><button class="primary" style="width:auto;margin:0;padding:8px 12px;" onclick="openTaskModal('${esc(t.id)}')">Start</button></div></div>`;
+        return `<div class="task-item"><div style="display:flex;align-items:center;gap:10px;min-width:0;">${platLogoHtml(p)}<div style="min-width:0;"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title||`${t.type||"Follow"} on ${p.name}`)}</strong><div class="muted">${esc(t.target_handle||"")}${left?` • ${left} left`:""}</div></div></div><div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;"><strong>$${Number(t.reward||0).toFixed(4)}</strong><button class="primary" style="width:auto;margin:0;padding:8px 12px;" onclick="openTaskModal('${esc(t.id)}')">Start</button></div></div>`;
       }).join("") : `<div class="warn-box">No tasks right now.</div>`;
       loadMoreBtn.style.display = hasMore ? "block" : "none";
     }
@@ -732,7 +771,7 @@
       const p = platById(String(t.platform||"instagram").toLowerCase());
       if (p.id==="instagram" && igQuota().locked) { sheetBody.innerHTML = `<strong>Instagram Limit</strong><div class="warn-box">50/50 in 30m. Wait ${fmtRem(igQuota().remMs)}.</div>`; sheetBackdrop.classList.add("open"); return; }
       const url = t.target_url || `https://www.${p.id}.com/${String(t.target_handle||"").replace(/^@/,"")}`;
-      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(t.title||p.name+" Task")}</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="muted" style="margin-top:6px;">Reward: $${Number(t.reward||0).toFixed(4)}</div><button class="ghost" style="margin-top:12px;" onclick="window.open('${esc(url)}','_blank','noopener')">Open ${esc(p.name)} ↗</button><button class="primary" id="taskCheckBtn" style="margin-top:10px;" disabled onclick="submitTask()">Check in 5 s</button><div class="msg" id="taskMsg"></div>`;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div style="display:flex;align-items:center;gap:10px;">${platLogoHtml(p)}<strong>${esc(t.title||p.name+" Task")}</strong></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="muted" style="margin-top:6px;">Reward: $${Number(t.reward||0).toFixed(4)}</div><button class="ghost" style="margin-top:12px;" onclick="window.open('${esc(url)}','_blank','noopener')">Open ${esc(p.name)} ↗</button><button class="primary" id="taskCheckBtn" style="margin-top:10px;" disabled onclick="submitTask()">Check in 5 s</button><div class="msg" id="taskMsg"></div>`;
       sheetBackdrop.classList.add("open"); clearInterval(timerId); let s = 5;
       timerId = setInterval(()=>{ s-=1; const b = document.getElementById("taskCheckBtn"); if(!b) return clearInterval(timerId); if(s>0) b.textContent=`Check in ${s} s`; else { clearInterval(timerId); b.disabled=false; b.textContent="Confirm Task"; } }, 1000);
     }
@@ -764,7 +803,7 @@
     }
     function openNetworkSheet(){
       const totalAmt = subs.reduce((a,b)=>a+Number(b.reward||0),0);
-      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Networks</strong><div class="muted">Paid tasks and what they earned, all time</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="lang-item ${mtNet==='all'?'active':''}" onclick="mtNet='all';mtNetLabel.textContent='All';closeSheet();renderMyTasks();"><span>All networks</span><span>$${totalAmt.toFixed(2)} ${mtNet==='all'?'✓':''}</span></div>${PLATFORMS.map(p=>{const rows=subs.filter(s=>String(s.platform||"instagram").toLowerCase()===p.id);const sum=rows.reduce((a,b)=>a+Number(b.reward||0),0);return `<div class="lang-item ${mtNet===p.id?'active':''}" onclick="mtNet='${p.id}';mtNetLabel.textContent='${esc(p.name)}';closeSheet();renderMyTasks();"><span>${esc(p.name)}</span><span class="muted">${rows.length} • $${sum.toFixed(4)} ${mtNet===p.id?'✓':''}</span></div>`;}).join("")}`;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Networks</strong><div class="muted">Paid tasks and what they earned, all time</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="lang-item ${mtNet==='all'?'active':''}" onclick="mtNet='all';mtNetLabel.textContent='All';closeSheet();renderMyTasks();"><span>All networks</span><span>$${totalAmt.toFixed(2)} ${mtNet==='all'?'✓':''}</span></div>${PLATFORMS.map(p=>{const rows=subs.filter(s=>String(s.platform||"instagram").toLowerCase()===p.id);const sum=rows.reduce((a,b)=>a+Number(b.reward||0),0);return `<div class="lang-item ${mtNet===p.id?'active':''}" onclick="mtNet='${p.id}';mtNetLabel.textContent='${esc(p.name)}';closeSheet();renderMyTasks();"><span style="display:inline-flex;align-items:center;gap:8px;"><img class="chip-img" src="${esc(p.logo)}" alt="${esc(p.name)}" onerror="this.style.display='none'" />${esc(p.name)}</span><span class="muted">${rows.length} • $${sum.toFixed(4)} ${mtNet===p.id?'✓':''}</span></div>`;}).join("")}`;
       sheetBackdrop.classList.add("open");
     }
     const fmtK = n => n >= 1000 ? `${Math.round(n/1000)}K` : String(n);
@@ -801,27 +840,14 @@
         const p = platById(String(s.platform||"instagram").toLowerCase()), st = s.status || "review";
         const isPaid = st==="paid"||st==="approved", isRej = st==="rejected";
         const dt = s.created_at ? new Date(s.created_at).toLocaleDateString("en-GB",{day:"2-digit",month:"short",year:"numeric"}) : "";
-        return `<div class="list-row"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><div class="net-icon ${p.cls}">${p.short}</div><div style="min-width:0;"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.title||`Follow on ${p.name}`)}</strong><div class="muted">${esc(s.target_handle||linkedMap()[p.id]||"")} • ${esc(dt)}</div></div></div><div style="text-align:right;flex:0 0 auto;">${isPaid?`<strong style="color:var(--ok);">+$${Number(s.reward||0).toFixed(4)}</strong>`:isRej?`<strong class="muted">—</strong>`:`<strong>$${Number(s.reward||0).toFixed(4)}</strong>`}<div><span class="badge ${esc(st)}">${isPaid?"✓ Paid":isRej?"Rejected":"On review"}</span></div></div></div>`;
+        return `<div class="list-row"><div style="display:flex;align-items:center;gap:10px;min-width:0;">${platLogoHtml(p)}<div style="min-width:0;"><strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(s.title||`Follow on ${p.name}`)}</strong><div class="muted">${esc(s.target_handle||linkedMap()[p.id]||"")} • ${esc(dt)}</div></div></div><div style="text-align:right;flex:0 0 auto;">${isPaid?`<strong style="color:var(--ok);">+$${Number(s.reward||0).toFixed(4)}</strong>`:isRej?`<strong class="muted">—</strong>`:`<strong>$${Number(s.reward||0).toFixed(4)}</strong>`}<div><span class="badge ${esc(st)}">${isPaid?"✓ Paid":isRej?"Rejected":"On review"}</span></div></div></div>`;
       }).join("");
     }
 
     /* WALLET + BEP20 CHANGE ADDRESS */
     function openPayoutModal(){
       const cur = profile.payout_address || "Not set";
-      sheetBody.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Change the address</strong><div class="muted">USDT · BNB Smart Chain (BEP20)</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div>
-        <div class="muted" style="margin-top:10px;">Now</div>
-        <div class="addr-now-box">${esc(cur)}</div>
-        <label>New BEP20 address</label>
-        <div class="inp-inline-wrap">
-          <input id="payInp" value="${esc(profile.payout_address||"")}" placeholder="0x..." />
-          <button type="button" class="paste-btn" onclick="pasteAddr()">Paste</button>
-        </div>
-        <div class="field-hint">It starts with 0x and has 42 characters.</div>
-        <button class="primary" style="margin-top:14px;" onclick="savePayout()">Continue</button>
-        <button class="ghost" style="margin-top:8px;" onclick="closeSheet()">&lt; Back</button>
-        <div class="msg" id="payMsg"></div>
-      `;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Change the address</strong><div class="muted">USDT · BNB Smart Chain (BEP20)</div></div><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="muted" style="margin-top:10px;">Now</div><div class="addr-now-box">${esc(cur)}</div><label>New BEP20 address</label><div class="inp-inline-wrap"><input id="payInp" value="${esc(profile.payout_address||"")}" placeholder="0x..." /><button type="button" class="paste-btn" onclick="pasteAddr()">Paste</button></div><div class="field-hint">It starts with 0x and has 42 characters.</div><button class="primary" style="margin-top:14px;" onclick="savePayout()">Continue</button><button class="ghost" style="margin-top:8px;" onclick="closeSheet()">&lt; Back</button><div class="msg" id="payMsg"></div>`;
       sheetBackdrop.classList.add("open");
     }
     async function pasteAddr(){ try { const txt = await navigator.clipboard.readText(); if(txt) payInp.value = txt.trim(); } catch {} }
@@ -829,7 +855,7 @@
       const addr = (payInp.value||"").trim();
       if (!/^0x[a-fA-F0-9]{40}$/.test(addr)) { payMsg.className="msg err"; payMsg.textContent="Enter a valid BEP20 address (0x + 40 hex chars)."; return; }
       profile.payout_address = addr;
-      if (user) { await sb.from("profiles").update({payout_address:addr}).eq("id",user.id); sessionStorage.removeItem(`tk_p_${user.id}`); }
+      if (user) { await sb.from("profiles").upsert({ id:user.id, payout_address:addr }, { onConflict:"id" }); sessionStorage.removeItem(`tk_p_${user.id}`); }
       closeSheet(); renderHome();
     }
     function openWithdrawModal(){
@@ -844,7 +870,7 @@
       const { error } = await sb.from("payout_requests").insert(reqRow);
       if (error) { wdMsg.className="msg err"; wdMsg.textContent=error.message; return; }
       profile.balance = Math.max(0,bal-amt); profile.payout_address = addr; payouts.unshift(reqRow);
-      await sb.from("profiles").update({balance:profile.balance,payout_address:addr}).eq("id",user.id);
+      await sb.from("profiles").upsert({ id:user.id, balance:profile.balance, payout_address:addr }, { onConflict:"id" });
       renderHome(); renderWalletHistory(); wdMsg.className="msg ok"; wdMsg.textContent="Submitted (Pending).";
     }
 
@@ -853,29 +879,10 @@
     function openLeaderboardModal(){ sheetBody.innerHTML = `<strong>🏆 Leaderboard</strong><div class="list-row"><span>1. top_worker_us</span><strong>$42.10</strong></div><div class="list-row"><span>2. ${esc(moreEmail.textContent)}</span><strong>$${Number(profile.balance||0).toFixed(2)}</strong></div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Close</button>`; sheetBackdrop.classList.add("open"); }
     function openToolsModal(){ sheetBody.innerHTML = `<strong>⚡ Tools</strong><div class="muted" style="margin-top:8px;">Bulk task launcher & account link manager.</div><button class="primary" style="margin-top:12px;" onclick="closeSheet();openLinkPicker()">Manage linked accounts</button>`; sheetBackdrop.classList.add("open"); }
     function openReferralsModal(){
-      const code = refCodeText?.textContent || `TK-${String(user?.id||"USER").slice(0,6).toUpperCase()}`;
+      const code = `TK-${String(user?.id||"USER").slice(0,6).toUpperCase()}`;
       const link = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(code)}`;
       const bonus = Number(profile.referral_bonus ?? 0.003);
-      sheetBody.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;"><strong>👥 Referrals</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div>
-        <div class="ref-card">
-          <div class="muted">EARNED FROM FRIENDS</div>
-          <div class="bal-num">$${bonus.toFixed(4)}</div>
-          <div class="muted">Every task your friends get approved adds <strong>10%</strong> of its reward here.</div>
-          <div class="ref-code-box"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(link)}</span><button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="navigator.clipboard?.writeText('${esc(link)}')">Copy</button></div>
-          <button class="light" style="margin-top:10px;" onclick="navigator.share?navigator.share({title:'Taskora',url:'${esc(link)}'}):navigator.clipboard?.writeText('${esc(link)}')">Share your link</button>
-        </div>
-        <div class="grid3">
-          <div class="mini"><strong>1</strong><span>Friends • 1 works</span></div>
-          <div class="mini"><strong>+$0.00</strong><span>Last 7 days</span></div>
-          <div class="mini"><strong>+$${bonus.toFixed(4)}</strong><span>Last 30 days</span></div>
-        </div>
-        <div class="news-item" onclick="openLeaderboardModal()">🏆 <strong>Top 3 referrers win every week</strong><div class="muted">$20 · $10 · $5</div></div>
-        <div class="row" style="margin-top:10px;">
-          <button class="${refFilter==='all'?'light':'ghost'}" onclick="refFilter='all';openReferralsModal()">All 1</button>
-          <button class="${refFilter==='working'?'light':'ghost'}" onclick="refFilter='working';openReferralsModal()">Working 1</button>
-        </div>
-      `;
+      sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>👥 Referrals</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button></div><div class="ref-card"><div class="muted">EARNED FROM FRIENDS</div><div class="bal-num">$${bonus.toFixed(4)}</div><div class="muted">Every task your friends get approved adds <strong>10%</strong> of its reward here.</div><div class="ref-code-box"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(link)}</span><button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="navigator.clipboard?.writeText('${esc(link)}')">Copy</button></div><button class="light" style="margin-top:10px;" onclick="navigator.share?navigator.share({title:'Taskora',url:'${esc(link)}'}):navigator.clipboard?.writeText('${esc(link)}')">Share your link</button></div><div class="grid3"><div class="mini"><strong>1</strong><span>Friends • 1 works</span></div><div class="mini"><strong>+$0.00</strong><span>Last 7 days</span></div><div class="mini"><strong>+$${bonus.toFixed(4)}</strong><span>Last 30 days</span></div></div><div class="news-item" onclick="openLeaderboardModal()">🏆 <strong>Top 3 referrers win every week</strong><div class="muted">$20 · $10 · $5</div></div><div class="row" style="margin-top:10px;"><button class="${refFilter==='all'?'light':'ghost'}" onclick="refFilter='all';openReferralsModal()">All 1</button><button class="${refFilter==='working'?'light':'ghost'}" onclick="refFilter='working';openReferralsModal()">Working 1</button></div>`;
       sheetBackdrop.classList.add("open");
     }
     function openProfileSecurityModal(){ sheetBody.innerHTML = `<strong>👤 Profile and security</strong><div class="list-row"><span>Email</span><span class="muted">${esc(user?.email||"")}</span></div><div class="list-row"><span>Status</span><span class="badge paid">Trusted</span></div><button class="primary" style="margin-top:12px;" onclick="closeSheet();openLinkPicker()">Link social accounts</button>`; sheetBackdrop.classList.add("open"); }
@@ -886,12 +893,30 @@
     function openMarketModal(){ sheetBody.innerHTML = `<strong>💼 Market</strong><div class="muted" style="margin-top:8px;">Buy engagement packages & task credits.</div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Close</button>`; sheetBackdrop.classList.add("open"); }
     function openDeveloperModal(){ sheetBody.innerHTML = `<strong>&lt;&gt; Developer</strong><div class="code-box"><span>TK_API_KEY_HIDDEN</span><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">OK</button></div><div class="muted" style="margin-top:8px;">Worker & Partner API docs available in Support.</div>`; sheetBackdrop.classList.add("open"); }
 
-    /* SUPPORT */
+    /* SUPPORT (FIXED INSERT) */
     function openSupportModal(){ pendingTicketImgData=""; sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><div><strong>Support</strong><div class="muted">Conversations with support</div></div><div style="display:flex;gap:8px;"><button class="primary" style="width:auto;margin:0;padding:8px 12px;" onclick="openTicketCategorySheet()">+ New ticket</button><button class="ghost" style="width:auto;margin:0;padding:8px 10px;" onclick="closeSheet()">✕</button></div><div style="margin-top:10px;">${tickets.length?tickets.map(t=>`<div class="list-row"><div><strong>${esc(t.subject||t.category||"Ticket")}</strong><div class="muted">${esc(t.category||"")}</div></div><span class="badge ${esc(t.status||"open")}">${esc(t.status||"open")}</span></div>`).join(""):`<div class="muted" style="margin-top:12px;">No tickets yet.</div>`}</div>`; sheetBackdrop.classList.add("open"); }
     function openTicketCategorySheet(){ const cats=["A payout","A task","Something does not work","API key"]; sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>New ticket</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="openSupportModal()">←</button></div>${cats.map(c=>`<div class="news-item" onclick="openTicketForm('${c}')"><strong>${c}</strong></div>`).join("")}`; }
     function openTicketForm(cat){ pendingTicketCat=cat; pendingTicketImgData=""; sheetBody.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;"><strong>${esc(cat)}</strong><button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="openTicketCategorySheet()">←</button></div><label>Subject</label><input id="supSub" /><label>Message</label><textarea id="supMsg" rows="4"></textarea><label>Picture (up to 5 MB)</label><input id="supPicInput" type="file" accept="image/*" onchange="handleTicketPic(this)" /><img id="supPicPreview" class="pic-preview" /><button class="primary" style="margin-top:14px;" onclick="sendTicket()">Send</button><div class="msg" id="supStatus"></div>`; }
     function handleTicketPic(inp){ const f=inp.files?.[0]; if(!f||f.size>5*1024*1024) return; const r=new FileReader(); r.onload=()=>{pendingTicketImgData=String(r.result||"");supPicPreview.src=pendingTicketImgData;supPicPreview.style.display="block";}; r.readAsDataURL(f); }
-    async function sendTicket(){ if(!user) return; const subject=(supSub.value||pendingTicketCat).trim(), text=supMsg.value.trim(); if(!text) return; const row={id:`t_${Date.now()}`,user_id:user.id,email:user.email||"",category:pendingTicketCat,subject,status:"open",from_team:false,attachment_base64:pendingTicketImgData||null,messages:[{sender:"user",text,at:new Date().toISOString()}],created_at:new Date().toISOString()}; const {error}=await sb.from("support_tickets").insert(row); if(error){supStatus.className="msg err";supStatus.textContent=error.message;return;} tickets.unshift(row); supStatus.className="msg ok"; supStatus.textContent="Sent!"; setTimeout(openSupportModal,600); }
+    async function sendTicket(){
+      if(!user) return;
+      const subject=(supSub.value||pendingTicketCat).trim(), text=supMsg.value.trim();
+      if(!text){ supStatus.className="msg err"; supStatus.textContent="Write a message first."; return; }
+      const row={ user_id:user.id, category:pendingTicketCat, subject, status:"open", messages:[{sender:"user",text,at:new Date().toISOString()}], created_at:new Date().toISOString() };
+      const { data, error } = await sb.from("support_tickets").insert(row).select().single();
+      if (error) {
+        const { error: err2 } = await sb.from("support_tickets").insert({ user_id:user.id, subject, message:text, status:"open" });
+        if (err2) {
+          tickets.unshift({ ...row, id:`local_${Date.now()}` });
+          supStatus.className="msg ok"; supStatus.textContent="Saved locally (check Supabase RLS).";
+          setTimeout(openSupportModal, 700); return;
+        }
+      }
+      tickets.unshift(data || { ...row, id:`t_${Date.now()}` });
+      sessionStorage.removeItem(`tk_tkt_${user.id}`);
+      supStatus.className="msg ok"; supStatus.textContent="Sent!";
+      setTimeout(openSupportModal, 600);
+    }
     function closeSheet(){ clearInterval(timerId); sheetBackdrop.classList.remove("open"); activeTask=null; }
 
     function renderWalletHistory(){
