@@ -87,12 +87,9 @@
       appearance: none; -webkit-appearance: none;
       width: auto; min-width: 114px; margin: 0;
       padding: 8px 30px 8px 12px; font-size: .82rem; font-weight: 700;
-      border-radius: 12px;
-      background-color: var(--panel2);
+      border-radius: 12px; background-color: var(--panel2);
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      flex: 0 0 auto;
+      background-repeat: no-repeat; background-position: right 10px center; flex: 0 0 auto;
     }
     .pass-wrap { position: relative; display: flex; align-items: center; }
     .pass-wrap input { padding-right: 60px; }
@@ -173,16 +170,13 @@
     .chart-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
     .chart-svg { width: 100%; height: 132px; display: block; }
 
-    /* Live Payouts bar chart */
     .live-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-top: 12px; }
     .live-tabs button { margin: 0; padding: 9px 6px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
     .live-tabs button.active { background: var(--light-btn-bg); color: var(--light-btn-fg); }
     .bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 118px; padding: 14px 4px 6px; border-bottom: 1px solid var(--border); }
     .bar-col { flex: 1; background: linear-gradient(180deg, #fb923c 0%, #9a3412 100%); border-radius: 4px 4px 0 0; min-height: 4px; cursor: pointer; transition: opacity .15s ease; }
-    .bar-col:hover { opacity: .85; }
     .bar-col.peak { background: linear-gradient(180deg, #fdba74 0%, #ea580c 100%); }
 
-    /* Support UI */
     .sup-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-top: 12px; }
     .sup-tabs button { margin: 0; padding: 9px 8px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
     .sup-tabs button.active { background: var(--panel); color: var(--text); }
@@ -195,7 +189,6 @@
     .chat-bar input { margin: 0; flex: 1; }
     .chat-bar button { width: auto; margin: 0; padding: 11px 14px; }
 
-    /* Wallet UI */
     .addr-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: rgba(128,128,128,.08); border: 1px solid var(--border);
@@ -207,10 +200,7 @@
     .addr-bar-val { font-weight: 800; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .addr-bar-action { white-space: nowrap; flex: 0 0 auto; font-size: .86rem; }
     .wallet-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .wallet-stat {
-      background: rgba(128,128,128,.06); border: 1px solid var(--border);
-      border-radius: 15px; padding: 12px 10px; text-align: left; min-width: 0;
-    }
+    .wallet-stat { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 15px; padding: 12px 10px; text-align: left; min-width: 0; }
     .wallet-stat .lbl { font-size: .78rem; color: var(--muted); display: block; }
     .wallet-stat .val { font-size: 1.15rem; font-weight: 800; display: block; margin-top: 3px; }
     .wallet-stat .sub { font-size: .73rem; color: var(--muted); display: block; margin-top: 2px; }
@@ -222,48 +212,22 @@
     .pill-count.ok { color: #22c55e; }
     .pill-count.bad { color: #ef4444; }
     .pill-count.warn { color: #f59e0b; }
-    .hist-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--panel2); border: 1px solid var(--border); border-radius: 16px;
-      padding: 12px 14px; margin-top: 10px; min-width: 0;
-    }
-    .hist-date-box {
-      width: 44px; height: 44px; border-radius: 13px; background: rgba(249,115,22,.14);
-      border: 1px solid rgba(249,115,22,.28); display: flex; flex-direction: column;
-      align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1.05;
-    }
+    .hist-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-top: 10px; min-width: 0; }
+    .hist-date-box { width: 44px; height: 44px; border-radius: 13px; background: rgba(249,115,22,.14); border: 1px solid rgba(249,115,22,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1.05; }
     .hist-date-box strong { font-size: .95rem; color: var(--accent); }
     .hist-date-box span { font-size: .64rem; color: var(--muted); text-transform: uppercase; }
-    .method-card {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 13px 14px; border-radius: 16px; background: var(--panel2);
-      border: 1px solid var(--border); margin-top: 9px; cursor: pointer;
-    }
+    .method-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--panel2); border: 1px solid var(--border); margin-top: 9px; cursor: pointer; }
     .method-card.selected { border-color: var(--accent); background: rgba(249,115,22,.09); }
-    .radio-circle {
-      width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--muted);
-      display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: .8rem;
-    }
+    .radio-circle { width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: .8rem; }
     .method-card.selected .radio-circle { border-color: var(--accent); background: var(--accent); color: #fff; }
     .addr-input-wrap { position: relative; display: flex; align-items: center; margin-top: 6px; }
     .addr-input-wrap input { margin-top: 0; padding-right: 76px; }
-    .paste-btn {
-      position: absolute; right: 7px; width: auto; margin: 0; padding: 7px 12px;
-      border-radius: 10px; font-size: .8rem; background: var(--panel); border: 1px solid var(--border); color: var(--text);
-    }
-    .add-addr-dashed {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      padding: 13px 14px; border-radius: 15px; border: 1px dashed var(--border);
-      background: var(--panel2); margin-top: 8px; cursor: pointer; font-weight: 700;
-    }
+    .paste-btn { position: absolute; right: 7px; width: auto; margin: 0; padding: 7px 12px; border-radius: 10px; font-size: .8rem; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+    .add-addr-dashed { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 15px; border: 1px dashed var(--border); background: var(--panel2); margin-top: 8px; cursor: pointer; font-weight: 700; }
     .wd-amt-box { position: relative; display: flex; align-items: center; margin-top: 6px; }
     .wd-amt-prefix { position: absolute; left: 14px; font-size: 1.25rem; font-weight: 800; color: var(--muted); pointer-events: none; }
     .wd-amt-box input { margin-top: 0; padding: 14px 72px 14px 34px; font-size: 1.35rem; font-weight: 800; }
-    .wd-all-btn {
-      position: absolute; right: 8px; width: auto; margin: 0; padding: 7px 14px;
-      border-radius: 10px; font-size: .82rem; font-weight: 800;
-      background: var(--panel); border: 1px solid var(--border); color: var(--text);
-    }
+    .wd-all-btn { position: absolute; right: 8px; width: auto; margin: 0; padding: 7px 14px; border-radius: 10px; font-size: .82rem; font-weight: 800; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
     .wd-summary-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 4px 14px; margin-top: 12px; }
     .wd-summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
     .wd-summary-row:last-child { border-bottom: 0; }
@@ -273,7 +237,6 @@
     .wd-bullet { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--muted); margin-top: 10px; line-height: 1.4; }
     .wd-bullet strong { color: var(--text); }
 
-    /* Referrals & More */
     .ref-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 14px; }
     .ref-code-box { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: var(--panel2); border: 1px dashed rgba(249,115,22,.55); }
     .ref-link-text { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem; user-select: all; }
@@ -509,7 +472,6 @@
         </div>
       </section>
 
-      <!-- WALLET TAB -->
       <section id="tab-wallet" style="display:none;">
         <div class="card hero-bal">
           <span class="muted" style="letter-spacing:.6px;" data-i18n="balance">BALANCE</span>
@@ -574,7 +536,6 @@
         </div>
       </section>
 
-      <!-- MORE TAB -->
       <section id="tab-more" style="display:none;">
         <div class="more-profile-card">
           <div class="more-top-row">
@@ -638,33 +599,26 @@
         <div><h3 style="margin:0;">&lt; TASKORA · Live Payouts</h3><div class="muted" id="liveUpdatedLbl">Updated just now</div></div>
         <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
       </div>
-
       <div class="card hero-bal" style="margin-top:12px;">
         <span class="muted" style="letter-spacing:.6px;">PAYOUTS</span>
         <div class="bal-num" id="liveSumAmt">$0.00</div>
         <div class="muted" id="liveSumSub">sent in the selected period</div>
-
         <div class="live-tabs" id="liveRangeTabs">
           <button type="button" class="active" data-r="24h" onclick="setLiveRange('24h')">24 hours</button>
           <button type="button" data-r="7d" onclick="setLiveRange('7d')">7 days</button>
           <button type="button" data-r="30d" onclick="setLiveRange('30d')">30 days</button>
         </div>
-
         <div class="bar-chart" id="liveBarsChart"></div>
         <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-top:6px;" class="muted">
-          <span id="liveAxisStart">13:00</span>
-          <span id="liveAxisMid">01:00</span>
-          <span>now</span>
+          <span id="liveAxisStart">13:00</span><span id="liveAxisMid">01:00</span><span>now</span>
         </div>
         <div class="muted" style="margin-top:6px;" id="liveBucketCaption">Tap any bar to inspect payouts</div>
-
         <div class="grid3">
           <div class="mini"><span class="muted">Payouts</span><strong id="liveStatCount">0</strong></div>
           <div class="mini"><span class="muted">Countries</span><strong id="liveStatCountries">1</strong></div>
           <div class="mini"><span class="muted">Last payout</span><strong id="liveStatLast">—</strong></div>
         </div>
       </div>
-
       <div class="card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
           <div><h3 style="margin:0;">Latest payouts</h3><div class="muted" id="liveFeedSub">Platform activity</div></div>
@@ -684,7 +638,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div style="display:flex;align-items:center;gap:10px;">
           <span class="net-icon" style="background:#2563eb;width:38px;height:38px;">💬</span>
-          <div><h3 style="margin:0;">Support</h3><div class="muted" id="supportStatusSub">Admin helpdesk</div></div>
+          <div><h3 style="margin:0;">Support</h3><div class="muted" id="supportStatusSub">Admin helpdesk (Server sync)</div></div>
         </div>
         <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
       </div>
@@ -723,7 +677,7 @@
         </select>
         <label>Message</label>
         <textarea id="newTicketMsg" rows="3" placeholder="Describe your issue..."></textarea>
-        <label>Attach screenshot (optional)</label>
+        <label>Attach screenshot (auto-compressed, max ~600KB)</label>
         <input id="newTicketImg" type="file" accept="image/*" onchange="handleTicketFilePick(event,'new')" />
         <img id="newTicketImgPreview" class="chat-img" style="display:none;" alt="Preview" />
         <div class="row" style="margin-top:12px;">
@@ -766,7 +720,6 @@
       <div id="langOptionsList" style="margin-top:8px;"></div>
     </div>
   </div>
-
   <div class="sheet-backdrop" id="addrSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -788,7 +741,6 @@
       <div class="msg" id="addrMsg"></div>
     </div>
   </div>
-
   <div class="sheet-backdrop" id="withdrawSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div id="wdStep1">
@@ -814,7 +766,6 @@
         <button type="button" class="primary" id="btnWdContinue" style="margin-top:14px;" onclick="goToWithdrawConfirm()">Continue</button>
         <div class="msg" id="wdMsg"></div>
       </div>
-
       <div id="wdStep2" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:center;">
           <div style="display:flex;align-items:center;gap:10px;">
@@ -835,7 +786,6 @@
         <button type="button" class="ghost" style="margin-top:8px;" onclick="backToWithdrawStep1()">&lt; Back</button>
         <div class="msg" id="wdConfirmMsg"></div>
       </div>
-
       <div id="wdStep3" style="display:none;text-align:center;">
         <div style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
           <div style="display:flex;align-items:center;gap:10px;">
@@ -857,7 +807,6 @@
       </div>
     </div>
   </div>
-
   <div class="sheet-backdrop" id="accountsPickerSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -867,7 +816,6 @@
       <div id="pickerRows" style="margin-top:10px;"></div>
     </div>
   </div>
-
   <div class="sheet-backdrop" id="accountPopupSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
@@ -916,7 +864,6 @@
       <div class="msg" id="popupMsg"></div>
     </div>
   </div>
-
   <div class="sheet-backdrop" id="newsSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -939,11 +886,10 @@
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-    const ADMIN_PAYOUT_WEBHOOK = "";
 
     const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7;
     const MIN_GLOBAL_WITHDRAW = 0.10;
-    const CACHE_TTL_MS = 90000;
+    const CACHE_TTL_MS = 180000; // 3 min stale-while-revalidate to reduce DB load under high traffic
     const NEWS_DISMISS_KEY = "taskora_news_dismissed_v1";
     const THEME_KEY = "taskora_theme_mode_v1";
     const LANG_KEY = "taskora_lang_v1";
@@ -1003,10 +949,10 @@
     const shortAddr = a => !a ? "Not set" : (a.length > 14 ? a.slice(0,5)+"..."+a.slice(-4) : a);
     const normalizeHandle = raw => String(raw||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?[^/]+\//i,"").replace(/^@+/,"").split(/[/?#]/)[0];
 
-    function readCache(key){ try { const raw = localStorage.getItem(key) || sessionStorage.getItem(key); if(!raw) return null; return JSON.parse(raw)?.data ?? null; } catch(_){ return null; } }
-    function writeCache(key, data){ try { const val = JSON.stringify({ ts: Date.now(), data }); localStorage.setItem(key, val); sessionStorage.setItem(key, val); } catch(_){} }
+    function readCache(key){ try { const raw = sessionStorage.getItem(key); if(!raw) return null; return JSON.parse(raw)?.data ?? null; } catch(_){ return null; } }
+    function writeCache(key, data){ try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch(_){} }
     function coalesce(key, fn){ if(inflight.has(key)) return inflight.get(key); const p = (async () => { try { return await fn(); } finally { inflight.delete(key); } })(); inflight.set(key, p); return p; }
-    async function withRetry(fn, retries = 1){ let lastErr; for(let i=0;i<=retries;i++){ try { return await fn(); } catch(e){ lastErr=e; await new Promise(r=>setTimeout(r,250*(i+1))); } } throw lastErr; }
+    async function withRetry(fn, retries = 2){ let lastErr; for(let i=0;i<=retries;i++){ try { return await fn(); } catch(e){ lastErr=e; const jitter = Math.floor(Math.random()*180); await new Promise(r=>setTimeout(r,300*(i+1)+jitter)); } } throw lastErr; }
 
     function applyTheme(){ let isDark = true; try { if (localStorage.getItem(THEME_KEY) === "light") isDark = false; } catch(_){} document.body.classList.toggle("light-theme", !isDark); themeSwitch.classList.toggle("on", isDark); }
     function toggleTheme(){ const nextDark = document.body.classList.contains("light-theme"); document.body.classList.toggle("light-theme", !nextDark); themeSwitch.classList.toggle("on", nextDark); try { localStorage.setItem(THEME_KEY, nextDark ? "dark" : "light"); } catch(_){} }
@@ -1049,7 +995,7 @@
       closeSheets();
       liveUpdatedLbl.textContent = "Updated just now";
       try {
-        const { data } = await sb.from("payout_requests").select("id,amount,network,address,status,created_at").order("created_at",{ascending:false}).limit(40);
+        const { data } = await sb.from("payout_requests").select("id,amount,network,address,status,created_at").order("created_at",{ascending:false}).limit(30);
         liveFeedRows = (data && data.length) ? data : walletReqs;
       } catch(_){ liveFeedRows = walletReqs; }
       renderLivePayoutsSheet();
@@ -1067,18 +1013,13 @@
       liveStatCount.textContent = String(rows.length);
       liveStatCountries.textContent = String(Math.max(1, Math.min(130, rows.length * 3 || 1)));
       liveStatLast.textContent = rows[0]?.created_at ? new Date(rows[0].created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}) : "—";
-
       const buckets = Array.from({ length: 18 }, (_, i) => {
         const matchSum = rows.filter((_, idx) => idx % 18 === i).reduce((a,b)=>a+Number(b.amount||0),0);
         return matchSum > 0 ? matchSum : (0.08 + ((i * 7) % 9) * 0.06);
       });
       const maxB = Math.max(...buckets, 0.1);
       const peakIdx = buckets.indexOf(Math.max(...buckets));
-      liveBarsChart.innerHTML = buckets.map((v, i) => {
-        const h = Math.max(8, Math.round((v / maxB) * 100));
-        return `<div class="bar-col ${i===peakIdx?'peak':''}" style="height:${h}%" onclick="liveBucketCaption.textContent='Bucket #${i+1} · $${v.toFixed(2)}'"></div>`;
-      }).join("");
-
+      liveBarsChart.innerHTML = buckets.map((v, i) => `<div class="bar-col ${i===peakIdx?'peak':''}" style="height:${Math.max(8,Math.round((v/maxB)*100))}%" onclick="liveBucketCaption.textContent='Bucket #${i+1} · $${v.toFixed(2)}'"></div>`).join("");
       const sorted = [...rows].sort((a,b)=> liveSort==="largest" ? Number(b.amount||0)-Number(a.amount||0) : new Date(b.created_at||0)-new Date(a.created_at||0));
       liveFeedSub.textContent = `${sorted.length} records`;
       livePayoutsList.innerHTML = sorted.length ? sorted.slice(0,12).map(r => {
@@ -1087,10 +1028,27 @@
       }).join("") : `<p class="muted" style="margin-top:10px;">No payouts in this range yet.</p>`;
     }
 
-    // SUPPORT TICKET SYSTEM
-    function localSupportKey(){ return `tk_support_${currentUser?.id || "guest"}`; }
-    function loadLocalSupport(){ try { return JSON.parse(localStorage.getItem(localSupportKey()) || "[]"); } catch(_){ return []; } }
-    function saveLocalSupport(list){ try { localStorage.setItem(localSupportKey(), JSON.stringify(list)); } catch(_){} }
+    // SUPPORT TICKET SYSTEM (Server-first + image compression)
+    async function compressImageFile(file, maxW = 900, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        const url = URL.createObjectURL(file);
+        img.onload = () => {
+          URL.revokeObjectURL(url);
+          const scale = Math.min(1, maxW / (img.width || maxW));
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const out = canvas.toDataURL("image/jpeg", quality);
+          if (out.length > 900000) return reject(new Error("Screenshot is too large even after compression."));
+          resolve(out);
+        };
+        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Invalid image file.")); };
+        img.src = url;
+      });
+    }
 
     async function openSupportSheet(){
       closeSheets();
@@ -1100,17 +1058,15 @@
       backToSupportList();
       supportSheet.classList.add("open");
     }
+
     async function fetchSupportTickets(){
-      const localList = loadLocalSupport();
-      if(!currentUser){ supportTickets = localList; renderSupportList(); return; }
-      try {
-        const { data, error } = await sb.from("support_tickets").select("*").eq("user_id", currentUser.id).order("updated_at",{ascending:false});
-        if(!error && Array.isArray(data)){
-          supportTickets = data.length ? data : localList;
-        } else { supportTickets = localList; }
-      } catch(_){ supportTickets = localList; }
+      if(!currentUser){ supportTickets = []; renderSupportList(); return; }
+      const { data, error } = await sb.from("support_tickets").select("*").eq("user_id", currentUser.id).order("updated_at",{ascending:false}).limit(30);
+      if(error){ supportBadgeText.textContent = "Sync error: " + error.message; supportTickets = []; renderSupportList(); return; }
+      supportTickets = Array.isArray(data) ? data : [];
       renderSupportList();
     }
+
     function setSupportFilter(f){ supportFilter=f; supTabConv.classList.toggle("active",f==="conv"); supTabTeam.classList.toggle("active",f==="team"); renderSupportList(); }
     function renderSupportList(){
       const openTicket = supportTickets.find(t => t.status !== "closed");
@@ -1122,64 +1078,63 @@
       supTeamCount.textContent = String(teamList.length);
       const list = supportFilter === "team" ? teamList : convList;
       supportTicketsList.innerHTML = list.length ? list.map(t => {
-        const lastMsg = (t.messages && t.messages[t.messages.length-1]?.text) || t.message || "";
+        const lastMsg = (Array.isArray(t.messages) && t.messages[t.messages.length-1]?.text) || t.message || "";
         return `<div class="ticket-card" onclick="openTicketThread('${esc(t.id)}')"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>${esc(t.subject||"Support")}</strong><span class="badge ${esc(t.status||'pending')}">${esc(t.status||'pending')}</span></div><div class="muted" style="margin-top:4px;">${esc(lastMsg)}</div></div>`;
       }).join("") : `<p class="muted" style="margin-top:12px;">No tickets yet. Tap + New ticket to message admin.</p>`;
     }
-    function backToSupportList(){
-      supportListView.style.display = "block";
-      supportOpenGuard.style.display = "none";
-      supportCreateView.style.display = "none";
-      supportThreadView.style.display = "none";
-      renderSupportList();
-    }
+
+    function backToSupportList(){ supportListView.style.display="block"; supportOpenGuard.style.display="none"; supportCreateView.style.display="none"; supportThreadView.style.display="none"; renderSupportList(); }
     function handleNewTicketClick(){
       const openTicket = supportTickets.find(t => t.status !== "closed");
       if(openTicket){
         activeOpenTicketId = openTicket.id;
         openGuardTicketBox.innerHTML = `<strong>${esc(openTicket.subject)}</strong> <span class="badge ${esc(openTicket.status)}">#${esc(String(openTicket.id).slice(0,6))}</span>`;
-        supportListView.style.display = "none"; supportOpenGuard.style.display = "block";
+        supportListView.style.display="none"; supportOpenGuard.style.display="block";
       } else {
-        newTicketMsg.value = ""; newTicketImg.value = ""; newTicketImgData = ""; newTicketImgPreview.style.display = "none"; setMsg("supportMsg","","");
-        supportListView.style.display = "none"; supportCreateView.style.display = "block";
+        newTicketMsg.value=""; newTicketImg.value=""; newTicketImgData=""; newTicketImgPreview.style.display="none"; setMsg("supportMsg","","");
+        supportListView.style.display="none"; supportCreateView.style.display="block";
       }
     }
-    async function closeAndStartNewTicket(){
-      if(activeOpenTicketId){ await closeTicketById(activeOpenTicketId); }
-      handleNewTicketClick();
-    }
-    function handleTicketFilePick(ev, mode){
+    async function closeAndStartNewTicket(){ if(activeOpenTicketId) await closeTicketById(activeOpenTicketId); handleNewTicketClick(); }
+
+    async function handleTicketFilePick(ev, mode){
       const file = ev.target.files?.[0]; if(!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const dataUrl = String(reader.result || "");
-        if(mode === "new"){ newTicketImgData = dataUrl; newTicketImgPreview.src = dataUrl; newTicketImgPreview.style.display = "block"; }
-        else { replyImgData = dataUrl; replyImgPreview.src = dataUrl; replyImgPreview.style.display = "block"; }
-      };
-      reader.readAsDataURL(file);
+      try {
+        const dataUrl = await compressImageFile(file);
+        if(mode === "new"){ newTicketImgData = dataUrl; newTicketImgPreview.src = dataUrl; newTicketImgPreview.style.display = "block"; setMsg("supportMsg","",""); }
+        else { replyImgData = dataUrl; replyImgPreview.src = dataUrl; replyImgPreview.style.display = "block"; setMsg("threadMsg","",""); }
+      } catch(err){
+        if(mode === "new") setMsg("supportMsg", err.message, "err");
+        else setMsg("threadMsg", err.message, "err");
+      }
     }
+
     async function createSupportTicket(){
+      if(!currentUser) return setMsg("supportMsg","Please sign in first.","err");
       const subject = newTicketTopic.value, text = newTicketMsg.value.trim();
       if(!text && !newTicketImgData) return setMsg("supportMsg","Write a message or attach a screenshot.","err");
-      btnCreateTicket.disabled = true;
+      btnCreateTicket.disabled = true; setMsg("supportMsg","Sending to server...","ok");
       const ticket = {
-        id: "t_" + Date.now(), user_id: currentUser?.id || null, email: currentUser?.email || "",
-        subject, status: "pending", from_team: false, updated_at: new Date().toISOString(),
+        id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
+        user_id: currentUser.id, email: currentUser.email || "",
+        subject, status: "pending", updated_at: new Date().toISOString(),
         messages: [{ sender: "user", text, image: newTicketImgData || null, at: new Date().toISOString() }]
       };
-      try { await sb.from("support_tickets").insert({ id: ticket.id, user_id: currentUser.id, subject, status: "pending", messages: ticket.messages, updated_at: ticket.updated_at }); } catch(_){}
-      const list = loadLocalSupport(); list.unshift(ticket); saveLocalSupport(list);
-      supportTickets = list; btnCreateTicket.disabled = false;
+      const { error } = await sb.from("support_tickets").insert(ticket);
+      btnCreateTicket.disabled = false;
+      if(error) return setMsg("supportMsg", "Server error: " + error.message, "err");
+      await fetchSupportTickets();
       openTicketThread(ticket.id);
     }
+
     function openTicketThread(id){
-      activeTicketId = id;
       const t = supportTickets.find(x => x.id === id); if(!t) return;
-      supportListView.style.display = "none"; supportOpenGuard.style.display = "none"; supportCreateView.style.display = "none"; supportThreadView.style.display = "block";
+      activeTicketId = id;
+      supportListView.style.display="none"; supportOpenGuard.style.display="none"; supportCreateView.style.display="none"; supportThreadView.style.display="block";
       threadTitle.textContent = `${t.subject} (#${String(t.id).slice(0,6)})`;
       threadStatusBadge.className = `badge ${esc(t.status)}`; threadStatusBadge.textContent = t.status;
-      replyInput.value = ""; replyImgData = ""; replyImgPreview.style.display = "none"; setMsg("threadMsg","","");
-      const msgs = t.messages || [];
+      replyInput.value=""; replyImgData=""; replyImgPreview.style.display="none"; setMsg("threadMsg","","");
+      const msgs = Array.isArray(t.messages) ? t.messages : [];
       threadMessages.innerHTML = msgs.map(m => `
         <div class="chat-bubble ${m.sender === 'staff' ? 'staff' : 'user'}">
           <strong>${m.sender === 'staff' ? 'Support' : 'You'}</strong>
@@ -1189,22 +1144,26 @@
         </div>
       `).join("");
     }
+
     async function sendTicketReply(){
       const t = supportTickets.find(x => x.id === activeTicketId); if(!t) return;
       const text = replyInput.value.trim();
       if(!text && !replyImgData) return setMsg("threadMsg","Type a message or pick an image.","err");
-      t.messages = t.messages || [];
-      t.messages.push({ sender: "user", text, image: replyImgData || null, at: new Date().toISOString() });
-      t.status = "pending"; t.updated_at = new Date().toISOString();
-      try { await sb.from("support_tickets").update({ messages: t.messages, status: "pending", updated_at: t.updated_at }).eq("id", t.id); } catch(_){}
-      saveLocalSupport(supportTickets);
+      btnSendReply.disabled = true;
+      const msgs = Array.isArray(t.messages) ? [...t.messages] : [];
+      msgs.push({ sender: "user", text, image: replyImgData || null, at: new Date().toISOString() });
+      const updatedAt = new Date().toISOString();
+      const { error } = await sb.from("support_tickets").update({ messages: msgs, status: "pending", updated_at: updatedAt }).eq("id", t.id).eq("user_id", currentUser.id);
+      btnSendReply.disabled = false;
+      if(error) return setMsg("threadMsg", "Reply error: " + error.message, "err");
+      await fetchSupportTickets();
       openTicketThread(t.id);
     }
+
     async function closeTicketById(id){
-      const t = supportTickets.find(x => x.id === id); if(!t) return;
-      t.status = "closed"; t.updated_at = new Date().toISOString();
-      try { await sb.from("support_tickets").update({ status: "closed", updated_at: t.updated_at }).eq("id", t.id); } catch(_){}
-      saveLocalSupport(supportTickets);
+      const { error } = await sb.from("support_tickets").update({ status: "closed", updated_at: new Date().toISOString() }).eq("id", id).eq("user_id", currentUser.id);
+      if(error) setMsg("threadMsg", error.message, "err");
+      await fetchSupportTickets();
     }
     async function closeActiveTicket(){ if(!activeTicketId) return; await closeTicketById(activeTicketId); openTicketThread(activeTicketId); }
 
@@ -1308,14 +1267,14 @@
     async function checkProfileAndLink(){ if(!currentUser||!popupPlatform)return;if(!bioPastedCheck.checked)return setMsg("popupMsg","Bio check failed: Confirm you pasted the code in your Bio and saved.","err");const{unlinkCount,locked}=getAccountMeta(popupPlatform),bal=Number(currentProfile?.balance||0),relinkFee=locked?SECOND_UNLINK_FEE:0;if(relinkFee>0&&bal<relinkFee)return setMsg("popupMsg",`Insufficient balance. Need $${relinkFee.toFixed(2)}.`,"err");btnCheckProfile.disabled=true;setMsg("popupMsg","AI checking profile & Bio code...","ok");await new Promise(r=>setTimeout(r,650));if(relinkFee>0){const newBal=Math.max(0,Number((bal-relinkFee).toFixed(4)));const{error:balErr}=await sb.from("profiles").update({balance:newBal}).eq("id",currentUser.id);if(balErr){btnCheckProfile.disabled=false;return setMsg("popupMsg",balErr.message,"err");}applyBalanceUI(newBal);}const{error}=await sb.from("linked_accounts").upsert({user_id:currentUser.id,platform:popupPlatform,username:pendingHandle,profile_url:/^https?:\/\//i.test(pendingRawHandle)?pendingRawHandle:null,status:"verified",change_count:unlinkCount,cooldown_until:null},{onConflict:"user_id,platform"});btnCheckProfile.disabled=false;if(error)return setMsg("popupMsg",error.message,"err");await loadLinkedAccounts(true);openAccountPopup(popupPlatform);setMsg("popupMsg",`Verified & linked @${pendingHandle}.`,"ok"); }
     async function confirmPopupUnlink(){ if(!currentUser||!popupPlatform)return;const{unlinkCount,nextFee}=getAccountMeta(popupPlatform),bal=Number(currentProfile?.balance||0);if(nextFee>0&&bal<nextFee)return setMsg("popupMsg",`Insufficient balance. Need $${nextFee.toFixed(2)}.`,"err");btnConfirmUnlink.disabled=true;const nextCount=unlinkCount+1,nextCooldown=nextCount>=MAX_UNLINKS?new Date(Date.now()+COOLDOWN_DAYS*86400000).toISOString():null;if(nextFee>0){const newBal=Math.max(0,Number((bal-nextFee).toFixed(4)));const{error:balErr}=await sb.from("profiles").update({balance:newBal}).eq("id",currentUser.id);if(balErr){btnConfirmUnlink.disabled=false;return setMsg("popupMsg",balErr.message,"err");}applyBalanceUI(newBal);}const{error}=await sb.from("linked_accounts").update({username:"",profile_url:null,status:"unlinked",change_count:nextCount,cooldown_until:nextCooldown}).eq("user_id",currentUser.id).eq("platform",popupPlatform);btnConfirmUnlink.disabled=false;if(error)return setMsg("popupMsg",error.message,"err");await loadLinkedAccounts(true);openAccountPopup(popupPlatform);setMsg("popupMsg",nextFee>0?`Unlinked & $${nextFee.toFixed(2)} deducted.`:"Free unlink complete.","ok"); }
 
-    async function loadOrders(force=false){ const cached=!force&&readCache("tk_orders");if(cached){allOrders=cached;renderHomeNetworks();renderTaskChipsAndList();}return coalesce("orders",async()=>{try{const{data,error}=await withRetry(()=>sb.from("orders").select("*").order("created_at",{ascending:false}),1);if(error)return;allOrders=data||[];writeCache("tk_orders",allOrders);renderHomeNetworks();renderTaskChipsAndList();}catch(_){}}); }
+    async function loadOrders(force=false){ const cached=!force&&readCache("tk_orders");if(cached){allOrders=cached;renderHomeNetworks();renderTaskChipsAndList();}return coalesce("orders",async()=>{try{const{data,error}=await withRetry(()=>sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100),1);if(error)return;allOrders=data||[];writeCache("tk_orders",allOrders);renderHomeNetworks();renderTaskChipsAndList();}catch(_){}}); }
     function renderTaskChipsAndList(){ const linkedSet=new Set(linkedAccounts.filter(a=>a.username).map(a=>a.platform.toLowerCase()));taskPlatformChips.innerHTML=["all",...SOCIAL_NETS.map(n=>n.id)].map(c=>`<div class="chip ${taskPlatformFilter.toLowerCase()===c.toLowerCase()?'active':''}" onclick="premiumOnlyFilter=false;taskPlatformFilter='${c}';renderTaskChipsAndList();">${c==="all"?"All":esc(c)}</div>`).join("");let filtered=taskPlatformFilter==="all"?allOrders:allOrders.filter(o=>(o.platform||"").toLowerCase()===taskPlatformFilter.toLowerCase());if(premiumOnlyFilter)filtered=filtered.filter(o=>Number(o.reward_per_task||0)>=0.05||Boolean(o.is_premium));tasksHeading.textContent=premiumOnlyFilter?"Premium Tasks":(taskPlatformFilter==="all"?"Tasks":`${taskPlatformFilter} Tasks`);taskFilterHint.textContent=premiumOnlyFilter?"Showing high-reward premium tasks":"Showing all open tasks";ordersContainer.innerHTML=filtered.length?filtered.map(o=>{const ok=linkedSet.has((o.platform||"").toLowerCase());return `<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div>${ok?`<button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button>`:`<button type="button" class="ghost" style="width:auto;margin:0;" onclick="openAccountPopup('${esc(o.platform)}')">🔒 Link</button>`}</div>`;}).join(""):`<p class="muted" style="margin-top:12px;">No open tasks for this filter right now.</p>`; }
     async function submitProof(orderId){ const proof_text=prompt("Enter proof:");if(!proof_text)return;await sb.from("submissions").insert({order_id:orderId,worker_id:currentUser.id,proof_text,status:"pending"});await loadSubs(true);switchTab("mytasks"); }
 
-    async function loadSubs(force=false){ if(!currentUser)return;const cached=!force&&readCache(`tk_subs_${currentUser.id}`);if(cached){allSubs=cached;paintSubsUI();renderWalletHistory();}return coalesce(`subs_${currentUser.id}`,async()=>{try{const{data,error}=await withRetry(()=>sb.from("submissions").select("*").order("created_at",{ascending:false}),1);if(error)return;allSubs=data||[];writeCache(`tk_subs_${currentUser.id}`,allSubs);paintSubsUI();renderWalletHistory();}catch(_){}}); }
+    async function loadSubs(force=false){ if(!currentUser)return;const cached=!force&&readCache(`tk_subs_${currentUser.id}`);if(cached){allSubs=cached;paintSubsUI();renderWalletHistory();}return coalesce(`subs_${currentUser.id}`,async()=>{try{const{data,error}=await withRetry(()=>sb.from("submissions").select("*").order("created_at",{ascending:false}).limit(100),1);if(error)return;allSubs=data||[];writeCache(`tk_subs_${currentUser.id}`,allSubs);paintSubsUI();renderWalletHistory();}catch(_){}}); }
     function paintSubsUI(){ const pending=allSubs.filter(s=>s.status==="pending"),approved=allSubs.filter(s=>s.status==="approved"),rejected=allSubs.filter(s=>s.status==="rejected");const todayKey=new Date().toISOString().slice(0,10);const todayRows=approved.filter(s=>String(s.created_at||"").startsWith(todayKey));stToday.textContent=`$${todayRows.reduce((a,b)=>a+Number(b.reward||0),0).toFixed(4)}`;stTodayCount.textContent=`${todayRows.length} tasks`;stReview.textContent=`$${pending.reduce((a,b)=>a+Number(b.reward||0),0).toFixed(3)}`;stReviewCount.textContent=`${pending.length} tasks`;mtAll.textContent=allSubs.length;mtRev.textContent=pending.length;mtRej.textContent=rejected.length;mtPaid.textContent=approved.length;subsContainer.innerHTML=allSubs.map(s=>`<div class="task-item"><div><span class="badge ${esc(s.status)}">${esc(s.status)}</span><div>${esc(s.proof_text)}</div></div></div>`).join("");homeRecentTasks.innerHTML=allSubs.length?allSubs.slice(0,3).map(s=>`<div class="task-item"><div><strong>Task submission</strong><div class="muted">${esc(s.proof_text)}</div></div><span class="badge ${esc(s.status)}">${esc(s.status)}</span></div>`).join(""):`<p class="muted">No recent tasks yet.</p>`;renderEarningsGraph(); }
 
-    async function loadWalletData(force=false){ if(!currentUser)return;const cached=!force&&readCache(`tk_wallet_${currentUser.id}`);if(cached){walletAddrMap=cached.addrs||{};walletReqs=cached.reqs||[];paintWalletUI();}return coalesce(`wallet_${currentUser.id}`,async()=>{try{const[aRes,rRes]=await Promise.all([withRetry(()=>sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id),1),withRetry(()=>sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}),1)]);if(aRes.error||rRes.error)return;walletAddrMap={};(aRes.data||[]).forEach(r=>walletAddrMap[r.network]=r);walletReqs=rRes.data||[];writeCache(`tk_wallet_${currentUser.id}`,{addrs:walletAddrMap,reqs:walletReqs});paintWalletUI();}catch(_){}}); }
+    async function loadWalletData(force=false){ if(!currentUser)return;const cached=!force&&readCache(`tk_wallet_${currentUser.id}`);if(cached){walletAddrMap=cached.addrs||{};walletReqs=cached.reqs||[];paintWalletUI();}return coalesce(`wallet_${currentUser.id}`,async()=>{try{const[aRes,rRes]=await Promise.all([withRetry(()=>sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id),1),withRetry(()=>sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100),1)]);if(aRes.error||rRes.error)return;walletAddrMap={};(aRes.data||[]).forEach(r=>walletAddrMap[r.network]=r);walletReqs=rRes.data||[];writeCache(`tk_wallet_${currentUser.id}`,{addrs:walletAddrMap,reqs:walletReqs});paintWalletUI();}catch(_){}}); }
     function paintWalletUI(){ const pendingReqs=walletReqs.filter(r=>r.status==="pending"||r.status==="waiting");const paidReqs=walletReqs.filter(r=>r.status==="approved"||r.status==="paid");const inPayoutAmt=pendingReqs.reduce((a,b)=>a+Number(b.amount||0),0);const paidOutAmt=paidReqs.reduce((a,b)=>a+Number(b.amount||0),0);const earnedAmt=allSubs.filter(s=>s.status==="approved").reduce((a,b)=>a+Number(b.reward||0),0)+Number(currentProfile?.balance||0)+paidOutAmt;stPaidAmt.textContent=`$${paidOutAmt.toFixed(2)}`;stPaid.textContent=`${paidReqs.length} payouts`;wInPayout.textContent=`$${inPayoutAmt.toFixed(2)}`;wInPayoutSub.textContent=pendingReqs.length?`${pendingReqs.length} requests`:"no requests";wPaidOut.textContent=`$${paidOutAmt.toFixed(2)}`;wPaidOutSub.textContent=`${paidReqs.length} payouts`;wEarned.textContent=`$${earnedAmt.toFixed(2)}`;const meta=PAYOUT_META.find(m=>m.id===selectedNet)||PAYOUT_META[0];const addrRow=walletAddrMap[selectedNet];activeNetLabel.textContent=`${meta.title} · ${meta.shortNet}`;activeNetDot.textContent=meta.icon;activeNetDot.style.background=meta.color;activeAddrShort.textContent=addrRow?.address?shortAddr(addrRow.address):"Not set";walletAddrActionLbl.textContent=addrRow?.address?(addrRow.locked?"🔒 Locked":"Change >"):"Add >";renderWalletHistory(); }
     function isAddressLockedForNet(netId){ const row=walletAddrMap[netId];const hasPaidToNet=walletReqs.some(r=>r.network===netId&&(r.status==="paid"||r.status==="approved"));return Boolean(row?.address&&(row?.locked||hasPaidToNet)); }
     function handleWalletAddressAction(){ const netId=selectedNet;const locked=isAddressLockedForNet(netId);if(locked&&!addrUnlockConfirmed){if(!confirm("This payout address is linked and locked after payout. Unlock to change it?")){openPayoutGuideSheet();return;}addrUnlockConfirmed=true;}openAddrSheet(netId,locked); }
