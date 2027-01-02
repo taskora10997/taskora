@@ -81,9 +81,7 @@
       appearance: none; -webkit-appearance: none;
       width: auto; min-width: 114px; margin: 0;
       padding: 8px 30px 8px 12px; font-size: .82rem; font-weight: 700;
-      border-radius: 12px; background-color: var(--panel2);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 10px center; flex: 0 0 auto;
+      border-radius: 12px; background-color: var(--panel2); flex: 0 0 auto;
     }
     button { cursor: pointer; font-weight: 700; }
     button:disabled { opacity: .55; cursor: not-allowed; }
@@ -93,7 +91,7 @@
     button.danger { background: rgba(239,68,68,.18); color: #ef4444; border: 1px solid rgba(239,68,68,.4); }
     .seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
     .seg button { width: auto; margin: 0; padding: 6px 12px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font-size: .78rem; }
-    .seg button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
+    .seg button.active { background: var(--panel); color: var(--text); }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
@@ -140,6 +138,9 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: rgba(128,128,128,.08); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin: 12px 0; cursor: pointer;
     }
+    .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .more-tile { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; font-weight: 700; font-size: .84rem; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
     .ref-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 14px; }
     .ref-code-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
     .bottom-nav {
@@ -184,7 +185,6 @@
     </div>
 
     <div id="appShell" style="display:none;">
-      <!-- HOME -->
       <section id="tab-home" class="tab-pane">
         <div class="card hero-bal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -228,7 +228,6 @@
         </div>
       </section>
 
-      <!-- TASKS -->
       <section id="tab-tasks" class="tab-pane" style="display:none;">
         <div class="card">
           <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
@@ -258,7 +257,6 @@
         </div>
       </section>
 
-      <!-- MY TASKS -->
       <section id="tab-mytasks" class="tab-pane" style="display:none;">
         <div class="card">
           <strong>My tasks</strong>
@@ -271,7 +269,6 @@
         </div>
       </section>
 
-      <!-- WALLET -->
       <section id="tab-wallet" class="tab-pane" style="display:none;">
         <div class="card">
           <div class="muted">BALANCE</div>
@@ -295,10 +292,24 @@
         </div>
       </section>
 
-      <!-- MORE -->
       <section id="tab-more" class="tab-pane" style="display:none;">
         <div class="card">
-          <strong id="moreEmail">Account</strong>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <strong id="moreEmail">Account</strong>
+              <div class="muted">✓ Trusted</div>
+            </div>
+            <button class="ghost" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
+          </div>
+          <div class="more-grid">
+            <div class="more-tile" onclick="openSupportModal()">💬 Support</div>
+            <div class="more-tile" onclick="openReferralsModal()">👥 Referrals</div>
+            <div class="more-tile" onclick="openHowItWorks()">📖 Guides</div>
+          </div>
+          <div class="toggle-row" style="margin-top:10px;">
+            <span>Dark theme</span>
+            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="toggleTheme()">Toggle</button>
+          </div>
           <div class="ref-card" style="margin-top:12px;">
             <div class="muted">Referral Code</div>
             <div class="ref-code-box">
@@ -306,8 +317,6 @@
               <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="copyRef()">Copy</button>
             </div>
           </div>
-          <button class="ghost" style="margin-top:12px;" onclick="syncAll(true)">Sync Now</button>
-          <button class="danger" style="margin-top:10px;" onclick="signOut()">Sign Out</button>
         </div>
       </section>
     </div>
@@ -446,21 +455,16 @@
       const buckets = Array.from({ length: days }, (_, i) => {
         const start = now - (days - 1 - i) * dayMs;
         const end = start + dayMs;
-        const sum = subs.filter(s => {
+        return subs.filter(s => {
           const ts = new Date(s.created_at || 0).getTime();
           return ts >= start && ts < end && s.status !== "rejected";
         }).reduce((a, b) => a + Number(b.reward || 0), 0);
-        return sum;
       });
       const total = buckets.reduce((a, b) => a + b, 0);
       chartSum.textContent = `+$${total.toFixed(2)}`;
       chartSub.textContent = `${subs.length} tasks`;
       const max = Math.max(...buckets, 0.01);
-      const pts = buckets.map((v, i) => {
-        const x = (i / Math.max(1, days - 1)) * 310 + 5;
-        const y = 98 - (v / max) * 78;
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      }).join(" ");
+      const pts = buckets.map((v, i) => `${((i / Math.max(1, days - 1)) * 310 + 5).toFixed(1)},${(98 - (v / max) * 78).toFixed(1)}`).join(" ");
       earnChart.innerHTML = `
         <polyline fill="none" stroke="#f97316" stroke-width="3" points="${pts}" />
         <circle cx="315" cy="${(98 - (buckets[buckets.length-1]/max)*78).toFixed(1)}" r="5" fill="#fff" stroke="#f97316" stroke-width="3" />
@@ -476,12 +480,9 @@
       wdRemain.textContent = bal >= 0.1 ? "Ready to withdraw" : `$${(0.1 - bal).toFixed(2)} to go`;
 
       const todayKey = new Date().toDateString();
-      const todaySum = subs.filter(s => new Date(s.created_at || 0).toDateString() === todayKey).reduce((a,b) => a + Number(b.reward||0), 0);
-      const reviewSum = subs.filter(s => s.status === "review" || s.status === "pending").reduce((a,b) => a + Number(b.reward||0), 0);
-      const paidSum = subs.filter(s => s.status === "paid" || s.status === "approved").reduce((a,b) => a + Number(b.reward||0), 0);
-      statToday.textContent = `$${todaySum.toFixed(2)}`;
-      statReview.textContent = `$${reviewSum.toFixed(4)}`;
-      statPaid.textContent = `$${paidSum.toFixed(2)}`;
+      statToday.textContent = `$${subs.filter(s => new Date(s.created_at||0).toDateString()===todayKey).reduce((a,b)=>a+Number(b.reward||0),0).toFixed(2)}`;
+      statReview.textContent = `$${subs.filter(s => s.status==="review"||s.status==="pending").reduce((a,b)=>a+Number(b.reward||0),0).toFixed(4)}`;
+      statPaid.textContent = `$${subs.filter(s => s.status==="paid"||s.status==="approved").reduce((a,b)=>a+Number(b.reward||0),0).toFixed(2)}`;
       renderChart();
 
       const linkedCnt = Object.keys(linked).length;
@@ -657,6 +658,26 @@
     }
     function openHowItWorks(){
       sheetBody.innerHTML = `<strong>How it works</strong><div class="muted" style="margin-top:8px;">1. Link Instagram or another network.<br>2. Open task link & wait 5 seconds.<br>3. Submit for review (IG: 50 tasks / 30m).</div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Got it</button>`;
+      sheetBackdrop.classList.add("open");
+    }
+    function openSupportModal(){
+      sheetBody.innerHTML = `<strong>Support Desk</strong><label>Subject</label><input id="supSub" placeholder="Task or payout help" /><label>Message</label><textarea id="supMsg" rows="3"></textarea><button class="primary" style="margin-top:12px;" onclick="sendTicket()">Send Ticket</button><div class="msg" id="supStatus"></div>`;
+      sheetBackdrop.classList.add("open");
+    }
+    async function sendTicket(){
+      if (!user) return;
+      const subject = (document.getElementById("supSub")?.value || "Support").trim();
+      const text = (document.getElementById("supMsg")?.value || "").trim();
+      if (!text) return;
+      const { error } = await sb.from("support_tickets").insert({
+        id: `t_${Date.now()}`, user_id: user.id, email: user.email || "", subject,
+        status: "pending", from_team: false, messages: [{ sender: "user", text, at: new Date().toISOString() }]
+      });
+      const el = document.getElementById("supStatus");
+      if (el) { el.className = error ? "msg err" : "msg ok"; el.textContent = error ? error.message : "Ticket sent."; }
+    }
+    function openReferralsModal(){
+      sheetBody.innerHTML = `<strong>Referrals</strong><div class="muted" style="margin-top:8px;">Share your code: <strong>${esc(refCodeText.textContent)}</strong></div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Close</button>`;
       sheetBackdrop.classList.add("open");
     }
     function closeSheet(){ clearInterval(timerId); sheetBackdrop.classList.remove("open"); activeTask = null; }
