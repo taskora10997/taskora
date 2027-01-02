@@ -50,17 +50,9 @@
       border: 1px solid rgba(249,115,22,.34);
     }
     .bal-num { font-size: 2.5rem; font-weight: 800; margin: 6px 0 10px; letter-spacing: -.6px; }
-    .streak-pill {
-      display: inline-flex; align-items: center; gap: 5px; font-size: .76rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; background: rgba(249,115,22,.18); color: #ea580c; border: 1px solid rgba(249,115,22,.35);
-    }
-    body:not(.light-theme) .streak-pill { color: #fdba74; }
-    .prog-track { height: 6px; border-radius: 999px; background: rgba(128,128,128,.22); overflow: hidden; margin: 10px 0 8px; }
-    .prog-fill { height: 100%; background: linear-gradient(90deg, #f97316, #fb7185); width: 0%; transition: width .35s ease; }
     .row { display: flex; gap: 10px; }
     .row > * { flex: 1; min-width: 0; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
     .net-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .net-tile {
       background: var(--panel2); border: 1px solid var(--border); border-radius: 16px;
@@ -68,11 +60,6 @@
       display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 112px;
     }
     .net-tile.linked { border-color: rgba(34,197,94,.48); }
-    .net-tile.locked { border-color: rgba(239,68,68,.45); }
-    .net-tile .lock-ic {
-      position: absolute; right: 14px; top: 38px; width: 20px; height: 20px; border-radius: 999px;
-      background: var(--panel); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: .68rem;
-    }
     .net-tile strong { display: block; font-size: .86rem; margin-top: 8px; }
     .net-tile span.sub-lbl { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; }
     .mini { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; min-width: 0; }
@@ -83,200 +70,117 @@
       width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border);
       background: var(--panel2); color: var(--text); font-size: .95rem; margin-top: 6px; outline: none;
     }
-    select.period-select {
-      appearance: none; -webkit-appearance: none;
-      width: auto; min-width: 114px; margin: 0;
-      padding: 8px 30px 8px 12px; font-size: .82rem; font-weight: 700;
-      border-radius: 12px; background-color: var(--panel2);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat; background-position: right 10px center; flex: 0 0 auto;
-    }
-    .pass-wrap { position: relative; display: flex; align-items: center; }
-    .pass-wrap input { padding-right: 60px; }
-    .pass-toggle {
-      position: absolute; right: 8px; top: 50%; transform: translateY(-42%);
-      width: auto; margin: 0; padding: 6px 10px; font-size: .75rem; border-radius: 8px;
-      background: rgba(128,128,128,.16); border: 1px solid var(--border); color: var(--text);
-    }
     button { cursor: pointer; font-weight: 700; }
     button:disabled { opacity: .55; cursor: not-allowed; }
     button.primary { background: linear-gradient(90deg, var(--accent-dark), var(--accent)); color: #fff; border: 0; }
     button.light { background: var(--light-btn-bg); color: var(--light-btn-fg); border: 0; }
     button.ghost { background: var(--panel2); color: var(--text); }
-    button.danger { background: rgba(239,68,68,.18); color: #ef4444; border: 1px solid rgba(239,68,68,.4); }
-    button.warn-btn { background: rgba(250,204,21,.16); color: #d97706; border: 1px solid rgba(250,204,21,.45); }
-    .seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
-    .seg button { width: auto; margin: 0; padding: 6px 12px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font-size: .78rem; }
-    .seg button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
-    .chip { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem; }
-    .chip.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
-    .task-item, .list-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; min-width: 0;
+    .chip {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 14px;
+      padding: 8px 13px; cursor: pointer; font-weight: 700; font-size: .84rem;
     }
+    .chip.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
+    .chip .cnt {
+      padding: 1px 7px; border-radius: 999px; font-size: .74rem;
+      background: rgba(249,115,22,.18); color: #fdba74;
+    }
+    .chip.active .cnt { background: rgba(0,0,0,.18); color: var(--light-btn-fg); }
+
+    /* Task hub styles (PR.social-inspired) */
+    .hub-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .filter-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .filter-row select { margin-top: 0; padding: 10px 12px; font-size: .88rem; }
+    .task-card {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 13px 14px; margin-top: 10px; cursor: pointer; transition: border-color .15s ease, transform .12s ease;
+    }
+    .task-card:hover { border-color: rgba(249,115,22,.5); transform: translateY(-1px); }
+    .task-card-left { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1; }
+    .task-meta { min-width: 0; }
+    .task-title { font-weight: 800; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-sub { font-size: .78rem; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .task-reward { text-align: right; flex: 0 0 auto; }
+    .task-reward strong { display: block; font-size: 1rem; color: var(--text); }
+    .task-reward span { font-size: .72rem; color: #fdba74; font-weight: 700; }
+
+    .empty-state {
+      text-align: center; padding: 26px 16px; border-radius: 18px;
+      background: var(--panel2); border: 1px solid var(--border); margin-top: 10px;
+    }
+    .empty-icon {
+      width: 52px; height: 52px; margin: 0 auto 12px; border-radius: 14px;
+      background: rgba(14,165,233,.18); border: 1px solid rgba(56,189,248,.4);
+      display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+    }
+    .alt-net-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 14px; }
+    .alt-net-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; text-align: center; cursor: pointer;
+    }
+    .limit-banner {
+      background: rgba(239,68,68,.14); border: 1px solid rgba(239,68,68,.4);
+      color: #fca5a5; border-radius: 14px; padding: 11px 13px; margin-top: 10px; font-size: .84rem; font-weight: 700;
+    }
+    .skeleton {
+      height: 68px; border-radius: 16px; margin-top: 10px;
+      background: linear-gradient(90deg, var(--panel2) 25%, rgba(255,255,255,.06) 50%, var(--panel2) 75%);
+      background-size: 200% 100%; animation: shimmer 1.2s infinite;
+    }
+    @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(128,128,128,.16); }
+    .badge.pending, .badge.waiting { background: rgba(250,204,21,.22); color: #fde047; }
+    .badge.approved, .badge.paid, .badge.answered { background: rgba(34,197,94,.2); color: #86efac; }
+    .badge.rejected, .badge.cancelled, .badge.closed { background: rgba(239,68,68,.2); color: #fca5a5; }
     .muted { color: var(--muted); font-size: .84rem; }
     .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); line-height: 1.4; }
-    .msg.ok { color: #16a34a; }
-    .msg.err { color: #dc2626; }
-    .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(128,128,128,.16); }
-    .badge.pending, .badge.waiting { background: rgba(250,204,21,.22); color: #b45309; }
-    .badge.approved, .badge.paid, .badge.answered { background: rgba(34,197,94,.2); color: #15803d; }
-    .badge.rejected, .badge.cancelled, .badge.closed { background: rgba(239,68,68,.2); color: #dc2626; }
-    body:not(.light-theme) .badge.pending, body:not(.light-theme) .badge.waiting { color: #fde047; }
-    body:not(.light-theme) .badge.approved, body:not(.light-theme) .badge.paid, body:not(.light-theme) .badge.answered { color: #86efac; }
-    body:not(.light-theme) .badge.rejected, body:not(.light-theme) .badge.cancelled, body:not(.light-theme) .badge.closed { color: #fca5a5; }
+    .msg.ok { color: #22c55e; }
+    .msg.err { color: #ef4444; }
+
     .sheet-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,.74); display: none;
-      align-items: flex-end; justify-content: center; z-index: 50; padding: 10px;
+      position: fixed; inset: 0; background: rgba(0,0,0,.76); display: none;
+      align-items: flex-end; justify-content: center; z-index: 60; padding: 10px;
     }
     .sheet-backdrop.open { display: flex; }
     .sheet {
       width: 100%; max-width: 540px; max-height: 92vh; overflow-y: auto;
-      background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 16px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 18px;
     }
     .net-icon {
-      width: 44px; height: 44px; border-radius: 13px;
-      display: flex; align-items: center; justify-content: center;
-      flex: 0 0 auto; color: #fff; overflow: hidden;
-      border: 1px solid rgba(255,255,255,.14); font-weight: 900;
+      width: 44px; height: 44px; border-radius: 13px; display: flex; align-items: center; justify-content: center;
+      flex: 0 0 auto; color: #fff; font-weight: 900; border: 1px solid rgba(255,255,255,.14);
     }
-    .net-icon svg { width: 24px; height: 24px; display: block; flex-shrink: 0; }
-    .bg-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
-    .bg-tt { background: #0b0b0f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
-    .bg-x  { background: #09090b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
+    .bg-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .bg-tt { background: #0b0b0f; }
+    .bg-x  { background: #09090b; }
     .bg-yt { background: #FF0000; }
     .bg-tg { background: linear-gradient(180deg, #37AEE2 0%, #1E96C8 100%); }
     .bg-fb { background: #1877F2; }
-    .code-box {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: var(--bg); border: 1px dashed rgba(249,115,22,.6); border-radius: 12px;
-      padding: 11px 12px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: .95rem;
+    .stat-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 13px; padding: 10px; text-align: center; }
+    .stat-box span { display: block; font-size: .68rem; color: var(--muted); text-transform: uppercase; }
+    .stat-box strong { display: block; font-size: .95rem; margin-top: 3px; }
+    .step-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-top: 10px; }
+    .step-box.active-step { border-color: var(--accent); background: rgba(249,115,22,.1); }
+    .link-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 10px 12px; margin-top: 8px; font-size: .84rem;
     }
-    .step-note {
-      background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 10px 12px; margin-top: 10px; font-size: .82rem; color: var(--muted);
+
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; background: var(--nav-bg);
+      border-top: 1px solid var(--border); backdrop-filter: blur(12px); z-index: 40;
     }
-    .check-row {
-      display: flex; align-items: flex-start; gap: 10px; margin-top: 10px;
-      background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem;
+    .bottom-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+    .nav-btn {
+      background: transparent; border: 0; border-radius: 0; margin: 0; padding: 10px 4px;
+      color: var(--muted); font-size: .74rem; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
-    .check-row input { width: auto; margin: 2px 0 0; }
-    .verify-box { margin-top: 10px; padding: 14px; border-radius: 14px; background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.35); font-size: .86rem; }
-    .warn-box { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); font-size: .84rem; }
-    .linked-card { text-align: center; padding: 18px 14px; border-radius: 16px; background: var(--panel2); border: 1px solid rgba(34,197,94,.4); }
-    .ok-check { width: 44px; height: 44px; border-radius: 999px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: rgba(34,197,94,.18); color: #22c55e; font-size: 1.35rem; font-weight: 900; }
-    .chart-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
-    .chart-svg { width: 100%; height: 132px; display: block; }
-
-    .live-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-top: 12px; }
-    .live-tabs button { margin: 0; padding: 9px 6px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
-    .live-tabs button.active { background: var(--light-btn-bg); color: var(--light-btn-fg); }
-    .bar-chart { display: flex; align-items: flex-end; gap: 5px; height: 118px; padding: 14px 4px 6px; border-bottom: 1px solid var(--border); }
-    .bar-col { flex: 1; background: linear-gradient(180deg, #fb923c 0%, #9a3412 100%); border-radius: 4px 4px 0 0; min-height: 4px; cursor: pointer; transition: opacity .15s ease; }
-    .bar-col:hover { opacity: .85; }
-    .bar-col.peak { background: linear-gradient(180deg, #fdba74 0%, #ea580c 100%); }
-
-    .sup-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 4px; margin-top: 12px; }
-    .sup-tabs button { margin: 0; padding: 9px 8px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
-    .sup-tabs button.active { background: var(--panel); color: var(--text); }
-    .ticket-card { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; margin-top: 10px; cursor: pointer; }
-    .chat-bubble { border-radius: 16px; padding: 12px 14px; margin-top: 10px; border: 1px solid var(--border); }
-    .chat-bubble.user { background: rgba(249,115,22,.14); border-color: rgba(249,115,22,.35); margin-left: 18px; }
-    .chat-bubble.staff { background: var(--panel2); margin-right: 18px; }
-    .chat-img { max-width: 100%; border-radius: 12px; margin-top: 8px; display: block; border: 1px solid var(--border); }
-    .chat-bar { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
-    .chat-bar input { margin: 0; flex: 1; }
-    .chat-bar button { width: auto; margin: 0; padding: 11px 14px; }
-
-    .addr-bar {
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      background: rgba(128,128,128,.08); border: 1px solid var(--border);
-      border-radius: 16px; padding: 12px 14px; margin: 12px 0; cursor: pointer; min-width: 0;
-    }
-    .addr-bar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-    .addr-bar-meta { min-width: 0; flex: 1; }
-    .addr-bar-sub { font-size: .74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .addr-bar-val { font-weight: 800; font-size: .92rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .addr-bar-action { white-space: nowrap; flex: 0 0 auto; font-size: .86rem; }
-    .wallet-stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .wallet-stat { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 15px; padding: 12px 10px; text-align: left; min-width: 0; }
-    .wallet-stat .lbl { font-size: .78rem; color: var(--muted); display: block; }
-    .wallet-stat .val { font-size: 1.15rem; font-weight: 800; display: block; margin-top: 3px; }
-    .wallet-stat .sub { font-size: .73rem; color: var(--muted); display: block; margin-top: 2px; }
-    .hist-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 4px; margin-top: 12px; }
-    .hist-tabs button { margin: 0; padding: 9px 6px; border-radius: 12px; border: 0; background: transparent; color: var(--muted); font-size: .84rem; }
-    .hist-tabs button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,.18); }
-    .pill-counts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-    .pill-count { padding: 7px 12px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); font-size: .8rem; font-weight: 700; }
-    .pill-count.ok { color: #22c55e; }
-    .pill-count.bad { color: #ef4444; }
-    .pill-count.warn { color: #f59e0b; }
-    .hist-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-top: 10px; min-width: 0; }
-    .hist-date-box { width: 44px; height: 44px; border-radius: 13px; background: rgba(249,115,22,.14); border: 1px solid rgba(249,115,22,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 0 0 auto; line-height: 1.05; }
-    .hist-date-box strong { font-size: .95rem; color: var(--accent); }
-    .hist-date-box span { font-size: .64rem; color: var(--muted); text-transform: uppercase; }
-    .method-card { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 14px; border-radius: 16px; background: var(--panel2); border: 1px solid var(--border); margin-top: 9px; cursor: pointer; }
-    .method-card.selected { border-color: var(--accent); background: rgba(249,115,22,.09); }
-    .radio-circle { width: 24px; height: 24px; border-radius: 999px; border: 2px solid var(--muted); display: flex; align-items: center; justify-content: center; flex: 0 0 auto; font-size: .8rem; }
-    .method-card.selected .radio-circle { border-color: var(--accent); background: var(--accent); color: #fff; }
-    .addr-input-wrap { position: relative; display: flex; align-items: center; margin-top: 6px; }
-    .addr-input-wrap input { margin-top: 0; padding-right: 76px; }
-    .paste-btn { position: absolute; right: 7px; width: auto; margin: 0; padding: 7px 12px; border-radius: 10px; font-size: .8rem; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
-    .add-addr-dashed { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 13px 14px; border-radius: 15px; border: 1px dashed var(--border); background: var(--panel2); margin-top: 8px; cursor: pointer; font-weight: 700; }
-    .wd-amt-box { position: relative; display: flex; align-items: center; margin-top: 6px; }
-    .wd-amt-prefix { position: absolute; left: 14px; font-size: 1.25rem; font-weight: 800; color: var(--muted); pointer-events: none; }
-    .wd-amt-box input { margin-top: 0; padding: 14px 72px 14px 34px; font-size: 1.35rem; font-weight: 800; }
-    .wd-all-btn { position: absolute; right: 8px; width: auto; margin: 0; padding: 7px 14px; border-radius: 10px; font-size: .82rem; font-weight: 800; background: var(--panel); border: 1px solid var(--border); color: var(--text); }
-    .wd-summary-box { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 4px 14px; margin-top: 12px; }
-    .wd-summary-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .92rem; }
-    .wd-summary-row:last-child { border-bottom: 0; }
-    .wd-summary-row span { color: var(--muted); flex: 0 0 auto; }
-    .wd-summary-row strong { text-align: right; word-break: break-all; }
-    .wd-success-icon { width: 64px; height: 64px; border-radius: 18px; margin: 14px auto 12px; background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.9rem; font-weight: 900; box-shadow: 0 8px 24px rgba(22,163,74,.32); }
-    .wd-bullet { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--muted); margin-top: 10px; line-height: 1.4; }
-    .wd-bullet strong { color: var(--text); }
-
-    .ref-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 14px; }
-    .ref-code-box { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 14px; background: var(--panel2); border: 1px dashed rgba(249,115,22,.55); }
-    .ref-link-text { flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; scrollbar-width: none; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .84rem; user-select: all; }
-    .ref-link-text::-webkit-scrollbar { display: none; }
-    .ref-copy-btn { flex: 0 0 auto; width: auto; margin: 0; padding: 8px 14px; border-radius: 11px; font-size: .82rem; white-space: nowrap; }
-    .more-profile-card { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 16px; margin-bottom: 14px; }
-    .more-top-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
-    .more-user-meta { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .avatar-circle { width: 48px; height: 48px; border-radius: 999px; flex: 0 0 auto; background: linear-gradient(135deg, #38bdf8 0%, #34d399 65%, #a7f3d0 100%); display: flex; align-items: center; justify-content: center; color: #06281e; font-weight: 900; font-size: 1.1rem; }
-    .more-top-btns { display: flex; align-items: center; gap: 8px; }
-    .pill-btn { width: auto; margin: 0; padding: 9px 14px; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); color: var(--text); font-size: .86rem; font-weight: 700; }
-    .close-sq-btn { width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 12px; background: var(--panel2); border: 1px solid var(--border); color: var(--text); font-size: 1rem; }
-    .more-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .more-tile { background: var(--panel2); border: 1px solid var(--border); border-radius: 16px; padding: 16px 8px; text-align: center; cursor: pointer; color: var(--text); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 92px; }
-    .more-tile span { font-size: .86rem; font-weight: 700; line-height: 1.25; }
-    .more-list-card { background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 6px 14px; margin-bottom: 14px; }
-    .setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 15px 4px; border-bottom: 1px solid var(--border); cursor: pointer; }
-    .setting-row:last-child { border-bottom: 0; }
-    .setting-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-    .setting-ic { width: 24px; text-align: center; font-size: 1.05rem; flex: 0 0 auto; }
-    .switch-ui { width: 52px; height: 30px; border-radius: 999px; background: #9ca3af; position: relative; transition: background .2s ease; flex: 0 0 auto; border: 0; padding: 0; margin: 0; }
-    .switch-ui.on { background: var(--accent); }
-    .switch-ui::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 999px; background: #fff; transition: transform .2s ease; }
-    .switch-ui.on::after { transform: translateX(22px); }
-    .mode-seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 3px; }
-    .mode-seg button { width: auto; margin: 0; padding: 8px 16px; border-radius: 11px; border: 0; background: transparent; color: var(--muted); font-size: .86rem; font-weight: 700; }
-    .mode-seg button.active { background: var(--panel); color: var(--text); }
-    .tg-badge { width: 28px; height: 28px; border-radius: 999px; background: #229ED9; color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: .82rem; font-weight: 900; }
-    .lang-option { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--border); margin-top: 8px; cursor: pointer; font-weight: 700; }
-    .lang-option.active { border-color: var(--accent); background: rgba(249,115,22,.12); }
-
-    nav.bottom {
-      position: fixed; bottom: 0; left: 0; right: 0; background: var(--nav-bg);
-      backdrop-filter: blur(12px); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px; z-index: 20;
-    }
-    nav.bottom button { margin: 0; background: transparent; border: 0; color: var(--muted); font-size: .72rem; padding: 6px 2px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    nav.bottom button.active { color: var(--accent); font-weight: 800; }
-    .link { color: var(--accent); text-decoration: none; font-weight: 600; cursor: pointer; }
+    .nav-btn.active { color: var(--accent); }
   </style>
 </head>
 <body>
@@ -284,1056 +188,752 @@
     <div class="topbar">
       <div class="brand-pill">
         <span class="brand-badge">TK</span>
-        <span class="brand-word"><span class="w-white">Task</span><span class="w-orange">ora</span></span>
+        <span class="brand-word"><span class="w-white">TASK</span><span class="w-orange">ORA</span></span>
       </div>
-      <div class="top-actions" id="topActions" style="display:none;">
-        <button type="button" class="icon-btn" onclick="openLivePayoutsSheet()" title="Live Payouts">📊</button>
-        <button type="button" class="icon-btn" onclick="openNewsSheet()" title="Guide">?</button>
-        <button type="button" class="icon-btn" onclick="openSupportSheet()" title="Support">💬</button>
-      </div>
-    </div>
-
-    <!-- AUTH -->
-    <div id="authView">
-      <div class="card hero-bal">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong data-i18n="live_stats">Live platform stats</strong>
-          <span class="streak-pill">AI Guard Active</span>
-        </div>
-        <div class="grid3">
-          <div class="mini"><strong id="liveAccounts">0</strong><span data-i18n="accounts">Accounts</span></div>
-          <div class="mini"><strong id="liveWorkers">0</strong><span data-i18n="working">Working</span></div>
-          <div class="mini"><strong id="liveTasksDone">0</strong><span data-i18n="tasks_done">Tasks done</span></div>
-        </div>
-      </div>
-      <div class="card">
-        <div id="loginBox">
-          <h2 style="margin:0 0 6px;" data-i18n="sign_in">Sign in</h2>
-          <label data-i18n="email">Email</label>
-          <input id="loginEmail" type="email" autocomplete="email" placeholder="name@example.com" />
-          <label data-i18n="password">Password</label>
-          <div class="pass-wrap">
-            <input id="loginPass" type="password" autocomplete="current-password" placeholder="••••••••" />
-            <button type="button" class="pass-toggle" onclick="togglePass('loginPass', this)">Show</button>
-          </div>
-          <button type="button" class="primary" id="btnSignIn" style="margin-top:14px;" onclick="signIn()" data-i18n="sign_in">Sign in</button>
-          <p class="muted" style="text-align:center;margin-top:12px;">
-            <span data-i18n="no_account">No account yet?</span> <a href="#" class="link" onclick="toggleAuth(true);return false;" data-i18n="create_account">Create new account</a>
-          </p>
-        </div>
-        <div id="registerBox" style="display:none;">
-          <h2 style="margin:0 0 6px;" data-i18n="create_account">Create new account</h2>
-          <label data-i18n="username">Username</label><input id="regUsername" type="text" placeholder="your_username" />
-          <label data-i18n="email">Email</label><input id="regEmail" type="email" autocomplete="email" placeholder="name@example.com" />
-          <label data-i18n="password_min">Password (at least 6 characters)</label>
-          <div class="pass-wrap">
-            <input id="regPass" type="password" autocomplete="new-password" placeholder="••••••••" />
-            <button type="button" class="pass-toggle" onclick="togglePass('regPass', this)">Show</button>
-          </div>
-          <label data-i18n="invite_opt">Invitation code (optional)</label><input id="regInvite" type="text" placeholder="Invite code" />
-          <button type="button" class="primary" id="btnSignUp" style="margin-top:14px;" onclick="signUp()" data-i18n="create_account">Create new account</button>
-          <p class="muted" style="text-align:center;margin-top:12px;">
-            <span data-i18n="have_account">Already have an account?</span> <a href="#" class="link" onclick="toggleAuth(false);return false;" data-i18n="sign_in">Sign in</a>
-          </p>
-        </div>
-        <div class="msg" id="authMsg"></div>
+      <div class="top-actions">
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Theme">☀️</button>
+        <button class="icon-btn" onclick="forceRefreshAll()" title="Refresh">↻</button>
       </div>
     </div>
 
-    <!-- APP -->
-    <div id="appView" style="display:none;">
-      <section id="tab-home">
-        <div class="news-bar" id="newsBar">
-          <span class="news-tag" data-i18n="news">News</span>
-          <span id="newsTickerText" style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">1st unlink FREE · 2nd unlink $1.00</span>
-          <span class="muted" id="newsTickerDate">Today</span>
-          <span class="link" onclick="openNewsSheet()" data-i18n="read">Read &gt;</span>
-          <span class="muted" style="cursor:pointer;" onclick="dismissNewsBar()">✕</span>
-        </div>
+    <div class="news-bar">
+      <span class="news-tag">LIVE</span>
+      <span id="liveTicker">Instagram: 50 tasks / 30m limit • Auto-review enabled</span>
+    </div>
 
+    <!-- AUTH CARD -->
+    <div class="card" id="authCard">
+      <h2 style="margin:0 0 6px;">Sign in to Taskora</h2>
+      <div class="muted">Use your Supabase account to access tasks & wallet.</div>
+      <label>Email</label>
+      <input id="authEmail" type="email" placeholder="you@example.com" />
+      <label>Password</label>
+      <input id="authPass" type="password" placeholder="Password" />
+      <div class="row" style="margin-top:12px;">
+        <button class="primary" onclick="signIn()">Sign In</button>
+        <button class="ghost" onclick="signUp()">Sign Up</button>
+      </div>
+      <div class="msg" id="authMsg"></div>
+    </div>
+
+    <!-- APP SHELL -->
+    <div id="appShell" style="display:none;">
+      <!-- HOME -->
+      <section id="tab-home" class="tab-pane">
         <div class="card hero-bal">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="muted" style="letter-spacing:.6px;" data-i18n="balance">BALANCE</span>
-            <span class="streak-pill" id="streakPill">🔥 Active</span>
-          </div>
-          <div class="bal-num" id="balHome">$0.0000</div>
-
-          <div id="homeGoalWrap">
-            <div class="prog-track"><div class="prog-fill" id="homeGoalBar"></div></div>
-            <div style="display:flex;justify-content:space-between;font-size:.82rem;" class="muted">
-              <span><span data-i18n="withdraw_from">You can withdraw from</span> <strong style="color:var(--text);">$0.10</strong></span>
-              <span id="homeGoalRemain">$0.10 to go</span>
-            </div>
-          </div>
-
-          <div id="homeReadyWrap" style="display:none;font-size:.9rem;" class="muted">
-            You can withdraw now. Minimum <strong style="color:var(--text);">$0.10</strong>.
-          </div>
-
-          <div class="row" style="margin-top:12px;" id="homeBtnsLocked">
-            <button type="button" class="light" onclick="switchTab('tasks')" data-i18n="find_tasks">Find tasks →</button>
-            <button type="button" class="ghost" onclick="openNewsSheet()" data-i18n="how_it_works">How it works</button>
-          </div>
-          <div class="row" style="margin-top:12px;display:none;" id="homeBtnsReady">
-            <button type="button" class="light" onclick="openWithdrawFlow()" data-i18n="withdraw">Withdraw</button>
-            <button type="button" class="ghost" onclick="switchTab('tasks')" data-i18n="find_tasks">Find tasks →</button>
-          </div>
-
-          <div class="grid3">
-            <div class="mini"><span class="muted" data-i18n="today">Today</span><strong id="stToday">$0.00</strong><span id="stTodayCount">0 tasks</span></div>
-            <div class="mini"><span class="muted" data-i18n="on_review">On review</span><strong id="stReview">$0.00</strong><span id="stReviewCount">0 tasks</span></div>
-            <div class="mini"><span class="muted" data-i18n="paid_out">Paid out</span><strong id="stPaidAmt">$0.00</strong><span id="stPaid">0 payouts</span></div>
-          </div>
-
-          <div class="chart-box">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-              <div>
-                <div class="muted" style="font-size:.72rem;letter-spacing:.5px;" id="chartTitle">LAST 7 DAYS</div>
-                <div style="font-size:.9rem;"><strong id="chartSum">+$0.00</strong> <span class="muted" id="chartCount">0 tasks</span></div>
-              </div>
-              <div class="seg">
-                <button type="button" class="active" id="chip7d" onclick="setChartRange('7d')">7d</button>
-                <button type="button" id="chip30d" onclick="setChartRange('30d')">30d</button>
-              </div>
-            </div>
-            <svg class="chart-svg" id="earningsChart" viewBox="0 0 360 132"></svg>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span class="net-icon" style="background:#0ea5e9;width:38px;height:38px;">✓</span>
-              <div>
-                <h3 style="margin:0;" data-i18n="available_now">Available now</h3>
-                <div class="muted" id="availSubtitle">0 tasks open to you</div>
-              </div>
-            </div>
-            <span class="link" onclick="openTasksForPlatform('all')" data-i18n="all_tasks">All tasks &gt;</span>
-          </div>
-          <div class="net-grid" id="homeNetGrid"></div>
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">
-            <span class="muted" style="font-size:.78rem;">1st unlink FREE · 2nd unlink $1.00 · 7d lock</span>
-            <span class="link" style="white-space:nowrap;" onclick="openAccountsPickerSheet()" data-i18n="link_account">Link account</span>
-          </div>
-        </div>
-
-        <div class="card" style="cursor:pointer;" onclick="openPremiumTasks()">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div style="display:flex;align-items:center;gap:10px;">
-              <span class="net-icon" style="background:#7c3aed;width:38px;height:38px;">★</span>
-              <div><h3 style="margin:0;" data-i18n="premium_tasks">Premium tasks</h3><div class="muted" id="homePremiumSub">Open high-reward tasks</div></div>
-            </div>
-            <span class="muted">&gt;</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;">
-            <span class="net-icon" style="background:#f97316;width:38px;height:38px;">📢</span>
-            <div><h3 style="margin:0;" data-i18n="news">News</h3><div class="muted">From the Taskora team</div></div>
-          </div>
-          <div id="homeNewsList"></div>
-          <button type="button" class="ghost" style="margin-top:10px;" onclick="openNewsSheet()" data-i18n="all_posts">All posts</button>
-        </div>
-
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><h3 style="margin:0;" data-i18n="recent_tasks">Recent tasks</h3><div class="muted">Paid after review</div></div>
-            <span class="link" onclick="switchTab('mytasks')" data-i18n="my_tasks">My tasks &gt;</span>
-          </div>
-          <div id="homeRecentTasks" style="margin-top:8px;"><p class="muted">No recent tasks yet.</p></div>
-        </div>
-      </section>
-
-      <section id="tab-tasks" style="display:none;">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <div><h3 style="margin:0;" id="tasksHeading">Tasks</h3><div class="muted" id="taskFilterHint">Showing all open tasks</div></div>
-            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadOrders(true)" data-i18n="refresh">Refresh</button>
-          </div>
-          <div class="chips" id="taskPlatformChips" style="margin-top:10px;"></div>
-          <div id="ordersContainer"></div>
-        </div>
-      </section>
-
-      <section id="tab-mytasks" style="display:none;">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <h3 style="margin:0;" data-i18n="my_tasks">My tasks</h3>
-            <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="loadSubs(true)" data-i18n="refresh">Refresh</button>
-          </div>
-          <div class="grid4">
-            <div class="mini"><strong id="mtAll">0</strong><span>Total</span></div>
-            <div class="mini"><strong id="mtRev">0</strong><span>Review</span></div>
-            <div class="mini"><strong id="mtRej">0</strong><span>Rejected</span></div>
-            <div class="mini"><strong id="mtPaid">0</strong><span>Approved</span></div>
-          </div>
-          <div id="subsContainer"></div>
-        </div>
-      </section>
-
-      <section id="tab-wallet" style="display:none;">
-        <div class="card hero-bal">
-          <span class="muted" style="letter-spacing:.6px;" data-i18n="balance">BALANCE</span>
-          <div class="bal-num" id="balWallet">$0.0000</div>
-          <div class="prog-track"><div class="prog-fill" id="goalBar"></div></div>
-          <div style="display:flex;justify-content:space-between;font-size:.82rem;" class="muted">
-            <span id="walletGoalText">$0.00 of $0.10</span>
-            <span id="walletGoalRemain">$0.10 to go</span>
-          </div>
-
-          <div class="addr-bar" onclick="handleWalletAddressAction()">
-            <div class="addr-bar-left">
-              <span class="net-icon" id="activeNetDot" style="background:#16a34a;width:38px;height:38px;">₮</span>
-              <div class="addr-bar-meta">
-                <div class="addr-bar-sub">Payout address · <span id="activeNetLabel">USDT · BEP20</span></div>
-                <div class="addr-bar-val" id="activeAddrShort">Not set</div>
-              </div>
-            </div>
-            <span class="link addr-bar-action" id="walletAddrActionLbl">Add &gt;</span>
-          </div>
-
+          <div class="muted">Available Balance</div>
+          <div class="bal-num" id="homeBal">$0.0000</div>
           <div class="row">
-            <button type="button" class="light" onclick="switchTab('tasks')" data-i18n="find_tasks">Find tasks →</button>
-            <button type="button" class="ghost" onclick="openWithdrawSheet()" data-i18n="withdraw">Withdraw</button>
+            <button class="primary" onclick="switchTab('tasks')">Start Tasks</button>
+            <button class="light" onclick="switchTab('wallet')">Wallet</button>
           </div>
-
-          <div class="wallet-stat-grid">
-            <div class="wallet-stat"><span class="lbl">In payout</span><span class="val" id="wInPayout">$0.00</span><span class="sub" id="wInPayoutSub">no requests</span></div>
-            <div class="wallet-stat"><span class="lbl">Paid out</span><span class="val" id="wPaidOut">$0.00</span><span class="sub" id="wPaidOutSub">0 payouts</span></div>
-            <div class="wallet-stat"><span class="lbl">Earned</span><span class="val" id="wEarned">$0.00</span><span class="sub">all time</span></div>
+          <div class="grid3">
+            <div class="mini"><strong id="homeDone">0</strong><span>Completed</span></div>
+            <div class="mini"><strong id="homeLinked">0/6</strong><span>Linked</span></div>
+            <div class="mini"><strong id="homeIgQuota">0/50</strong><span>IG 30m Limit</span></div>
           </div>
-
-          <div style="margin-top:12px;"><span class="link" onclick="openPayoutGuideSheet()">How payouts work &gt;</span></div>
-          <div class="msg" id="walletMsg"></div>
         </div>
 
         <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <span class="net-icon" style="background:#4f46e5;width:38px;height:38px;">📄</span>
-              <div style="min-width:0;">
-                <h3 style="margin:0;" data-i18n="history">History</h3>
-                <div class="muted" id="histSummarySub">0 records</div>
-              </div>
+          <strong>Linked Social Networks</strong>
+          <div class="muted">Link an account to unlock its task feed.</div>
+          <div class="net-grid" id="homeNetGrid"></div>
+        </div>
+      </section>
+
+      <!-- TASKS HUB (UPDATED) -->
+      <section id="tab-tasks" class="tab-pane" style="display:none;">
+        <div class="card">
+          <div class="chips" id="platformChips"></div>
+          <div id="igLimitBanner"></div>
+        </div>
+
+        <div class="card" id="taskHubCard">
+          <div class="hub-head">
+            <div class="net-icon bg-ig" id="hubIcon">IG</div>
+            <div style="min-width:0;flex:1;">
+              <strong id="hubTitle" style="font-size:1.05rem;">All networks</strong>
+              <div class="muted" id="hubSub">Loading tasks...</div>
             </div>
-            <select id="histPeriodSelect" class="period-select" onchange="renderWalletHistory()">
-              <option value="all">All time</option>
-              <option value="7d">Last 7 days</option>
-              <option value="30d">Last 30 days</option>
+          </div>
+
+          <div class="filter-row">
+            <select id="typeFilter" onchange="renderTaskHub()">
+              <option value="all">Type: All</option>
+              <option value="follow">Follows</option>
+              <option value="like">Likes</option>
+              <option value="comment">Comments</option>
+              <option value="subscribe">Subscriptions</option>
+            </select>
+            <select id="sortFilter" onchange="renderTaskHub()">
+              <option value="reward">Sort: Top reward</option>
+              <option value="newest">Sort: Newest</option>
             </select>
           </div>
 
-          <div class="hist-tabs" id="histTabs">
-            <button type="button" class="active" data-h="all" onclick="setHistFilter('all')">All</button>
-            <button type="button" data-h="earnings" onclick="setHistFilter('earnings')">Earnings</button>
-            <button type="button" data-h="payouts" onclick="setHistFilter('payouts')">Payouts</button>
-            <button type="button" data-h="other" onclick="setHistFilter('other')">Other</button>
-          </div>
-
-          <div class="pill-counts" id="histCountsBar"></div>
-          <div id="payoutHistory">Loading...</div>
+          <div id="taskFeed"></div>
+          <button class="ghost" id="loadMoreBtn" style="display:none;margin-top:12px;" onclick="loadMoreTasks()">Load more tasks</button>
         </div>
       </section>
 
-      <section id="tab-more" style="display:none;">
-        <div class="more-profile-card">
-          <div class="more-top-row">
-            <div class="more-user-meta">
-              <div class="avatar-circle" id="moreAvatar">TK</div>
-              <div style="min-width:0;">
-                <div style="font-weight:800;font-size:1.12rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" id="profName">User</div>
-                <div style="color:#22c55e;font-size:.84rem;font-weight:700;">✓ Trusted</div>
-              </div>
-            </div>
-            <div class="more-top-btns">
-              <button type="button" class="pill-btn" onclick="signOut()" data-i18n="sign_out">Sign out</button>
-              <button type="button" class="close-sq-btn" onclick="switchTab('home')" title="Close">✕</button>
-            </div>
-          </div>
+      <!-- MY TASKS -->
+      <section id="tab-mytasks" class="tab-pane" style="display:none;">
+        <div class="card">
+          <strong>My Tasks</strong>
+          <div class="muted">Track submissions & auto-verification status.</div>
+          <div id="myTasksList"></div>
+        </div>
+      </section>
 
-          <div class="more-tiles">
-            <button type="button" class="more-tile" onclick="openPremiumTasks()"><span style="font-size:1.35rem;">☆</span><span data-i18n="premium">Premium</span></button>
-            <button type="button" class="more-tile" onclick="openMoreTool('tools')"><span style="font-size:1.35rem;">⚡</span><span data-i18n="tools">Tools</span></button>
-            <button type="button" class="more-tile" onclick="openMoreTool('referrals')"><span style="font-size:1.35rem;">👥</span><span data-i18n="referrals">Referrals</span></button>
-            <button type="button" class="more-tile" onclick="openMoreTool('profile')"><span style="font-size:1.35rem;">👤</span><span data-i18n="profile_security">Profile and security</span></button>
-            <button type="button" class="more-tile" onclick="openMoreTool('rules')"><span style="font-size:1.35rem;">🛡️</span><span data-i18n="rules">Rules</span></button>
-            <button type="button" class="more-tile" onclick="openAccountsPickerSheet()"><span style="font-size:1.35rem;">🔗</span><span data-i18n="accounts">Accounts</span></button>
+      <!-- WALLET -->
+      <section id="tab-wallet" class="tab-pane" style="display:none;">
+        <div class="card">
+          <strong>Wallet</strong>
+          <div class="bal-num" id="walletBal">$0.0000</div>
+          <div class="muted" id="walletEmail"></div>
+        </div>
+      </section>
+
+      <!-- MORE -->
+      <section id="tab-more" class="tab-pane" style="display:none;">
+        <div class="card">
+          <strong>Account & Actions</strong>
+          <div class="row" style="margin-top:10px;">
+            <button class="ghost" onclick="forceRefreshAll()">Sync Data</button>
+            <button class="ghost" onclick="signOut()">Sign Out</button>
           </div>
         </div>
-
-        <div class="more-list-card">
-          <div class="setting-row" onclick="openLanguageSheet()">
-            <div class="setting-left"><span class="setting-ic">🌐</span><strong data-i18n="language">Language</strong></div>
-            <div style="display:flex;align-items:center;gap:6px;color:var(--muted);font-weight:700;"><span id="currentLangLabel">English</span><span>&gt;</span></div>
-          </div>
-          <div class="setting-row" onclick="toggleTheme()">
-            <div class="setting-left"><span class="setting-ic">☾</span><strong data-i18n="dark_theme">Dark theme</strong></div>
-            <button type="button" class="switch-ui on" id="themeSwitch" aria-label="Toggle dark theme"></button>
-          </div>
-          <div class="setting-row" style="cursor:default;">
-            <div class="setting-left"><span class="setting-ic">☑</span><strong data-i18n="mode">Mode</strong></div>
-            <div class="mode-seg">
-              <button type="button" class="active" id="modeWorkerBtn" onclick="setUserMode('worker')" data-i18n="worker">Worker</button>
-              <button type="button" id="modeAdvBtn" onclick="setUserMode('advertiser')" data-i18n="advertiser">Advertiser</button>
-            </div>
-          </div>
-          <div class="setting-row" onclick="openSupportSheet()">
-            <div class="setting-left">
-              <span class="tg-badge">✈</span>
-              <div><strong style="display:block;" data-i18n="community">Community &amp; Support</strong><span class="muted" data-i18n="chat_telegram">Open tickets or Telegram</span></div>
-            </div>
-            <span class="muted" style="font-size:1.1rem;">↗</span>
-          </div>
-        </div>
-
-        <div class="card" id="moreDetailCard" style="display:none;"></div>
       </section>
     </div>
   </div>
 
-  <!-- LIVE PAYOUTS SHEET -->
-  <div class="sheet-backdrop" id="livePayoutsSheet" onclick="if(event.target===this)closeSheets()">
+  <!-- TASK SHEET MODAL -->
+  <div class="sheet-backdrop" id="taskSheet" onclick="if(event.target===this)closeTaskSheet()">
+    <div class="sheet" id="taskSheetBody"></div>
+  </div>
+
+  <!-- LINK ACCOUNT MODAL -->
+  <div class="sheet-backdrop" id="linkSheet" onclick="if(event.target===this)closeLinkSheet()">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div><h3 style="margin:0;">&lt; TASKORA · Live Payouts</h3><div class="muted" id="liveUpdatedLbl">Updated just now</div></div>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+        <strong id="linkSheetTitle">Link Account</strong>
+        <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeLinkSheet()">✕</button>
       </div>
-      <div class="card hero-bal" style="margin-top:12px;">
-        <span class="muted" style="letter-spacing:.6px;">PAYOUTS</span>
-        <div class="bal-num" id="liveSumAmt">$0.00</div>
-        <div class="muted" id="liveSumSub">sent in the selected period</div>
-        <div class="live-tabs" id="liveRangeTabs">
-          <button type="button" class="active" data-r="24h" onclick="setLiveRange('24h')">24 hours</button>
-          <button type="button" data-r="7d" onclick="setLiveRange('7d')">7 days</button>
-          <button type="button" data-r="30d" onclick="setLiveRange('30d')">30 days</button>
-        </div>
-        <div class="bar-chart" id="liveBarsChart"></div>
-        <div style="display:flex;justify-content:space-between;font-size:.78rem;margin-top:6px;" class="muted">
-          <span id="liveAxisStart">13:00</span><span id="liveAxisMid">01:00</span><span>now</span>
-        </div>
-        <div class="muted" style="margin-top:6px;" id="liveBucketCaption">Tap any bar to inspect payouts</div>
-        <div class="grid3">
-          <div class="mini"><span class="muted">Payouts</span><strong id="liveStatCount">0</strong></div>
-          <div class="mini"><span class="muted">Countries</span><strong id="liveStatCountries">1</strong></div>
-          <div class="mini"><span class="muted">Last payout</span><strong id="liveStatLast">—</strong></div>
-        </div>
-      </div>
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-          <div><h3 style="margin:0;">Latest payouts</h3><div class="muted" id="liveFeedSub">Platform activity</div></div>
-          <div class="seg">
-            <button type="button" class="active" id="sortNewestBtn" onclick="setLiveSort('newest')">Newest</button>
-            <button type="button" id="sortLargestBtn" onclick="setLiveSort('largest')">Largest</button>
-          </div>
-        </div>
-        <div id="livePayoutsList"></div>
-      </div>
+      <label>Username / Handle</label>
+      <input id="linkHandleInput" placeholder="@your_handle" />
+      <button class="primary" style="margin-top:12px;" onclick="saveLinkedAccount()">Save & Unlock Tasks</button>
+      <div class="msg" id="linkMsg"></div>
     </div>
   </div>
 
-  <!-- SUPPORT SHEET -->
-  <div class="sheet-backdrop" id="supportSheet" onclick="if(event.target===this)closeSheets()">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="net-icon" style="background:#2563eb;width:38px;height:38px;">💬</span>
-          <div><h3 style="margin:0;">Support</h3><div class="muted" id="supportStatusSub">Admin helpdesk</div></div>
-        </div>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-      </div>
-
-      <div id="supportListView">
-        <div class="card" style="margin-top:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-            <div><strong>Support</strong><div class="muted" id="supportBadgeText">Ready</div></div>
-            <button type="button" class="primary" style="width:auto;margin:0;padding:9px 14px;" onclick="handleNewTicketClick()">+ New ticket</button>
-          </div>
-          <div class="sup-tabs">
-            <button type="button" class="active" id="supTabConv" onclick="setSupportFilter('conv')">Conversations <span id="supConvCount">0</span></button>
-            <button type="button" id="supTabTeam" onclick="setSupportFilter('team')">From Taskora <span id="supTeamCount">0</span></button>
-          </div>
-        </div>
-        <div id="supportTicketsList"></div>
-      </div>
-
-      <div id="supportOpenGuard" style="display:none;margin-top:12px;" class="card">
-        <h3 style="margin:0 0 4px;">New ticket</h3>
-        <div class="muted">You already have an open one</div>
-        <div class="ticket-card" id="openGuardTicketBox"></div>
-        <div class="muted" style="margin-top:10px;">Support answers one conversation at a time. Add your question to the open ticket, or close it and start a new one.</div>
-        <button type="button" class="primary" style="margin-top:12px;" onclick="openTicketThread(activeOpenTicketId)">✈ Write in the open ticket</button>
-        <button type="button" class="ghost" style="margin-top:8px;" onclick="closeAndStartNewTicket()">Close it and start a new one</button>
-      </div>
-
-      <div id="supportCreateView" style="display:none;margin-top:12px;" class="card">
-        <h3 style="margin:0 0 6px;">Create support ticket</h3>
-        <label>Topic</label>
-        <select id="newTicketTopic">
-          <option value="Payout issue">Payout issue</option>
-          <option value="Task review appeal">Task review appeal</option>
-          <option value="Account unlock">Account unlock</option>
-          <option value="Other problem">Other problem</option>
-        </select>
-        <label>Message</label>
-        <textarea id="newTicketMsg" rows="3" placeholder="Describe your issue..."></textarea>
-        <label>Attach screenshot (optional)</label>
-        <input id="newTicketImg" type="file" accept="image/*" onchange="handleTicketFilePick(event,'new')" />
-        <img id="newTicketImgPreview" class="chat-img" style="display:none;" alt="Preview" />
-        <div class="row" style="margin-top:12px;">
-          <button type="button" class="ghost" onclick="backToSupportList()">Back</button>
-          <button type="button" class="primary" id="btnCreateTicket" onclick="createSupportTicket()">Send ticket</button>
-        </div>
-        <div class="msg" id="supportMsg"></div>
-      </div>
-
-      <div id="supportThreadView" style="display:none;margin-top:12px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="backToSupportList()">&lt; Tickets</button>
-          <span class="badge" id="threadStatusBadge">open</span>
-        </div>
-        <strong id="threadTitle">Ticket</strong>
-        <div id="threadMessages"></div>
-        <div class="muted" style="margin-top:12px;">Reply if the question is not solved. If it is, you can close the ticket.</div>
-        <img id="replyImgPreview" class="chat-img" style="display:none;" alt="Attachment" />
-        <div class="chat-bar">
-          <input id="replyInput" placeholder="Write a message" />
-          <label for="replyFileInput" class="icon-btn" style="cursor:pointer;margin:0;" title="Attach image">🖼</label>
-          <input id="replyFileInput" type="file" accept="image/*" style="display:none;" onchange="handleTicketFilePick(event,'reply')" />
-          <button type="button" class="primary" id="btnSendReply" onclick="sendTicketReply()">✈ Send</button>
-        </div>
-        <div style="text-align:center;margin-top:12px;">
-          <span class="link" onclick="closeActiveTicket()">It is solved, close the ticket</span>
-        </div>
-        <div class="msg" id="threadMsg"></div>
-      </div>
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <div class="bottom-nav-inner">
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
+      <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">☑️<span>Tasks</span></button>
+      <button class="nav-btn" data-tab="mytasks" onclick="switchTab('mytasks')">📄<span>My tasks</span></button>
+      <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">👛<span>Wallet</span></button>
+      <button class="nav-btn" data-tab="more" onclick="switchTab('more')">☰<span>More</span></button>
     </div>
-  </div>
-
-  <!-- EXISTING SHEETS -->
-  <div class="sheet-backdrop" id="langSheet" onclick="if(event.target===this)closeSheets()">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;" data-i18n="language">Language</h3>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-      </div>
-      <div id="langOptionsList" style="margin-top:8px;"></div>
-    </div>
-  </div>
-  <div class="sheet-backdrop" id="addrSheet" onclick="if(event.target===this)closeSheets()">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="net-icon" id="addrSheetIcon" style="background:#16a34a;">₮</span>
-          <div><h3 style="margin:0;" id="addrSheetTitle">Add an address</h3><div class="muted" id="addrSheetSub">USDT · BEP20</div></div>
-        </div>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-      </div>
-      <div id="addrLockNotice" class="warn-box" style="display:none;"></div>
-      <label id="editNetLabel">Your payout address</label>
-      <div class="addr-input-wrap">
-        <input id="editAddrInput" placeholder="Paste payout address" />
-        <button type="button" class="paste-btn" onclick="pasteAddrInput()">Paste</button>
-      </div>
-      <div class="muted" id="addrHintText" style="margin-top:6px;">Saved per account. You can change it until your first payout is completed.</div>
-      <div class="step-note">ⓘ This address will be kept for your account. Once locked after payout or security lock, unlock confirmation is required before changing.</div>
-      <button type="button" class="primary" id="btnSaveAddr" style="margin-top:14px;" onclick="saveSheetAddress()">Continue</button>
-      <div class="msg" id="addrMsg"></div>
-    </div>
-  </div>
-  <div class="sheet-backdrop" id="withdrawSheet" onclick="if(event.target===this)closeSheets()">
-    <div class="sheet">
-      <div id="wdStep1">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="net-icon" style="background:#16a34a;">👛</span>
-            <div><h3 style="margin:0;">Withdraw</h3><div class="muted" id="wdBalSub">Balance $0.00</div></div>
-          </div>
-          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-        </div>
-        <label>Amount</label>
-        <div class="wd-amt-box">
-          <span class="wd-amt-prefix">$</span>
-          <input id="wdAmount" type="number" step="0.01" placeholder="0.10" oninput="updateWithdrawMeta()" />
-          <button type="button" class="wd-all-btn" onclick="fillMaxWithdraw()">All</button>
-        </div>
-        <div class="muted" id="wdFeeHint" style="margin-top:5px;">From $0.10 · no fee</div>
-        <label style="margin-top:12px;">Method</label>
-        <div id="wdMethodList"></div>
-        <label style="margin-top:12px;" id="wdAddrLabel">Your BEP20 address</label>
-        <div id="wdAddrBox" style="margin-top:6px;"></div>
-        <div class="muted" style="margin-top:6px;">Your payout address. It is kept for your account.</div>
-        <button type="button" class="primary" id="btnWdContinue" style="margin-top:14px;" onclick="goToWithdrawConfirm()">Continue</button>
-        <div class="msg" id="wdMsg"></div>
-      </div>
-      <div id="wdStep2" style="display:none;">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="net-icon" style="background:#16a34a;">👛</span>
-            <div><h3 style="margin:0;">Check and confirm</h3><div class="muted">A transfer to a wrong address cannot be returned</div></div>
-          </div>
-          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-        </div>
-        <div class="wd-summary-box">
-          <div class="wd-summary-row"><span>Amount</span><strong id="wcAmount">$0.10</strong></div>
-          <div class="wd-summary-row"><span>You receive</span><strong id="wcReceive">0.10 USDT</strong></div>
-          <div class="wd-summary-row"><span>Network</span><strong id="wcNetwork">BNB Smart Chain (BEP20)</strong></div>
-          <div class="wd-summary-row"><span>Your address</span><strong id="wcAddress">—</strong></div>
-          <div class="wd-summary-row"><span>Fee</span><strong id="wcFee">$0.00</strong></div>
-        </div>
-        <div class="muted" style="margin-top:12px;">Every request is held for 5 minutes. Then requests are sent in turn.</div>
-        <button type="button" class="primary" id="btnSubmitWithdraw" style="margin-top:14px;" onclick="confirmWithdrawRequest()">Confirm withdrawal</button>
-        <button type="button" class="ghost" style="margin-top:8px;" onclick="backToWithdrawStep1()">&lt; Back</button>
-        <div class="msg" id="wdConfirmMsg"></div>
-      </div>
-      <div id="wdStep3" style="display:none;text-align:center;">
-        <div style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
-          <div style="display:flex;align-items:center;gap:10px;">
-            <span class="net-icon" style="background:#16a34a;">👛</span>
-            <div><h3 style="margin:0;">Request created</h3><div class="muted" id="wsReqId">Withdrawal #—</div></div>
-          </div>
-          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-        </div>
-        <div class="wd-success-icon">✓</div>
-        <div style="font-size:2rem;font-weight:900;letter-spacing:-.5px;" id="wsAmount">$0.10</div>
-        <div class="muted" style="margin-top:2px;">reserved for this payout</div>
-        <div style="text-align:left;margin-top:14px;">
-          <div class="wd-bullet"><span>◔</span><span>Every request is held for 5 minutes.</span></div>
-          <div class="wd-bullet"><span>⇵</span><span>Then it joins the payout queue. Requests are sent in turn.</span></div>
-          <div class="wd-bullet"><span>▤</span><span>Your balance is now <strong id="wsNewBal">$0.00</strong>.</span></div>
-        </div>
-        <button type="button" class="primary" style="margin-top:16px;" onclick="closeSheets()">Done</button>
-        <button type="button" class="ghost" style="margin-top:8px;" onclick="seeCreatedRequest()">See the request</button>
-      </div>
-    </div>
-  </div>
-  <div class="sheet-backdrop" id="accountsPickerSheet" onclick="if(event.target===this)closeSheets()">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div><h3 style="margin:0;">Link an account</h3><div class="muted">1st unlink FREE · 2nd unlink $1.00 · 7d lock</div></div>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-      </div>
-      <div id="pickerRows" style="margin-top:10px;"></div>
-    </div>
-  </div>
-  <div class="sheet-backdrop" id="accountPopupSheet" onclick="if(event.target===this)closeSheets()">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-        <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-          <span class="net-icon" id="popupNetIcon"></span>
-          <div style="min-width:0;"><h3 style="margin:0;" id="popupNetTitle">Instagram</h3><div class="muted" id="popupNetSub">Not linked · 0/2 unlinks</div></div>
-        </div>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-      </div>
-      <div id="popupLinkedView" style="display:none;margin-top:12px;">
-        <div class="linked-card">
-          <div class="ok-check">✓</div>
-          <strong id="linkedBannerTitle">Instagram is linked</strong>
-          <div class="muted" style="margin-top:4px;">Its tasks are open for you. You can remove the code from Bio now.</div>
-          <button type="button" class="primary" style="margin-top:12px;" id="popupFindTasksBtn" onclick="openPopupTasks()">Find tasks →</button>
-        </div>
-        <div class="list-row" style="cursor:pointer;" onclick="openPopupProfile()"><span>Open profile</span><span>↗</span></div>
-        <div class="row" style="margin-top:10px;"><button type="button" class="warn-btn" id="popupRemoveBtn" onclick="openPopupUnlinkConfirm()">Remove</button></div>
-      </div>
-      <div id="popupStep1" style="display:none;margin-top:12px;" class="card">
-        <strong id="step1Title">Step 1: Enter username</strong>
-        <label>Username or profile URL</label><input id="popupUsernameInput" placeholder="@your.username or https://..." />
-        <label class="check-row"><input type="checkbox" id="popupOriginalCheck" /><span>This is my original, public profile with at least 5 posts.</span></label>
-        <button type="button" id="popupNextBtn" class="primary" style="margin-top:12px;" onclick="goToBioStep()">Next →</button>
-      </div>
-      <div id="popupStep2" style="display:none;margin-top:12px;" class="card">
-        <strong>Show that it is yours</strong>
-        <div class="muted" id="step2Handle">@username</div>
-        <div class="code-box"><span id="bioCodeText">prs_000000</span><button type="button" class="ghost" style="width:auto;margin:0;padding:6px 10px;font-size:.78rem;" onclick="copyBioCode()">Copy</button></div>
-        <div class="step-note" id="bioInstructionText">Put it into your Bio: Profile → Edit profile → Bio → Save.</div>
-        <label class="check-row"><input type="checkbox" id="bioPastedCheck" /><span>I pasted this code (not a link) in my profile Bio and saved it.</span></label>
-        <div class="row" style="margin-top:10px;">
-          <button type="button" class="ghost" onclick="backToStep1()">Back</button>
-          <button type="button" class="primary" id="btnCheckProfile" onclick="checkProfileAndLink()">Check this profile</button>
-        </div>
-      </div>
-      <div class="verify-box" id="popupAiBox" style="display:none;"></div>
-      <div id="popupUnlinkConfirm" class="warn-box" style="display:none;">
-        <strong id="unlinkWarnTitle">⚠ Warning</strong>
-        <div id="unlinkWarnText" style="margin-top:6px;line-height:1.45;"></div>
-        <div class="row" style="margin-top:10px;">
-          <button type="button" class="danger" id="btnConfirmUnlink" onclick="confirmPopupUnlink()">Confirm Unlink</button>
-          <button type="button" class="ghost" onclick="popupUnlinkConfirm.style.display='none'">Cancel</button>
-        </div>
-      </div>
-      <div class="msg" id="popupMsg"></div>
-    </div>
-  </div>
-  <div class="sheet-backdrop" id="newsSheet" onclick="if(event.target===this)closeSheets()">
-    <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <h3 style="margin:0;" id="newsSheetTitle">News &amp; Rules</h3>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
-      </div>
-      <div id="sheetNewsList" style="margin-top:10px;"></div>
-      <button type="button" class="ghost" style="margin-top:12px;" onclick="closeSheets()">Close</button>
-    </div>
-  </div>
-
-  <nav class="bottom" id="bottomNav" style="display:none;">
-    <button type="button" class="active" data-tab="home" onclick="switchTab('home')"><span>⊞</span><span data-i18n="nav_home">Home</span></button>
-    <button type="button" data-tab="tasks" onclick="switchTab('tasks')"><span>☑</span><span data-i18n="nav_tasks">Tasks</span></button>
-    <button type="button" data-tab="mytasks" onclick="switchTab('mytasks')"><span>📄</span><span data-i18n="my_tasks">My tasks</span></button>
-    <button type="button" data-tab="wallet" onclick="switchTab('wallet')"><span>👛</span><span data-i18n="nav_wallet">Wallet</span></button>
-    <button type="button" data-tab="more" onclick="switchTab('more')"><span>☰</span><span data-i18n="nav_more">More</span></button>
   </nav>
 
   <script>
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
-
-    const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7;
-    const MIN_GLOBAL_WITHDRAW = 0.10;
-    const CACHE_TTL_MS = 180000;
-    const NEWS_DISMISS_KEY = "taskora_news_dismissed_v1";
-    const THEME_KEY = "taskora_theme_mode_v1";
-    const LANG_KEY = "taskora_lang_v1";
-    const MODE_KEY = "taskora_user_mode_v1";
-
-    const LANGUAGES = [
-      { code: "en", label: "English", dir: "ltr" }, { code: "bn", label: "বাংলা", dir: "ltr" },
-      { code: "es", label: "Español", dir: "ltr" }, { code: "fr", label: "Français", dir: "ltr" },
-      { code: "de", label: "Deutsch", dir: "ltr" }, { code: "ar", label: "العربية", dir: "rtl" },
-      { code: "pt", label: "Português", dir: "ltr" }, { code: "hi", label: "हिन्दी", dir: "ltr" },
-      { code: "ru", label: "Русский", dir: "ltr" }, { code: "ja", label: "日本語", dir: "ltr" }
-    ];
-
-    const I18N = {
-      en: { live_stats:"Live platform stats", accounts:"Accounts", working:"Working", tasks_done:"Tasks done", sign_in:"Sign in", email:"Email", password:"Password", no_account:"No account yet?", create_account:"Create new account", username:"Username", password_min:"Password (at least 6 characters)", invite_opt:"Invitation code (optional)", have_account:"Already have an account?", news:"News", read:"Read >", balance:"BALANCE", withdraw_from:"You can withdraw from", find_tasks:"Find tasks →", how_it_works:"How it works", today:"Today", on_review:"On review", paid_out:"Paid out", available_now:"Available now", all_tasks:"All tasks >", link_account:"Link account", premium_tasks:"Premium tasks", all_posts:"All posts", recent_tasks:"Recent tasks", my_tasks:"My tasks", refresh:"Refresh", withdraw:"Withdraw", history:"History", sign_out:"Sign out", premium:"Premium", tools:"Tools", referrals:"Referrals", profile_security:"Profile and security", rules:"Rules", language:"Language", dark_theme:"Dark theme", mode:"Mode", worker:"Worker", advertiser:"Advertiser", community:"Community & Support", chat_telegram:"Open tickets or Telegram", nav_home:"Home", nav_tasks:"Tasks", nav_wallet:"Wallet", nav_more:"More" },
-      bn: { live_stats:"লাইভ প্ল্যাটফর্ম পরিসংখ্যান", accounts:"অ্যাকাউন্ট", working:"সক্রিয়", tasks_done:"কাজ সম্পন্ন", sign_in:"সাইন ইন", email:"ইমেইল", password:"পাসওয়ার্ড", no_account:"অ্যাকাউন্ট নেই?", create_account:"নতুন অ্যাকাউন্ট তৈরি করুন", username:"ইউজারনেম", password_min:"পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)", invite_opt:"ইনভাইট কোড (ঐচ্ছিক)", have_account:"আগে থেকেই অ্যাকাউন্ট আছে?", news:"খবর", read:"পড়ুন >", balance:"ব্যালেন্স", withdraw_from:"উইথড্র শুরু", find_tasks:"কাজ খুঁজুন →", how_it_works:"কিভাবে কাজ করে", today:"আজকে", on_review:"রিভিউতে", paid_out:"পরিশোধিত", available_now:"এখনই উপলব্ধ", all_tasks:"সব কাজ >", link_account:"অ্যাকাউন্ট লিংক", premium_tasks:"প্রিমিয়াম কাজ", all_posts:"সব পোস্ট", recent_tasks:"সাম্প্রতিক কাজ", my_tasks:"আমার কাজ", refresh:"রিফ্রেশ", withdraw:"উইথড্র", history:"ইতিহাস", sign_out:"সাইন আউট", premium:"প্রিমিয়াম", tools:"টুলস", referrals:"রেফারেল", profile_security:"প্রোফাইল ও নিরাপত্তা", rules:"নিয়মাবলি", language:"ভাষা", dark_theme:"ডার্ক থিম", mode:"মোড", worker:"ওয়ার্কার", advertiser:"অ্যাডভার্টাইজার", community:"কমিউনিটি ও সাপোর্ট", chat_telegram:"টিকেট খুলুন বা টেলিগ্রাম", nav_home:"হোম", nav_tasks:"কাজ", nav_wallet:"ওয়ালেট", nav_more:"আরও" }
-    };
-
-    const ICONS = {
-      instagram: `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="#fff" stroke="none"/></svg>`,
-      youtube: `<svg viewBox="0 0 24 24"><rect x="1.5" y="4.5" width="21" height="15" rx="4.5" fill="#FF0000"/><polygon points="9.8,8.3 16.5,12 9.8,15.7" fill="#FFFFFF"/></svg>`,
-      x: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M18.2 2.25h3.3l-7.2 8.26 8.5 11.24h-6.6l-5.2-6.8-6 6.8H2.2l7.7-8.8L1.7 2.25h6.8l4.7 6.2 5-6.2zm-1.1 17.5h1.8L7.5 4.1H5.6l11.5 15.65z"/></svg>`,
-      tiktok: `<svg viewBox="0 0 24 24"><path fill="#25F4EE" d="M18.9 6.2a4.3 4.3 0 0 1-3.2-3.6h-2.7v12.8a2.5 2.5 0 0 1-4.6 1.5l-.9 1.1a3.9 3.9 0 0 0 6.9-2.6V7.7a5.7 5.7 0 0 0 3.4 1.1V6.2z"/><path fill="#FE2C55" d="M19.6 6.8a4.3 4.3 0 0 1-3.2-3.6h-.7v12.8a2.5 2.5 0 0 1-2.5 2.5 2.5 2.5 0 0 1-2.1-1.2l-1.1 1a3.9 3.9 0 0 0 3.2 1.6 3.9 3.9 0 0 0 3.9-3.9V9.1a5.7 5.7 0 0 0 3.4 1.1V6.8z"/><path fill="#fff" d="M19.2 6.5a4.3 4.3 0 0 1-3.2-3.6h-2.7v12.8a2.5 2.5 0 1 1-2.5-2.5c.3 0 .6.1.9.2v-2.7a5.2 5.2 0 1 0 4.8 5.2V9.1a6.9 6.9 0 0 0 4 1.3V7.6a4.2 4.2 0 0 1-1.3-1.1z"/></svg>`,
-      telegram: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M21.4 4.8 18.4 19c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.2.2-.4.4-.9.4l.3-4.6 8.4-7.6c.4-.3-.1-.5-.6-.2L7.3 13.4l-4.4-1.4c-1-.3-1-1 .2-1.4l17.1-6.5c.8-.3 1.4.2 1.2.7z"/></svg>`,
-      facebook: `<svg viewBox="0 0 24 24" fill="#fff"><path d="M13.6 21.5v-8.1h2.7l.4-3.1h-3.1V8.3c0-.9.3-1.5 1.6-1.5h1.7V4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.2H8v3.1h2.7v8.1h2.9z"/></svg>`
-    };
-    const SOCIAL_NETS = [
-      { id: "Instagram", key: "instagram", bgClass: "bg-ig", baseUrl: "https://instagram.com/" },
-      { id: "YouTube",   key: "youtube",   bgClass: "bg-yt", baseUrl: "https://youtube.com/@" },
-      { id: "X",         key: "x",         bgClass: "bg-x",  baseUrl: "https://x.com/" },
-      { id: "TikTok",    key: "tiktok",    bgClass: "bg-tt", baseUrl: "https://www.tiktok.com/@" },
-      { id: "Telegram",  key: "telegram",  bgClass: "bg-tg", baseUrl: "https://t.me/" },
-      { id: "Facebook",  key: "facebook",  bgClass: "bg-fb", baseUrl: "https://facebook.com/" }
-    ];
-    const PAYOUT_META = [
-      { id: "USDT_BEP20", title: "USDT", sub: "BNB Smart Chain (BEP20)", shortNet: "BEP20", min: 0.10, fee: 0.00, icon: "₮", color: "#16a34a", placeholder: "0x..." },
-      { id: "USDT_TON",   title: "USDT", sub: "TON",                     shortNet: "TON",   min: 2.00, fee: 0.09, icon: "₮", color: "#0284c7", placeholder: "UQ... or EQ..." },
-      { id: "TRX",        title: "TRX",  sub: "Tron",                    shortNet: "Tron",  min: 5.00, fee: 0.00, icon: "◈", color: "#e11d48", placeholder: "T..." },
-      { id: "GRAM",       title: "GRAM", sub: "TON",                     shortNet: "TON",   min: 0.10, fee: 0.00, icon: "▽", color: "#2563eb", placeholder: "UQ... or EQ..." }
-    ];
-
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: false }
+      auth: { persistSession: true, autoRefreshToken: true }
     });
 
-    let currentUser = null, currentProfile = null, allOrders = [], allSubs = [], linkedAccounts = [];
-    let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null, addrUnlockConfirmed = false;
-    let histFilter = "all", taskPlatformFilter = "all", premiumOnlyFilter = false, popupPlatform = null, chartRange = "7d";
-    let pendingRawHandle = "", pendingHandle = "", pendingBioCode = "", pendingWithdrawDraft = null;
-    let liveRange = "24h", liveSort = "newest", liveFeedRows = [];
-    let supportTickets = [], supportFilter = "conv", activeTicketId = null, activeOpenTicketId = null, newTicketImgData = "", replyImgData = "";
-    let bootPromise = null, syncPromise = null, lastSyncAt = 0, isSigningOut = false;
-    const inflight = new Map();
+    const PLATFORMS = [
+      { id: "instagram", name: "Instagram", short: "IG", cls: "bg-ig", limitCount: 50, limitWindowMs: 30 * 60 * 1000 },
+      { id: "youtube",   name: "YouTube",   short: "YT", cls: "bg-yt", limitCount: null, limitWindowMs: 0 },
+      { id: "tiktok",    name: "TikTok",    short: "TT", cls: "bg-tt", limitCount: null, limitWindowMs: 0 },
+      { id: "x",         name: "X",         short: "X",  cls: "bg-x",  limitCount: null, limitWindowMs: 0 },
+      { id: "telegram",  name: "Telegram",  short: "TG", cls: "bg-tg", limitCount: null, limitWindowMs: 0 },
+      { id: "facebook",  name: "Facebook",  short: "FB", cls: "bg-fb", limitCount: null, limitWindowMs: 0 }
+    ];
+
+    const CACHE_TTL_MS = 25000;
+    const PAGE_SIZE = 25;
+
+    let currentUser = null;
+    let profile = { balance: 0, linked_accounts: {} };
+    let tasksPool = [];
+    let mySubmissions = [];
+    let selectedPlatform = "all";
+    let taskOffset = 0;
+    let hasMoreTasks = true;
+    let isLoadingTasks = false;
+    let activeTask = null;
+    let countdownTimer = null;
+    let linkingPlatformId = null;
+    let inflight = new Map();
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const setMsg = (id, t, type="") => { const el=document.getElementById(id); if(!el) return; el.className="msg"+(type?" "+type:""); el.textContent=t; };
-    const shortAddr = a => !a ? "Not set" : (a.length > 14 ? a.slice(0,5)+"..."+a.slice(-4) : a);
-    const normalizeHandle = raw => String(raw||"").trim().toLowerCase().replace(/^https?:\/\/(www\.)?[^/]+\//i,"").replace(/^@+/,"").split(/[/?#]/)[0];
+    const platById = id => PLATFORMS.find(p => p.id === id) || PLATFORMS[0];
 
-    function readCache(key){ try { const raw = sessionStorage.getItem(key); if(!raw) return null; return JSON.parse(raw)?.data ?? null; } catch(_){ return null; } }
-    function writeCache(key, data){ try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch(_){} }
-    function coalesce(key, fn){ if(inflight.has(key)) return inflight.get(key); const p = (async () => { try { return await fn(); } finally { inflight.delete(key); } })(); inflight.set(key, p); return p; }
-    async function withRetry(fn, retries = 2){ let lastErr; for(let i=0;i<=retries;i++){ try { return await fn(); } catch(e){ lastErr=e; const jitter = Math.floor(Math.random()*180); await new Promise(r=>setTimeout(r,300*(i+1)+jitter)); } } throw lastErr; }
-
-    function applyTheme(){ let isDark = true; try { if (localStorage.getItem(THEME_KEY) === "light") isDark = false; } catch(_){} document.body.classList.toggle("light-theme", !isDark); themeSwitch.classList.toggle("on", isDark); }
-    function toggleTheme(){ const nextDark = document.body.classList.contains("light-theme"); document.body.classList.toggle("light-theme", !nextDark); themeSwitch.classList.toggle("on", nextDark); try { localStorage.setItem(THEME_KEY, nextDark ? "dark" : "light"); } catch(_){} }
-    function applyLanguage(code){ const langObj = LANGUAGES.find(l=>l.code===code)||LANGUAGES[0]; const dict = I18N[langObj.code]||I18N.en; document.documentElement.lang = langObj.code; document.documentElement.dir = langObj.dir; currentLangLabel.textContent = langObj.label; document.querySelectorAll("[data-i18n]").forEach(el=>{ const k=el.getAttribute("data-i18n"); if(dict[k]) el.textContent=dict[k]; }); try { localStorage.setItem(LANG_KEY, langObj.code); } catch(_){} }
-    function openLanguageSheet(){ closeSheets(); let cur="en"; try{cur=localStorage.getItem(LANG_KEY)||"en";}catch(_){} langOptionsList.innerHTML = LANGUAGES.map(l=>`<div class="lang-option ${l.code===cur?'active':''}" onclick="selectLanguage('${l.code}')"><span>${esc(l.label)}</span><span>${l.code===cur?'✓':''}</span></div>`).join(""); langSheet.classList.add("open"); }
-    function selectLanguage(code){ applyLanguage(code); closeSheets(); }
-    function applyUserMode(){ let m="worker"; try{m=localStorage.getItem(MODE_KEY)||"worker";}catch(_){} modeWorkerBtn.classList.toggle("active",m==="worker"); modeAdvBtn.classList.toggle("active",m==="advertiser"); }
-    function setUserMode(m){ try{localStorage.setItem(MODE_KEY,m);}catch(_){} applyUserMode(); renderTaskChipsAndList(); }
-    function openPremiumTasks(){ premiumOnlyFilter=true; taskPlatformFilter="all"; switchTab("tasks"); }
-    function applyNewsDismissState(){ try{if(localStorage.getItem(NEWS_DISMISS_KEY)==="1")newsBar.style.display="none";}catch(_){} }
-    function dismissNewsBar(){ newsBar.style.display="none"; try{localStorage.setItem(NEWS_DISMISS_KEY,"1");}catch(_){} }
-    function togglePass(id,btn){ const inp=document.getElementById(id); const show=inp.type==="password"; inp.type=show?"text":"password"; btn.textContent=show?"Hide":"Show"; }
-    function toggleAuth(isReg){ registerBox.style.display=isReg?"block":"none"; loginBox.style.display=isReg?"none":"block"; setMsg("authMsg","",""); }
-    function switchTab(tab){ ["home","tasks","mytasks","wallet","more"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"block":"none"); document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab)); if(tab!=="tasks")premiumOnlyFilter=false; if(tab==="wallet")loadWalletData(false); if(tab==="tasks")renderTaskChipsAndList(); if(tab==="home")loadLinkedAccounts(false); }
-    function openTasksForPlatform(p){ premiumOnlyFilter=false; taskPlatformFilter=p||"all"; switchTab("tasks"); }
-    function closeSheets(){ document.querySelectorAll(".sheet-backdrop").forEach(el=>el.classList.remove("open")); }
-    function showAuthView(m="",t=""){ currentUser=null; appView.style.display="none"; bottomNav.style.display="none"; topActions.style.display="none"; authView.style.display="block"; if(m)setMsg("authMsg",m,t); }
-
-    function applyBalanceUI(bal){
-      currentProfile = currentProfile || { balance: 0 }; currentProfile.balance = Number(bal || 0);
-      const b = currentProfile.balance, minGoal = MIN_GLOBAL_WITHDRAW, pct = Math.max(0, Math.min(100, (b / minGoal) * 100)), canWithdraw = b >= minGoal;
-      balHome.textContent = `$${b.toFixed(4)}`; balWallet.textContent = `$${b.toFixed(4)}`;
-      goalBar.style.width = `${pct}%`; homeGoalBar.style.width = `${pct}%`;
-      homeGoalWrap.style.display = canWithdraw ? "none" : "block"; homeReadyWrap.style.display = canWithdraw ? "block" : "none";
-      homeBtnsLocked.style.display = canWithdraw ? "none" : "flex"; homeBtnsReady.style.display = canWithdraw ? "flex" : "none";
-      homeGoalRemain.textContent = canWithdraw ? "Ready to withdraw" : `$${(minGoal - b).toFixed(2)} to go`;
-      walletGoalText.textContent = `$${Math.min(b, minGoal).toFixed(2)} of $0.10`; walletGoalRemain.textContent = canWithdraw ? "Ready to withdraw" : `$${(minGoal - b).toFixed(2)} to go`;
+    function toggleTheme(){
+      document.body.classList.toggle("light-theme");
+      themeBtn.textContent = document.body.classList.contains("light-theme") ? "🌙" : "☀️";
     }
 
-    async function loadLiveStats(){
-      const cached = readCache("tk_live_stats");
-      if(cached){ liveAccounts.textContent=cached.accounts||0; liveWorkers.textContent=cached.workers||0; liveTasksDone.textContent=cached.tasks_done||0; }
-      return coalesce("live_stats", async () => {
-        try { const { data, error } = await withRetry(() => sb.rpc("get_live_stats"), 1); if(error||!data) return; writeCache("tk_live_stats", data); liveAccounts.textContent=Number(data.accounts||0); liveWorkers.textContent=Number(data.workers||0); liveTasksDone.textContent=Number(data.tasks_done||0); } catch(_){}
-      });
+    function switchTab(tab){
+      document.querySelectorAll(".tab-pane").forEach(el => el.style.display = "none");
+      const target = document.getElementById("tab-" + tab);
+      if (target) target.style.display = "block";
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "tasks") renderTaskHub();
+      if (tab === "mytasks") renderMyTasks();
     }
 
-    // LIVE PAYOUTS GRAPH SHEET
-    async function openLivePayoutsSheet(){
-      closeSheets();
-      liveUpdatedLbl.textContent = "Updated just now";
+    function dedupeFetch(key, fn){
+      if (inflight.has(key)) return inflight.get(key);
+      const p = Promise.resolve().then(fn).finally(() => inflight.delete(key));
+      inflight.set(key, p);
+      return p;
+    }
+
+    function readCache(key){
       try {
-        const { data } = await sb.from("payout_requests").select("id,amount,network,address,status,created_at").order("created_at",{ascending:false}).limit(30);
-        liveFeedRows = (data && data.length) ? data : walletReqs;
-      } catch(_){ liveFeedRows = walletReqs; }
-      renderLivePayoutsSheet();
-      livePayoutsSheet.classList.add("open");
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (Date.now() - parsed.ts > CACHE_TTL_MS) return null;
+        return parsed.data;
+      } catch { return null; }
     }
-    function setLiveRange(r){ liveRange=r; document.querySelectorAll("#liveRangeTabs button").forEach(b=>b.classList.toggle("active",b.dataset.r===r)); renderLivePayoutsSheet(); }
-    function setLiveSort(s){ liveSort=s; sortNewestBtn.classList.toggle("active",s==="newest"); sortLargestBtn.classList.toggle("active",s==="largest"); renderLivePayoutsSheet(); }
-    function renderLivePayoutsSheet(){
-      const days = liveRange === "24h" ? 1 : (liveRange === "7d" ? 7 : 30);
-      const cut = Date.now() - days * 86400000;
-      const rows = (liveFeedRows || []).filter(r => new Date(r.created_at || Date.now()).getTime() >= cut);
-      const sum = rows.reduce((a,b)=>a+Number(b.amount||0),0);
-      liveSumAmt.textContent = `$${sum.toFixed(2)}`;
-      liveSumSub.textContent = `sent in the last ${liveRange === "24h" ? "24 hours" : (liveRange === "7d" ? "7 days" : "30 days")}`;
-      liveStatCount.textContent = String(rows.length);
-      liveStatCountries.textContent = String(Math.max(1, Math.min(130, rows.length * 3 || 1)));
-      liveStatLast.textContent = rows[0]?.created_at ? new Date(rows[0].created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}) : "—";
-      const buckets = Array.from({ length: 18 }, (_, i) => {
-        const matchSum = rows.filter((_, idx) => idx % 18 === i).reduce((a,b)=>a+Number(b.amount||0),0);
-        return matchSum > 0 ? matchSum : (0.08 + ((i * 7) % 9) * 0.06);
+
+    function writeCache(key, data){
+      try { sessionStorage.setItem(key, JSON.stringify({ ts: Date.now(), data })); } catch {}
+    }
+
+    function getLinkedAccounts(){
+      const raw = profile?.linked_accounts;
+      if (!raw || typeof raw !== "object") return {};
+      return raw;
+    }
+
+    function getRecentPlatformCompletions(platformId, windowMs){
+      const cutoff = Date.now() - windowMs;
+      return mySubmissions.filter(s =>
+        s.platform === platformId &&
+        ["review", "approved", "paid"].includes(String(s.status || "").toLowerCase()) &&
+        new Date(s.created_at || 0).getTime() >= cutoff
+      );
+    }
+
+    function getInstagramQuotaInfo(){
+      const p = platById("instagram");
+      const recent = getRecentPlatformCompletions("instagram", p.limitWindowMs);
+      const used = recent.length;
+      const oldestTs = recent.length ? Math.min(...recent.map(r => new Date(r.created_at).getTime())) : 0;
+      const unlockAt = oldestTs ? oldestTs + p.limitWindowMs : 0;
+      const remainingMs = Math.max(0, unlockAt - Date.now());
+      return { used, limit: p.limitCount, locked: used >= p.limitCount, remainingMs };
+    }
+
+    function formatRemaining(ms){
+      const totalSec = Math.ceil(ms / 1000);
+      const m = Math.floor(totalSec / 60);
+      const s = totalSec % 60;
+      return `${m}m ${String(s).padStart(2, "0")}s`;
+    }
+
+    function getAvailableTasksForPlatform(platformId){
+      const linked = getLinkedAccounts();
+      const doneIds = new Set(mySubmissions.map(s => s.task_id));
+      return tasksPool.filter(t => {
+        if (t.status && t.status !== "active") return false;
+        const left = Number(t.places_left ?? t.remaining ?? 1);
+        if (left <= 0) return false;
+        if (doneIds.has(t.id)) return false;
+        const plat = (t.platform || "instagram").toLowerCase();
+        if (!linked[plat]) return false; // Only linked accounts receive tasks
+        if (platformId !== "all" && plat !== platformId) return false;
+        return true;
       });
-      const maxB = Math.max(...buckets, 0.1);
-      const peakIdx = buckets.indexOf(Math.max(...buckets));
-      liveBarsChart.innerHTML = buckets.map((v, i) => `<div class="bar-col ${i===peakIdx?'peak':''}" style="height:${Math.max(8,Math.round((v/maxB)*100))}%" onclick="liveBucketCaption.textContent='Bucket #${i+1} · $${v.toFixed(2)}'"></div>`).join("");
-      const sorted = [...rows].sort((a,b)=> liveSort==="largest" ? Number(b.amount||0)-Number(a.amount||0) : new Date(b.created_at||0)-new Date(a.created_at||0));
-      liveFeedSub.textContent = `${sorted.length} records`;
-      livePayoutsList.innerHTML = sorted.length ? sorted.slice(0,12).map(r => {
-        const meta = PAYOUT_META.find(m=>m.id===r.network) || PAYOUT_META[0];
-        return `<div class="list-row"><div style="display:flex;align-items:center;gap:10px;min-width:0;"><span class="net-icon" style="background:${meta.color};width:38px;height:38px;">${meta.icon}</span><div style="min-width:0;"><strong>#${esc(String(r.id||"").slice(0,6))}</strong><div class="muted">${esc(meta.title)} ${esc(meta.shortNet)} · ${esc(shortAddr(r.address))}</div></div></div><div style="text-align:right;"><strong>$${Number(r.amount||0).toFixed(2)}</strong><div><span class="badge ${esc(r.status||'pending')}">${esc(r.status||'pending')}</span></div></div></div>`;
-      }).join("") : `<p class="muted" style="margin-top:10px;">No payouts in this range yet.</p>`;
     }
 
-    // SUPPORT TICKET SYSTEM
-    function localSupportKey(){ return `tk_support_${currentUser?.id || "guest"}`; }
-    function loadLocalSupport(){ try { return JSON.parse(localStorage.getItem(localSupportKey()) || "[]"); } catch(_){ return []; } }
-    function saveLocalSupport(list){ try { localStorage.setItem(localSupportKey(), JSON.stringify(list.slice(0,25))); } catch(_){} }
+    async function loadTasksPage({ reset = false, force = false } = {}){
+      if (isLoadingTasks) return;
+      isLoadingTasks = true;
 
-    async function compressImageFile(file, maxW = 900, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const img = new Image();
-        const url = URL.createObjectURL(file);
-        img.onload = () => {
-          URL.revokeObjectURL(url);
-          const scale = Math.min(1, maxW / (img.width || maxW));
-          const canvas = document.createElement("canvas");
-          canvas.width = Math.max(1, Math.round(img.width * scale));
-          canvas.height = Math.max(1, Math.round(img.height * scale));
-          canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
-          const out = canvas.toDataURL("image/jpeg", quality);
-          if (out.length > 900000) return reject(new Error("Screenshot is too large."));
-          resolve(out);
-        };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("Invalid image file.")); };
-        img.src = url;
-      });
-    }
-
-    async function openSupportSheet(){
-      closeSheets();
-      newTicketImgData = ""; replyImgData = "";
-      newTicketImgPreview.style.display = "none"; replyImgPreview.style.display = "none";
-      await fetchSupportTickets();
-      backToSupportList();
-      supportSheet.classList.add("open");
-    }
-
-    async function fetchSupportTickets(){
-      const localList = loadLocalSupport();
-      if(!currentUser){ supportTickets = localList; renderSupportList(); return; }
-      const { data, error } = await sb.from("support_tickets").select("*").eq("user_id", currentUser.id).order("updated_at",{ascending:false}).limit(30);
-      if(!error && Array.isArray(data)){
-        const serverIds = new Set(data.map(x => x.id));
-        const unsynced = localList.filter(x => x._localOnly && !serverIds.has(x.id));
-        supportTickets = [...unsynced, ...data];
-      } else {
-        supportTickets = localList;
+      if (reset) {
+        taskOffset = 0;
+        hasMoreTasks = true;
+        renderTaskSkeletons();
       }
-      renderSupportList();
-    }
 
-    function setSupportFilter(f){ supportFilter=f; supTabConv.classList.toggle("active",f==="conv"); supTabTeam.classList.toggle("active",f==="team"); renderSupportList(); }
-    function renderSupportList(){
-      const openTicket = supportTickets.find(t => t.status !== "closed");
-      activeOpenTicketId = openTicket?.id || null;
-      supportBadgeText.textContent = openTicket ? `Open: ${openTicket.status}` : "All solved";
-      const convList = supportTickets.filter(t => !t.from_team);
-      const teamList = supportTickets.filter(t => t.from_team);
-      supConvCount.textContent = String(convList.length);
-      supTeamCount.textContent = String(teamList.length);
-      const list = supportFilter === "team" ? teamList : convList;
-      supportTicketsList.innerHTML = list.length ? list.map(t => {
-        const lastMsg = (Array.isArray(t.messages) && t.messages[t.messages.length-1]?.text) || t.message || "";
-        return `<div class="ticket-card" onclick="openTicketThread('${esc(t.id)}')"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;"><strong>${esc(t.subject||"Support")}</strong><span class="badge ${esc(t.status||'pending')}">${esc(t.status||'pending')}</span></div><div class="muted" style="margin-top:4px;">${esc(lastMsg)}</div></div>`;
-      }).join("") : `<p class="muted" style="margin-top:12px;">No tickets yet. Tap + New ticket to message admin.</p>`;
-    }
+      const cacheKey = `taskora_tasks_${taskOffset}`;
+      const cached = !force ? readCache(cacheKey) : null;
 
-    function backToSupportList(){ supportListView.style.display="block"; supportOpenGuard.style.display="none"; supportCreateView.style.display="none"; supportThreadView.style.display="none"; renderSupportList(); }
-    function handleNewTicketClick(){
-      const openTicket = supportTickets.find(t => t.status !== "closed");
-      if(openTicket){
-        activeOpenTicketId = openTicket.id;
-        openGuardTicketBox.innerHTML = `<strong>${esc(openTicket.subject)}</strong> <span class="badge ${esc(openTicket.status)}">#${esc(String(openTicket.id).slice(0,6))}</span>`;
-        supportListView.style.display="none"; supportOpenGuard.style.display="block";
-      } else {
-        newTicketMsg.value=""; newTicketImg.value=""; newTicketImgData=""; newTicketImgPreview.style.display="none"; setMsg("supportMsg","","");
-        supportListView.style.display="none"; supportCreateView.style.display="block";
-      }
-    }
-    async function closeAndStartNewTicket(){ if(activeOpenTicketId) await closeTicketById(activeOpenTicketId); handleNewTicketClick(); }
-
-    async function handleTicketFilePick(ev, mode){
-      const file = ev.target.files?.[0]; if(!file) return;
       try {
-        const dataUrl = await compressImageFile(file);
-        if(mode === "new"){ newTicketImgData = dataUrl; newTicketImgPreview.src = dataUrl; newTicketImgPreview.style.display = "block"; setMsg("supportMsg","",""); }
-        else { replyImgData = dataUrl; replyImgPreview.src = dataUrl; replyImgPreview.style.display = "block"; setMsg("threadMsg","",""); }
-      } catch(err){
-        if(mode === "new") setMsg("supportMsg", err.message, "err");
-        else setMsg("threadMsg", err.message, "err");
+        let rows = cached;
+        if (!rows) {
+          const { data, error } = await dedupeFetch(cacheKey, () =>
+            sb.from("tasks")
+              .select("*")
+              .eq("status", "active")
+              .order("reward", { ascending: false })
+              .range(taskOffset, taskOffset + PAGE_SIZE - 1)
+          );
+          if (error) throw error;
+          rows = data || [];
+          writeCache(cacheKey, rows);
+        }
+
+        if (reset) tasksPool = rows;
+        else {
+          const seen = new Set(tasksPool.map(x => x.id));
+          for (const r of rows) if (!seen.has(r.id)) tasksPool.push(r);
+        }
+
+        taskOffset += rows.length;
+        hasMoreTasks = rows.length === PAGE_SIZE;
+      } catch (err) {
+        if (!tasksPool.length) {
+          // Safe fallback empty state without blocking UI
+          tasksPool = [];
+        }
+        console.warn("Tasks load fallback:", err?.message || err);
+      } finally {
+        isLoadingTasks = false;
+        renderPlatformChips();
+        renderTaskHub();
+        renderHomeStats();
       }
     }
 
-    async function createSupportTicket(){
-      if(!currentUser) return setMsg("supportMsg","Please sign in first.","err");
-      const subject = newTicketTopic.value, text = newTicketMsg.value.trim();
-      if(!text && !newTicketImgData) return setMsg("supportMsg","Write a message or attach a screenshot.","err");
-      btnCreateTicket.disabled = true; setMsg("supportMsg","Sending...","ok");
-      const ticket = {
-        id: "t_" + Date.now() + "_" + Math.random().toString(36).slice(2,6),
-        user_id: currentUser.id, email: currentUser.email || "",
-        subject, status: "pending", updated_at: new Date().toISOString(),
-        messages: [{ sender: "user", text, image: newTicketImgData || null, at: new Date().toISOString() }]
-      };
-      const { error } = await sb.from("support_tickets").insert(ticket);
-      btnCreateTicket.disabled = false;
-      if(error){
-        const local = loadLocalSupport();
-        local.unshift({ ...ticket, _localOnly: true });
-        saveLocalSupport(local);
-        supportTickets = local;
-        setMsg("supportMsg", "Saved locally (server table/policy pending): " + error.message, "err");
-        openTicketThread(ticket.id);
-        return;
-      }
-      await fetchSupportTickets();
-      openTicketThread(ticket.id);
+    async function loadMySubmissions(force = false){
+      if (!currentUser) return;
+      const key = `taskora_subs_${currentUser.id}`;
+      const cached = !force ? readCache(key) : null;
+      if (cached) { mySubmissions = cached; return; }
+      try {
+        const { data, error } = await dedupeFetch(key, () =>
+          sb.from("task_submissions")
+            .select("*")
+            .eq("user_id", currentUser.id)
+            .order("created_at", { ascending: false })
+            .limit(200)
+        );
+        if (!error && Array.isArray(data)) {
+          mySubmissions = data;
+          writeCache(key, data);
+        }
+      } catch {}
     }
 
-    function openTicketThread(id){
-      const t = supportTickets.find(x => x.id === id); if(!t) return;
-      activeTicketId = id;
-      supportListView.style.display="none"; supportOpenGuard.style.display="none"; supportCreateView.style.display="none"; supportThreadView.style.display="block";
-      threadTitle.textContent = `${t.subject} (#${String(t.id).slice(0,6)})`;
-      threadStatusBadge.className = `badge ${esc(t.status)}`; threadStatusBadge.textContent = t.status;
-      replyInput.value=""; replyImgData=""; replyImgPreview.style.display="none"; setMsg("threadMsg","","");
-      const msgs = Array.isArray(t.messages) ? t.messages : [];
-      threadMessages.innerHTML = msgs.map(m => `
-        <div class="chat-bubble ${m.sender === 'staff' ? 'staff' : 'user'}">
-          <strong>${m.sender === 'staff' ? 'Support' : 'You'}</strong>
-          <div style="margin-top:4px;white-space:pre-wrap;">${esc(m.text || "")}</div>
-          ${m.image ? `<img class="chat-img" src="${m.image}" alt="Screenshot" />` : ""}
-          <div class="muted" style="margin-top:6px;font-size:.72rem;">${new Date(m.at || Date.now()).toLocaleString()}</div>
+    async function loadProfile(){
+      if (!currentUser) return;
+      try {
+        const { data } = await sb.from("profiles").select("*").eq("id", currentUser.id).single();
+        if (data) {
+          profile = {
+            ...data,
+            balance: Number(data.balance || 0),
+            linked_accounts: data.linked_accounts && typeof data.linked_accounts === "object" ? data.linked_accounts : {}
+          };
+        }
+      } catch {}
+    }
+
+    async function forceRefreshAll(){
+      sessionStorage.clear();
+      await Promise.allSettled([loadProfile(), loadMySubmissions(true)]);
+      await loadTasksPage({ reset: true, force: true });
+      renderMyTasks();
+    }
+
+    function renderPlatformChips(){
+      const linked = getLinkedAccounts();
+      const totalLinkedAvail = getAvailableTasksForPlatform("all").length;
+      const chips = [
+        { id: "all", label: "All", count: totalLinkedAvail, short: "ALL", cls: "bg-x" },
+        ...PLATFORMS.map(p => ({
+          id: p.id,
+          label: p.name,
+          count: linked[p.id] ? getAvailableTasksForPlatform(p.id).length : 0,
+          short: p.short,
+          cls: p.cls
+        }))
+      ];
+
+      platformChips.innerHTML = chips.map(c => `
+        <div class="chip ${selectedPlatform === c.id ? "active" : ""}" onclick="selectPlatformChip('${c.id}')">
+          <span>${esc(c.label)}</span>
+          <span class="cnt">${c.count}</span>
         </div>
       `).join("");
     }
 
-    async function sendTicketReply(){
-      const t = supportTickets.find(x => x.id === activeTicketId); if(!t) return;
-      const text = replyInput.value.trim();
-      if(!text && !replyImgData) return setMsg("threadMsg","Type a message or pick an image.","err");
-      btnSendReply.disabled = true;
-      const msgs = Array.isArray(t.messages) ? [...t.messages] : [];
-      msgs.push({ sender: "user", text, image: replyImgData || null, at: new Date().toISOString() });
-      const updatedAt = new Date().toISOString();
-      const { error } = await sb.from("support_tickets").update({ messages: msgs, status: "pending", updated_at: updatedAt }).eq("id", t.id).eq("user_id", currentUser.id);
-      btnSendReply.disabled = false;
-      if(error){
-        t.messages = msgs; t.status = "pending"; t.updated_at = updatedAt; t._localOnly = true;
-        saveLocalSupport(supportTickets);
-        setMsg("threadMsg", "Saved locally: " + error.message, "err");
-        openTicketThread(t.id);
+    function selectPlatformChip(id){
+      selectedPlatform = id;
+      renderPlatformChips();
+      renderTaskHub();
+    }
+
+    function renderTaskSkeletons(){
+      taskFeed.innerHTML = `<div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>`;
+    }
+
+    function renderTaskHub(){
+      const linked = getLinkedAccounts();
+      const igInfo = getInstagramQuotaInfo();
+
+      igLimitBanner.innerHTML = igInfo.locked
+        ? `<div class="limit-banner">Instagram 30-minute limit reached (50/50). Next unlock in ${formatRemaining(igInfo.remainingMs)}.</div>`
+        : "";
+
+      const isAll = selectedPlatform === "all";
+      const plat = isAll ? { name: "All networks", short: "ALL", cls: "bg-x" } : platById(selectedPlatform);
+      hubIcon.className = `net-icon ${plat.cls}`;
+      hubIcon.textContent = plat.short;
+      hubTitle.textContent = plat.name;
+
+      if (!isAll && !linked[selectedPlatform]) {
+        hubSub.textContent = `Link ${plat.name} to receive tasks`;
+        taskFeed.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🔗</div>
+            <strong>No ${esc(plat.name)} account linked</strong>
+            <div class="muted" style="margin-top:6px;">Link your ${esc(plat.name)} handle first so tasks accumulate here.</div>
+            <button class="primary" style="margin-top:14px;" onclick="openLinkSheet('${esc(selectedPlatform)}')">Link ${esc(plat.name)}</button>
+          </div>
+        `;
+        loadMoreBtn.style.display = "none";
         return;
       }
-      await fetchSupportTickets();
-      openTicketThread(t.id);
+
+      let list = getAvailableTasksForPlatform(selectedPlatform);
+      const tFilter = typeFilter.value;
+      if (tFilter !== "all") {
+        list = list.filter(t => String(t.type || "follow").toLowerCase().includes(tFilter));
+      }
+      if (sortFilter.value === "newest") {
+        list = [...list].sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+      } else {
+        list = [...list].sort((a, b) => Number(b.reward || 0) - Number(a.reward || 0));
+      }
+
+      const linkedCount = Object.keys(linked).length;
+      hubSub.textContent = isAll
+        ? `${list.length} tasks across ${linkedCount} linked network(s)`
+        : `${list.length} tasks • ${esc(linked[selectedPlatform])}`;
+
+      if (!list.length) {
+        const altCards = PLATFORMS
+          .filter(p => linked[p.id] && p.id !== selectedPlatform)
+          .map(p => {
+            const cnt = getAvailableTasksForPlatform(p.id).length;
+            return `<div class="alt-net-card" onclick="selectPlatformChip('${p.id}')"><strong>${esc(p.name)}</strong><div class="muted">${cnt} tasks</div></div>`;
+          }).join("");
+
+        taskFeed.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">☑️</div>
+            <strong>No tasks on ${esc(plat.name)} right now</strong>
+            <div class="muted" style="margin-top:6px;">Completed quotas are removed automatically. Check other linked networks:</div>
+            ${altCards ? `<div class="alt-net-grid">${altCards}</div>` : ""}
+          </div>
+        `;
+        loadMoreBtn.style.display = hasMoreTasks ? "block" : "none";
+        return;
+      }
+
+      taskFeed.innerHTML = list.map(t => {
+        const p = platById((t.platform || "instagram").toLowerCase());
+        const left = Number(t.places_left ?? t.remaining ?? 0);
+        const typeLabel = t.title || `${(t.type || "Follow").replace(/^./, c => c.toUpperCase())} on ${p.name}`;
+        const handle = t.target_handle || t.target_url || "";
+        return `
+          <div class="task-card" onclick="openTaskSheet('${esc(t.id)}')">
+            <div class="task-card-left">
+              <div class="net-icon ${p.cls}">${p.short}</div>
+              <div class="task-meta">
+                <div class="task-title">${esc(typeLabel)}</div>
+                <div class="task-sub">${esc(handle)}${left ? ` • ${left} left` : ""}</div>
+              </div>
+            </div>
+            <div class="task-reward">
+              <strong>$${Number(t.reward || 0).toFixed(4)}</strong>
+              <span>${esc((t.type || "follow").toUpperCase())}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      loadMoreBtn.style.display = hasMoreTasks ? "block" : "none";
     }
 
-    async function closeTicketById(id){
-      await sb.from("support_tickets").update({ status: "closed", updated_at: new Date().toISOString() }).eq("id", id).eq("user_id", currentUser.id);
-      const local = loadLocalSupport().map(x => x.id === id ? { ...x, status: "closed" } : x);
-      saveLocalSupport(local);
-      await fetchSupportTickets();
+    async function loadMoreTasks(){
+      await loadTasksPage({ reset: false, force: true });
     }
-    async function closeActiveTicket(){ if(!activeTicketId) return; await closeTicketById(activeTicketId); openTicketThread(activeTicketId); }
 
-    // AUTH & SYNC
-    async function signUp(){
-      const username = regUsername.value.trim(), email = regEmail.value.trim(), password = regPass.value, invite = regInvite.value.trim();
-      if(!email || password.length < 6) return setMsg("authMsg","Enter a valid email and password (min 6 chars).","err");
-      btnSignUp.disabled = true;
-      const { error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: `${location.origin}${location.pathname}`, data: { username, invited_by: invite || null } } });
-      btnSignUp.disabled = false;
-      if (error) return setMsg("authMsg", error.message, "err");
-      setMsg("authMsg", "AI Guard: Check your email and click Confirm to return here and sign in.", "ok");
+    function openTaskSheet(taskId){
+      const task = tasksPool.find(t => String(t.id) === String(taskId));
+      if (!task) return;
+      activeTask = task;
+
+      const platId = (task.platform || "instagram").toLowerCase();
+      const p = platById(platId);
+      const linkedHandle = getLinkedAccounts()[platId] || "";
+      const igInfo = platId === "instagram" ? getInstagramQuotaInfo() : { locked: false, remainingMs: 0 };
+      const left = Number(task.places_left ?? task.remaining ?? 0);
+      const url = task.target_url || `https://www.${platId}.com/${String(task.target_handle || "").replace(/^@/, "")}`;
+
+      if (igInfo.locked) {
+        taskSheetBody.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Instagram Limit Reached</strong>
+            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeTaskSheet()">✕</button>
+          </div>
+          <div class="limit-banner" style="margin-top:14px;">
+            You completed 50 Instagram tasks in 30 minutes. Please wait ${formatRemaining(igInfo.remainingMs)} for new tasks.
+          </div>
+        `;
+        taskSheet.classList.add("open");
+        return;
+      }
+
+      taskSheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <div class="net-icon ${p.cls}">${p.short}</div>
+            <div style="min-width:0;">
+              <strong style="display:block;">${esc(task.title || `Task on ${p.name}`)}</strong>
+              <span class="muted">${esc(task.target_handle || url)}</span>
+            </div>
+          </div>
+          <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeTaskSheet()">✕</button>
+        </div>
+
+        <div class="stat-strip">
+          <div class="stat-box"><span>Reward</span><strong>$${Number(task.reward || 0).toFixed(4)}</strong></div>
+          <div class="stat-box"><span>Account</span><strong>${esc(linkedHandle)}</strong></div>
+          <div class="stat-box"><span>Places Left</span><strong>${left || "Open"}</strong></div>
+        </div>
+
+        <div class="step-box active-step">
+          <strong>1. Open link & complete ${esc(task.type || "action")}</strong>
+          <div class="link-box">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(url)}</span>
+            <button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="window.open('${esc(url)}','_blank','noopener')">Open ↗</button>
+          </div>
+        </div>
+
+        <div class="step-box">
+          <strong>2. Confirm completion</strong>
+          <div class="muted" style="margin-top:4px;">Wait 5 seconds after opening, then submit for auto-review. No screenshot required.</div>
+        </div>
+
+        <button class="primary" id="checkBtn" style="margin-top:14px;" disabled onclick="submitTaskReview()">Check in 5 s</button>
+        <div class="msg" id="sheetMsg"></div>
+      `;
+
+      taskSheet.classList.add("open");
+      startFiveSecCountdown();
     }
+
+    function startFiveSecCountdown(){
+      clearInterval(countdownTimer);
+      let leftSec = 5;
+      const btn = document.getElementById("checkBtn");
+      if (!btn) return;
+      btn.textContent = `Check in ${leftSec} s`;
+      countdownTimer = setInterval(() => {
+        leftSec -= 1;
+        if (!document.getElementById("checkBtn")) { clearInterval(countdownTimer); return; }
+        if (leftSec > 0) {
+          btn.textContent = `Check in ${leftSec} s`;
+        } else {
+          clearInterval(countdownTimer);
+          btn.disabled = false;
+          btn.textContent = "Confirm & Submit Task";
+        }
+      }, 1000);
+    }
+
+    function closeTaskSheet(){
+      clearInterval(countdownTimer);
+      taskSheet.classList.remove("open");
+      activeTask = null;
+    }
+
+    async function submitTaskReview(){
+      if (!activeTask || !currentUser) return;
+      const btn = document.getElementById("checkBtn");
+      const msg = document.getElementById("sheetMsg");
+      if (btn) btn.disabled = true;
+
+      const platId = (activeTask.platform || "instagram").toLowerCase();
+      if (platId === "instagram" && getInstagramQuotaInfo().locked) {
+        if (msg) { msg.className = "msg err"; msg.textContent = "Instagram 30-minute 50-task limit reached."; }
+        return;
+      }
+
+      const submission = {
+        user_id: currentUser.id,
+        task_id: activeTask.id,
+        platform: platId,
+        reward: Number(activeTask.reward || 0),
+        status: "review",
+        created_at: new Date().toISOString()
+      };
+
+      try {
+        const { error } = await sb.from("task_submissions").insert(submission);
+        if (error) throw error;
+
+        // Decrement places_left if available so completed quotas disappear
+        const currentLeft = Number(activeTask.places_left ?? activeTask.remaining ?? 0);
+        if (currentLeft > 0) {
+          const nextLeft = Math.max(0, currentLeft - 1);
+          await sb.from("tasks").update({
+            places_left: nextLeft,
+            status: nextLeft === 0 ? "completed" : "active"
+          }).eq("id", activeTask.id);
+        }
+
+        mySubmissions.unshift(submission);
+        tasksPool = tasksPool.filter(t => t.id !== activeTask.id);
+        sessionStorage.removeItem(`taskora_subs_${currentUser.id}`);
+
+        const nextCandidate = getAvailableTasksForPlatform(selectedPlatform)[0];
+        taskSheetBody.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Task On Review</strong>
+            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeTaskSheet()">✕</button>
+          </div>
+          <div class="step-box active-step" style="margin-top:12px;">
+            <div>✓ Verified by Taskora check. Reward is credited after approval.</div>
+          </div>
+          <div class="row" style="margin-top:14px;">
+            ${nextCandidate ? `<button class="primary" onclick="openTaskSheet('${esc(nextCandidate.id)}')">Next task →</button>` : ""}
+            <button class="ghost" onclick="closeTaskSheet();switchTab('mytasks');">Open My tasks</button>
+          </div>
+        `;
+
+        renderPlatformChips();
+        renderTaskHub();
+        renderHomeStats();
+      } catch (err) {
+        if (msg) { msg.className = "msg err"; msg.textContent = err?.message || "Could not submit task."; }
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    function openLinkSheet(platformId){
+      linkingPlatformId = platformId;
+      const p = platById(platformId);
+      linkSheetTitle.textContent = `Link ${p.name}`;
+      linkHandleInput.value = getLinkedAccounts()[platformId] || "";
+      linkMsg.textContent = "";
+      linkSheet.classList.add("open");
+    }
+
+    function closeLinkSheet(){
+      linkSheet.classList.remove("open");
+      linkingPlatformId = null;
+    }
+
+    async function saveLinkedAccount(){
+      if (!linkingPlatformId || !currentUser) return;
+      const handle = linkHandleInput.value.trim();
+      if (!handle) { linkMsg.className = "msg err"; linkMsg.textContent = "Enter a valid handle."; return; }
+      const nextLinked = { ...getLinkedAccounts(), [linkingPlatformId]: handle };
+      profile.linked_accounts = nextLinked;
+      try {
+        await sb.from("profiles").update({ linked_accounts: nextLinked }).eq("id", currentUser.id);
+      } catch {}
+      closeLinkSheet();
+      renderHomeNetGrid();
+      renderPlatformChips();
+      renderTaskHub();
+      renderHomeStats();
+    }
+
+    function renderHomeNetGrid(){
+      const linked = getLinkedAccounts();
+      homeNetGrid.innerHTML = PLATFORMS.map(p => {
+        const isLinked = Boolean(linked[p.id]);
+        const cnt = isLinked ? getAvailableTasksForPlatform(p.id).length : 0;
+        return `
+          <div class="net-tile ${isLinked ? "linked" : ""}" onclick="${isLinked ? `selectPlatformChip('${p.id}');switchTab('tasks')` : `openLinkSheet('${p.id}')`}">
+            <div class="net-icon ${p.cls}">${p.short}</div>
+            <strong>${esc(p.name)}</strong>
+            <span class="sub-lbl">${isLinked ? `${cnt} tasks` : "Tap to link"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHomeStats(){
+      const linkedCount = Object.keys(getLinkedAccounts()).length;
+      const igInfo = getInstagramQuotaInfo();
+      homeBal.textContent = `$${Number(profile.balance || 0).toFixed(4)}`;
+      walletBal.textContent = `$${Number(profile.balance || 0).toFixed(4)}`;
+      homeDone.textContent = String(mySubmissions.length);
+      homeLinked.textContent = `${linkedCount}/${PLATFORMS.length}`;
+      homeIgQuota.textContent = `${igInfo.used}/${igInfo.limit}`;
+    }
+
+    function renderMyTasks(){
+      if (!mySubmissions.length) {
+        myTasksList.innerHTML = `<div class="muted" style="margin-top:10px;">No submissions yet.</div>`;
+        return;
+      }
+      myTasksList.innerHTML = mySubmissions.map(s => {
+        const p = platById(s.platform || "instagram");
+        return `
+          <div class="task-card" style="cursor:default;">
+            <div class="task-card-left">
+              <div class="net-icon ${p.cls}">${p.short}</div>
+              <div class="task-meta">
+                <div class="task-title">${esc(p.name)} Task</div>
+                <div class="task-sub">$${Number(s.reward || 0).toFixed(4)} • ${new Date(s.created_at || Date.now()).toLocaleString()}</div>
+              </div>
+            </div>
+            <span class="badge pending">${esc(s.status || "review")}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
     async function signIn(){
-      const email = loginEmail.value.trim(), password = loginPass.value;
-      if(!email || !password) return setMsg("authMsg","Enter email and password.","err");
-      btnSignIn.disabled = true; setMsg("authMsg","Signing in...","ok");
-      const { data, error } = await sb.auth.signInWithPassword({ email, password });
-      btnSignIn.disabled = false;
-      if(error) return setMsg("authMsg", error.message, "err");
-      if(!data.user.email_confirmed_at){ await sb.auth.signOut(); return setMsg("authMsg","AI Guard: Confirm from your email first.","err"); }
-      await enterApp(data.user, true);
-    }
-    async function signOut(){ isSigningOut = true; try { sessionStorage.clear(); } catch(_){} await sb.auth.signOut(); isSigningOut = false; showAuthView("Signed out.", "ok"); }
-
-    async function enterApp(user, forceSync = false){
-      currentUser = user; authView.style.display="none"; appView.style.display="block"; bottomNav.style.display="grid"; topActions.style.display="flex";
-      if(appView.dataset.init !== "1"){ appView.dataset.init = "1"; switchTab("home"); }
-      const email = user.email || "", cachedProf = readCache(`tk_prof_${user.id}`);
-      currentProfile = cachedProf || { email, role: "worker", balance: 0 };
-      const displayName = (currentProfile.email || email).split("@")[0];
-      profName.textContent = displayName; moreAvatar.textContent = displayName.slice(0, 2).toUpperCase() || "TK";
-      applyBalanceUI(currentProfile.balance || 0); renderNews(); await syncAll(forceSync);
+      authMsg.textContent = "";
+      const { data, error } = await sb.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPass.value });
+      if (error) { authMsg.className = "msg err"; authMsg.textContent = error.message; return; }
+      await bootUser(data.user);
     }
 
-    async function syncAll(force = false){
-      if(!currentUser) return;
-      if(syncPromise) return syncPromise;
-      if(!force && Date.now() - lastSyncAt < CACHE_TTL_MS) return;
-      syncPromise = (async () => {
-        try {
-          await Promise.allSettled([loadProfile(force), loadOrders(force), loadSubs(force), loadWalletData(force), loadLinkedAccounts(force)]);
-          lastSyncAt = Date.now();
-        } finally { syncPromise = null; }
-      })();
-      return syncPromise;
+    async function signUp(){
+      authMsg.textContent = "";
+      const { error } = await sb.auth.signUp({ email: authEmail.value.trim(), password: authPass.value });
+      if (error) { authMsg.className = "msg err"; authMsg.textContent = error.message; return; }
+      authMsg.className = "msg ok"; authMsg.textContent = "Account created. Check email or sign in.";
     }
 
-    async function loadProfile(force = false){
-      if(!currentUser) return;
-      const cached = !force && readCache(`tk_prof_${currentUser.id}`);
-      if(cached){ currentProfile = cached; applyBalanceUI(cached.balance || 0); }
-      return coalesce(`prof_${currentUser.id}`, async () => {
-        try {
-          const { data: p } = await withRetry(() => sb.from("profiles").select("*").eq("id", currentUser.id).single(), 1);
-          if(p){ currentProfile = p; writeCache(`tk_prof_${currentUser.id}`, p); const displayName = (p.email || currentUser.email).split("@")[0]; profName.textContent = displayName; moreAvatar.textContent = displayName.slice(0, 2).toUpperCase() || "TK"; applyBalanceUI(p.balance || 0); }
-        } catch(_){}
-      });
+    async function signOut(){
+      await sb.auth.signOut();
+      location.reload();
     }
 
-    async function bootApp(){
-      applyTheme(); applyUserMode();
-      let savedLang = "en"; try { savedLang = localStorage.getItem(LANG_KEY) || "en"; } catch(_){}
-      applyLanguage(savedLang);
-      if(bootPromise) return bootPromise;
-      bootPromise = (async () => {
-        applyNewsDismissState(); await loadLiveStats();
-        const { data:{ session } } = await sb.auth.getSession();
-        const user = session?.user;
-        if(!user){ showAuthView(); return; }
-        await enterApp(user, false);
-      })().finally(() => { bootPromise = null; });
-      return bootPromise;
+    async function bootUser(user){
+      currentUser = user;
+      authCard.style.display = "none";
+      appShell.style.display = "block";
+      walletEmail.textContent = user.email || "";
+      await Promise.allSettled([loadProfile(), loadMySubmissions()]);
+      renderHomeNetGrid();
+      renderHomeStats();
+      renderMyTasks();
+      await loadTasksPage({ reset: true });
     }
 
-    function getNewsItems(){ try { const raw = localStorage.getItem("taskora_news_v1"); if(raw) return JSON.parse(raw); } catch(_){} return [{ text:"1st unlink FREE · 2nd unlink $1.00 from balance", date:"Yesterday" }, { text:"Payout address stays locked after payout until unlocked", date:"Today" }]; }
-    function renderNews(){ const items = getNewsItems(); newsTickerText.textContent = items[0]?.text || "No news"; newsTickerDate.textContent = items[0]?.date || ""; const html = items.slice(0,4).map(n=>`<div class="list-row"><div><strong>${esc(n.text)}</strong></div><span class="muted">${esc(n.date)}</span></div>`).join(""); homeNewsList.innerHTML = html; sheetNewsList.innerHTML = html; applyNewsDismissState(); }
-    function openNewsSheet(){ closeSheets(); newsSheetTitle.textContent = "News & Rules"; renderNews(); newsSheet.classList.add("open"); }
-    function openPayoutGuideSheet(){ closeSheets(); newsSheetTitle.textContent = "How payouts work"; sheetNewsList.innerHTML = `<div class="list-row"><div><strong>1. Add once</strong><div class="muted">Save your payout address per network (BEP20, TON, Tron).</div></div></div><div class="list-row"><div><strong>2. Admin review</strong><div class="muted">Withdraw requests go straight to admin queue.</div></div></div><div class="list-row"><div><strong>3. Lock &amp; Unlock</strong><div class="muted">Once paid, the address is locked.</div></div></div>`; newsSheet.classList.add("open"); }
-    function renderReferralsCard(refLink){ moreDetailCard.className="ref-card"; moreDetailCard.style.display="block"; moreDetailCard.innerHTML=`<h3 style="margin:0 0 4px;">Referrals</h3><div class="muted">Share your invite link:</div><div class="ref-code-box"><span class="ref-link-text" id="refLinkText">${esc(refLink)}</span><button type="button" class="ghost ref-copy-btn" id="refCopyBtn" onclick="copyReferralLink()">Copy</button></div>`; }
-    async function copyReferralLink(){ const el=document.getElementById("refLinkText"),btn=document.getElementById("refCopyBtn"); if(!el)return; try{await navigator.clipboard.writeText(el.textContent||"");}catch(_){} if(btn){btn.textContent="Copied!";setTimeout(()=>btn.textContent="Copy",1500);} }
-    function openMoreTool(tool){ const uid=currentUser?.id?currentUser.id.slice(0,8):"guest"; if(tool==="referrals"){renderReferralsCard(`${location.origin}${location.pathname}?ref=${uid}`);}else{moreDetailCard.className="card";moreDetailCard.style.display="block";if(tool==="tools")moreDetailCard.innerHTML=`<h3 style="margin:0 0 6px;">Tools</h3><button type="button" class="ghost" onclick="syncAll(true)">Force Sync Data</button>`;else if(tool==="rules")moreDetailCard.innerHTML=`<h3 style="margin:0 0 6px;">Rules</h3><div class="muted">1. Original public profiles only.<br/>2. 1st unlink FREE, 2nd unlink $1.00, 7-day lock.</div>`;else moreDetailCard.innerHTML=`<h3 style="margin:0 0 6px;">Profile and security</h3><div class="muted">Email: ${esc(currentUser?.email||"")}</div>`;} }
-
-    function setChartRange(range){ chartRange=range; chip7d.classList.toggle("active",range==="7d"); chip30d.classList.toggle("active",range==="30d"); renderEarningsGraph(); }
-    function renderEarningsGraph(){ const now=Date.now(),dayMs=86400000,days=chartRange==="7d"?7:30; chartTitle.textContent=chartRange==="7d"?"LAST 7 DAYS":"LAST 30 DAYS"; const approved=allSubs.filter(s=>s.status==="approved"); const inRange=approved.filter(s=>(now-new Date(s.created_at||now).getTime())<=days*dayMs); const sum=inRange.reduce((a,b)=>a+Number(b.reward||0),0); chartSum.textContent=`+$${sum.toFixed(2)}`; chartCount.textContent=`${inRange.length} tasks`; const buckets=chartRange==="7d"?7:6,span=days/buckets; const vals=Array.from({length:buckets},(_,i)=>{const end=now-(buckets-1-i)*span*dayMs,start=end-span*dayMs;return approved.filter(s=>{const t=new Date(s.created_at||now).getTime();return t>start&&t<=end;}).reduce((a,b)=>a+Number(b.reward||0),0);}); const maxVal=Math.max(0.05,...vals),w=360,h=132,padX=20,padTop=18,padBot=30,step=(w-padX*2)/(buckets-1); const pts=vals.map((v,i)=>[padX+i*step,padTop+(1-v/maxVal)*(h-padTop-padBot)]); const poly=pts.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" "); const area=`${padX},${h-padBot} ${poly} ${pts[pts.length-1][0].toFixed(1)},${h-padBot}`; const dots=pts.map((p,i)=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i===pts.length-1?5:3.2}" fill="${i===pts.length-1?'#f97316':'#fb923c'}"/><text x="${p[0].toFixed(1)}" y="${h-8}" fill="#9ca3af" font-size="10" text-anchor="middle">${chartRange==="7d"?`D${i+1}`:`${(i+1)*5}d`}</text>`).join(""); earningsChart.innerHTML=`<defs><linearGradient id="gGlow" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#f97316"/><stop offset="100%" stop-color="#fdba74"/></linearGradient><linearGradient id="gArea" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="rgba(249,115,22,.28)"/><stop offset="100%" stop-color="rgba(249,115,22,0)"/></linearGradient></defs><line x1="${padX}" y1="${h-padBot}" x2="${w-padX}" y2="${h-padBot}" stroke="rgba(128,128,128,.22)" stroke-width="1"/><polygon points="${area}" fill="url(#gArea)"/><polyline points="${poly}" fill="none" stroke="url(#gGlow)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>${dots}`; }
-
-    function getAccountMeta(platform){ const row=linkedAccounts.find(a=>a.platform.toLowerCase()===platform.toLowerCase()); const now=Date.now(),cooldownUntil=row?.cooldown_until?new Date(row.cooldown_until).getTime():0; const unlinkCount=Number(row?.change_count||0); return {row,locked:cooldownUntil>now,daysLeft:cooldownUntil>now?Math.ceil((cooldownUntil-now)/86400000):0,unlinkCount,nextFee:unlinkCount===0?0:SECOND_UNLINK_FEE}; }
-    async function loadLinkedAccounts(force=false){ if(!currentUser)return; const cached=!force&&readCache(`tk_links_${currentUser.id}`); if(cached){linkedAccounts=cached;renderHomeNetworks();renderTaskChipsAndList();} return coalesce(`links_${currentUser.id}`,async()=>{try{const{data,error}=await withRetry(()=>sb.from("linked_accounts").select("*").eq("user_id",currentUser.id),1);if(error)return;linkedAccounts=data||[];writeCache(`tk_links_${currentUser.id}`,linkedAccounts);renderHomeNetworks();renderTaskChipsAndList();}catch(_){}}); }
-    function renderHomeNetworks(){ const top5=SOCIAL_NETS.slice(0,5),linkedCount=linkedAccounts.filter(a=>a.username).length; availSubtitle.textContent=`${allOrders.length} tasks open to you in ${Math.max(1,linkedCount)} networks`; const tiles=top5.map(n=>{const{row,locked,daysLeft}=getAccountMeta(n.id),active=Boolean(row&&row.username);const countTasks=allOrders.filter(o=>(o.platform||"").toLowerCase()===n.id.toLowerCase()).length;return `<div class="net-tile ${active?'linked':''} ${locked?'locked':''}" onclick="openAccountPopup('${n.id}')">${(!active||locked)?`<span class="lock-ic">${locked?'⏳':'🔒'}</span>`:''}<span class="net-icon ${n.bgClass}">${ICONS[n.key]}</span><strong>${n.id}</strong><span class="sub-lbl">${locked?`${daysLeft}d lock`:(countTasks?`${countTasks} tasks`:(active?`@${esc(row.username)}`:'Link'))}</span></div>`;}).join(""); homeNetGrid.innerHTML=tiles+`<div class="net-tile" onclick="openAccountsPickerSheet()"><strong style="font-size:1.25rem;margin:0;">+18</strong><span class="sub-lbl">more networks</span></div>`; }
-    function openAccountsPickerSheet(){ closeSheets(); pickerRows.innerHTML=SOCIAL_NETS.map(n=>{const{row,locked,daysLeft,unlinkCount}=getAccountMeta(n.id);return `<div class="list-row" style="cursor:pointer;" onclick="openAccountPopup('${n.id}')"><div style="display:flex;align-items:center;gap:10px;"><span class="net-icon ${n.bgClass}">${ICONS[n.key]}</span><div><strong>${n.id}</strong><div class="muted">${row?.username?`@${esc(row.username)}`:'Not linked'} · ${unlinkCount}/${MAX_UNLINKS} unlinks</div></div></div><span class="badge ${locked?'rejected':(row?.username?'approved':'')}">${locked?`${daysLeft}d lock`:(row?.username?'Linked':'Link')}</span></div>`;}).join(""); accountsPickerSheet.classList.add("open"); }
-    function makeBioCode(platform,handle){ const base=`${currentUser?.id||"u"}_${platform}_${handle}`.split("").reduce((a,c)=>((a*31)+c.charCodeAt(0))%1000000,7); return `prs_${String(base).padStart(6,"0")}`; }
-    function openAccountPopup(platform){ closeSheets(); popupPlatform=platform; const net=SOCIAL_NETS.find(n=>n.id.toLowerCase()===platform.toLowerCase())||SOCIAL_NETS[0]; const{row,locked,daysLeft,unlinkCount,nextFee}=getAccountMeta(net.id); popupNetIcon.className=`net-icon ${net.bgClass}`; popupNetIcon.innerHTML=ICONS[net.key]; popupNetTitle.textContent=net.id; popupNetSub.textContent=`${row?.username?`@${row.username}`:'Not linked'} · ${unlinkCount}/${MAX_UNLINKS} unlinks`; linkedBannerTitle.textContent=`${net.id} is linked`; popupFindTasksBtn.textContent=`Find ${net.id} tasks →`; popupUnlinkConfirm.style.display="none"; popupStep2.style.display="none"; setMsg("popupMsg","",""); const isLinked=Boolean(row&&row.username); popupLinkedView.style.display=isLinked?"block":"none"; popupRemoveBtn.disabled=locked; popupRemoveBtn.textContent=nextFee>0?`Remove ($${nextFee.toFixed(2)})`:"Remove (Free)"; if(locked){popupAiBox.style.display="block";popupAiBox.innerHTML=`AI Guard: ${net.id} has a ${daysLeft}-day lock after 2 unlinks.<br/><button type="button" class="primary" style="margin-top:8px;" onclick="forceOpenLinkStep()">Link new account ($${SECOND_UNLINK_FEE.toFixed(2)})</button>`;popupStep1.style.display="none";}else{popupAiBox.style.display="none";popupStep1.style.display=isLinked?"none":"block";step1Title.textContent=`Step 1: Enter ${net.id} username`;popupUsernameInput.value="";popupOriginalCheck.checked=false;} accountPopupSheet.classList.add("open"); }
-    function forceOpenLinkStep(){ popupAiBox.style.display="none";popupLinkedView.style.display="none";popupStep2.style.display="none";popupStep1.style.display="block";popupUsernameInput.value="";popupOriginalCheck.checked=false; }
-    function goToBioStep(){ const raw=popupUsernameInput.value.trim(),handle=normalizeHandle(raw); if(!/^[a-z0-9._-]{3,32}$/i.test(handle))return setMsg("popupMsg","Enter a valid public username (3–32 chars).","err"); if(!popupOriginalCheck.checked)return setMsg("popupMsg","Confirm original public account with 5+ posts.","err"); pendingRawHandle=raw;pendingHandle=handle;pendingBioCode=makeBioCode(popupPlatform,handle); bioCodeText.textContent=pendingBioCode;step2Handle.textContent=`@${handle} (${popupPlatform})`; bioInstructionText.textContent=`Put ${pendingBioCode} into your ${popupPlatform} Bio: Profile → Edit profile → Bio → Save.`; bioPastedCheck.checked=false;popupStep1.style.display="none";popupStep2.style.display="block";setMsg("popupMsg","",""); }
-    function backToStep1(){ popupStep2.style.display="none";popupStep1.style.display="block"; }
-    function copyBioCode(){ navigator.clipboard?.writeText(pendingBioCode);setMsg("popupMsg","Code copied.","ok"); }
-    function openPopupProfile(){ const net=SOCIAL_NETS.find(n=>n.id===popupPlatform);const{row}=getAccountMeta(popupPlatform);if(net&&row?.username)window.open(row.profile_url||`${net.baseUrl}${row.username}`,"_blank","noopener"); }
-    function openPopupTasks(){ const p=popupPlatform;closeSheets();openTasksForPlatform(p); }
-    function openPopupUnlinkConfirm(){ const{locked,daysLeft,nextFee}=getAccountMeta(popupPlatform);if(locked)return setMsg("popupMsg",`Locked for ${daysLeft} more day(s).`,"err");const bal=Number(currentProfile?.balance||0);if(nextFee===0){unlinkWarnTitle.textContent="Free Unlink (1 of 2)";unlinkWarnText.textContent=`Your first unlink on ${popupPlatform} is FREE.`;btnConfirmUnlink.disabled=false;}else{unlinkWarnTitle.textContent=`⚠ Warning: $${SECOND_UNLINK_FEE.toFixed(2)} Fee`;unlinkWarnText.textContent=`2nd unlink deducts $${SECOND_UNLINK_FEE.toFixed(2)} from your balance ($${bal.toFixed(4)}).`;btnConfirmUnlink.disabled=bal<SECOND_UNLINK_FEE;}popupUnlinkConfirm.style.display="block"; }
-    async function checkProfileAndLink(){ if(!currentUser||!popupPlatform)return;if(!bioPastedCheck.checked)return setMsg("popupMsg","Bio check failed: Confirm you pasted the code in your Bio and saved.","err");const{unlinkCount,locked}=getAccountMeta(popupPlatform),bal=Number(currentProfile?.balance||0),relinkFee=locked?SECOND_UNLINK_FEE:0;if(relinkFee>0&&bal<relinkFee)return setMsg("popupMsg",`Insufficient balance. Need $${relinkFee.toFixed(2)}.`,"err");btnCheckProfile.disabled=true;setMsg("popupMsg","AI checking profile & Bio code...","ok");await new Promise(r=>setTimeout(r,650));if(relinkFee>0){const newBal=Math.max(0,Number((bal-relinkFee).toFixed(4)));const{error:balErr}=await sb.from("profiles").update({balance:newBal}).eq("id",currentUser.id);if(balErr){btnCheckProfile.disabled=false;return setMsg("popupMsg",balErr.message,"err");}applyBalanceUI(newBal);}const{error}=await sb.from("linked_accounts").upsert({user_id:currentUser.id,platform:popupPlatform,username:pendingHandle,profile_url:/^https?:\/\//i.test(pendingRawHandle)?pendingRawHandle:null,status:"verified",change_count:unlinkCount,cooldown_until:null},{onConflict:"user_id,platform"});btnCheckProfile.disabled=false;if(error)return setMsg("popupMsg",error.message,"err");await loadLinkedAccounts(true);openAccountPopup(popupPlatform);setMsg("popupMsg",`Verified & linked @${pendingHandle}.`,"ok"); }
-    async function confirmPopupUnlink(){ if(!currentUser||!popupPlatform)return;const{unlinkCount,nextFee}=getAccountMeta(popupPlatform),bal=Number(currentProfile?.balance||0);if(nextFee>0&&bal<nextFee)return setMsg("popupMsg",`Insufficient balance. Need $${nextFee.toFixed(2)}.`,"err");btnConfirmUnlink.disabled=true;const nextCount=unlinkCount+1,nextCooldown=nextCount>=MAX_UNLINKS?new Date(Date.now()+COOLDOWN_DAYS*86400000).toISOString():null;if(nextFee>0){const newBal=Math.max(0,Number((bal-nextFee).toFixed(4)));const{error:balErr}=await sb.from("profiles").update({balance:newBal}).eq("id",currentUser.id);if(balErr){btnConfirmUnlink.disabled=false;return setMsg("popupMsg",balErr.message,"err");}applyBalanceUI(newBal);}const{error}=await sb.from("linked_accounts").update({username:"",profile_url:null,status:"unlinked",change_count:nextCount,cooldown_until:nextCooldown}).eq("user_id",currentUser.id).eq("platform",popupPlatform);btnConfirmUnlink.disabled=false;if(error)return setMsg("popupMsg",error.message,"err");await loadLinkedAccounts(true);openAccountPopup(popupPlatform);setMsg("popupMsg",nextFee>0?`Unlinked & $${nextFee.toFixed(2)} deducted.`:"Free unlink complete.","ok"); }
-
-    async function loadOrders(force=false){ const cached=!force&&readCache("tk_orders");if(cached){allOrders=cached;renderHomeNetworks();renderTaskChipsAndList();}return coalesce("orders",async()=>{try{const{data,error}=await withRetry(()=>sb.from("orders").select("*").order("created_at",{ascending:false}).limit(100),1);if(error)return;allOrders=data||[];writeCache("tk_orders",allOrders);renderHomeNetworks();renderTaskChipsAndList();}catch(_){}}); }
-    function renderTaskChipsAndList(){ const linkedSet=new Set(linkedAccounts.filter(a=>a.username).map(a=>a.platform.toLowerCase()));taskPlatformChips.innerHTML=["all",...SOCIAL_NETS.map(n=>n.id)].map(c=>`<div class="chip ${taskPlatformFilter.toLowerCase()===c.toLowerCase()?'active':''}" onclick="premiumOnlyFilter=false;taskPlatformFilter='${c}';renderTaskChipsAndList();">${c==="all"?"All":esc(c)}</div>`).join("");let filtered=taskPlatformFilter==="all"?allOrders:allOrders.filter(o=>(o.platform||"").toLowerCase()===taskPlatformFilter.toLowerCase());if(premiumOnlyFilter)filtered=filtered.filter(o=>Number(o.reward_per_task||0)>=0.05||Boolean(o.is_premium));tasksHeading.textContent=premiumOnlyFilter?"Premium Tasks":(taskPlatformFilter==="all"?"Tasks":`${taskPlatformFilter} Tasks`);taskFilterHint.textContent=premiumOnlyFilter?"Showing high-reward premium tasks":"Showing all open tasks";ordersContainer.innerHTML=filtered.length?filtered.map(o=>{const ok=linkedSet.has((o.platform||"").toLowerCase());return `<div class="task-item"><div><strong>${esc(o.platform)}</strong> — ${esc(o.task_type)}<div class="muted">${esc(o.remaining_qty)}/${esc(o.total_qty)} left</div></div>${ok?`<button type="button" class="primary" style="width:auto;margin:0;" onclick="submitProof('${esc(o.id)}')">$${Number(o.reward_per_task||0).toFixed(2)}</button>`:`<button type="button" class="ghost" style="width:auto;margin:0;" onclick="openAccountPopup('${esc(o.platform)}')">🔒 Link</button>`}</div>`;}).join(""):`<p class="muted" style="margin-top:12px;">No open tasks for this filter right now.</p>`; }
-    async function submitProof(orderId){ const proof_text=prompt("Enter proof:");if(!proof_text)return;await sb.from("submissions").insert({order_id:orderId,worker_id:currentUser.id,proof_text,status:"pending"});await loadSubs(true);switchTab("mytasks"); }
-
-    async function loadSubs(force=false){ if(!currentUser)return;const cached=!force&&readCache(`tk_subs_${currentUser.id}`);if(cached){allSubs=cached;paintSubsUI();renderWalletHistory();}return coalesce(`subs_${currentUser.id}`,async()=>{try{const{data,error}=await withRetry(()=>sb.from("submissions").select("*").order("created_at",{ascending:false}).limit(100),1);if(error)return;allSubs=data||[];writeCache(`tk_subs_${currentUser.id}`,allSubs);paintSubsUI();renderWalletHistory();}catch(_){}}); }
-    function paintSubsUI(){ const pending=allSubs.filter(s=>s.status==="pending"),approved=allSubs.filter(s=>s.status==="approved"),rejected=allSubs.filter(s=>s.status==="rejected");const todayKey=new Date().toISOString().slice(0,10);const todayRows=approved.filter(s=>String(s.created_at||"").startsWith(todayKey));stToday.textContent=`$${todayRows.reduce((a,b)=>a+Number(b.reward||0),0).toFixed(4)}`;stTodayCount.textContent=`${todayRows.length} tasks`;stReview.textContent=`$${pending.reduce((a,b)=>a+Number(b.reward||0),0).toFixed(3)}`;stReviewCount.textContent=`${pending.length} tasks`;mtAll.textContent=allSubs.length;mtRev.textContent=pending.length;mtRej.textContent=rejected.length;mtPaid.textContent=approved.length;subsContainer.innerHTML=allSubs.map(s=>`<div class="task-item"><div><span class="badge ${esc(s.status)}">${esc(s.status)}</span><div>${esc(s.proof_text)}</div></div></div>`).join("");homeRecentTasks.innerHTML=allSubs.length?allSubs.slice(0,3).map(s=>`<div class="task-item"><div><strong>Task submission</strong><div class="muted">${esc(s.proof_text)}</div></div><span class="badge ${esc(s.status)}">${esc(s.status)}</span></div>`).join(""):`<p class="muted">No recent tasks yet.</p>`;renderEarningsGraph(); }
-
-    async function loadWalletData(force=false){ if(!currentUser)return;const cached=!force&&readCache(`tk_wallet_${currentUser.id}`);if(cached){walletAddrMap=cached.addrs||{};walletReqs=cached.reqs||[];paintWalletUI();}return coalesce(`wallet_${currentUser.id}`,async()=>{try{const[aRes,rRes]=await Promise.all([withRetry(()=>sb.from("payout_addresses").select("network,address,locked").eq("user_id",currentUser.id),1),withRetry(()=>sb.from("payout_requests").select("*").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(100),1)]);if(aRes.error||rRes.error)return;walletAddrMap={};(aRes.data||[]).forEach(r=>walletAddrMap[r.network]=r);walletReqs=rRes.data||[];writeCache(`tk_wallet_${currentUser.id}`,{addrs:walletAddrMap,reqs:walletReqs});paintWalletUI();}catch(_){}}); }
-    function paintWalletUI(){ const pendingReqs=walletReqs.filter(r=>r.status==="pending"||r.status==="waiting");const paidReqs=walletReqs.filter(r=>r.status==="approved"||r.status==="paid");const inPayoutAmt=pendingReqs.reduce((a,b)=>a+Number(b.amount||0),0);const paidOutAmt=paidReqs.reduce((a,b)=>a+Number(b.amount||0),0);const earnedAmt=allSubs.filter(s=>s.status==="approved").reduce((a,b)=>a+Number(b.reward||0),0)+Number(currentProfile?.balance||0)+paidOutAmt;stPaidAmt.textContent=`$${paidOutAmt.toFixed(2)}`;stPaid.textContent=`${paidReqs.length} payouts`;wInPayout.textContent=`$${inPayoutAmt.toFixed(2)}`;wInPayoutSub.textContent=pendingReqs.length?`${pendingReqs.length} requests`:"no requests";wPaidOut.textContent=`$${paidOutAmt.toFixed(2)}`;wPaidOutSub.textContent=`${paidReqs.length} payouts`;wEarned.textContent=`$${earnedAmt.toFixed(2)}`;const meta=PAYOUT_META.find(m=>m.id===selectedNet)||PAYOUT_META[0];const addrRow=walletAddrMap[selectedNet];activeNetLabel.textContent=`${meta.title} · ${meta.shortNet}`;activeNetDot.textContent=meta.icon;activeNetDot.style.background=meta.color;activeAddrShort.textContent=addrRow?.address?shortAddr(addrRow.address):"Not set";walletAddrActionLbl.textContent=addrRow?.address?(addrRow.locked?"🔒 Locked":"Change >"):"Add >";renderWalletHistory(); }
-    function isAddressLockedForNet(netId){ const row=walletAddrMap[netId];const hasPaidToNet=walletReqs.some(r=>r.network===netId&&(r.status==="paid"||r.status==="approved"));return Boolean(row?.address&&(row?.locked||hasPaidToNet)); }
-    function handleWalletAddressAction(){ const netId=selectedNet;const locked=isAddressLockedForNet(netId);if(locked&&!addrUnlockConfirmed){if(!confirm("This payout address is linked and locked after payout. Unlock to change it?")){openPayoutGuideSheet();return;}addrUnlockConfirmed=true;}openAddrSheet(netId,locked); }
-    function openAddrSheet(netId=selectedNet,locked=false){ closeSheets();editingNet=netId;const meta=PAYOUT_META.find(m=>m.id===netId)||PAYOUT_META[0];const row=walletAddrMap[netId];addrSheetIcon.textContent=meta.icon;addrSheetIcon.style.background=meta.color;addrSheetTitle.textContent=row?.address?"Change address":"Add an address";addrSheetSub.textContent=`${meta.title} · ${meta.sub}`;editNetLabel.textContent=`Your ${meta.shortNet} address`;editAddrInput.placeholder=meta.placeholder;editAddrInput.value=row?.address||"";addrLockNotice.style.display=locked?"block":"none";if(locked)addrLockNotice.textContent="Address is currently locked (payout completed). Saving updates it once unlocked.";setMsg("addrMsg","","");addrSheet.classList.add("open"); }
-    async function pasteAddrInput(){ try{const txt=await navigator.clipboard.readText();if(txt)editAddrInput.value=txt.trim();}catch(_){setMsg("addrMsg","Clipboard permission blocked; long-press to paste.","err");} }
-    async function saveSheetAddress(){ const address=editAddrInput.value.trim();if(!editingNet||address.length<6)return setMsg("addrMsg","Enter a valid payout address.","err");btnSaveAddr.disabled=true;const{error}=await sb.from("payout_addresses").upsert({user_id:currentUser.id,network:editingNet,address,locked:false,updated_at:new Date().toISOString()},{onConflict:"user_id,network"});btnSaveAddr.disabled=false;if(error)return setMsg("addrMsg",error.message,"err");selectedNet=editingNet;addrUnlockConfirmed=false;await loadWalletData(true);closeSheets();setMsg("walletMsg","Payout address saved.","ok"); }
-
-    function openWithdrawFlow(){ switchTab("wallet");openWithdrawSheet(); }
-    function showWithdrawStep(step){ wdStep1.style.display=step===1?"block":"none";wdStep2.style.display=step===2?"block":"none";wdStep3.style.display=step===3?"block":"none"; }
-    function openWithdrawSheet(){ closeSheets();showWithdrawStep(1);const bal=Number(currentProfile?.balance||0);wdBalSub.textContent=`Balance $${bal.toFixed(4)}`;wdAmount.value=bal>=MIN_GLOBAL_WITHDRAW?Math.min(bal,MIN_GLOBAL_WITHDRAW).toFixed(2):"";renderWithdrawMethods();updateWithdrawMeta();setMsg("wdMsg","","");setMsg("wdConfirmMsg","","");withdrawSheet.classList.add("open"); }
-    function fillMaxWithdraw(){ const bal=Number(currentProfile?.balance||0);if(bal<MIN_GLOBAL_WITHDRAW){wdAmount.value="";return setMsg("wdMsg",`Minimum balance $${MIN_GLOBAL_WITHDRAW.toFixed(2)} required to withdraw.`,"err");}wdAmount.value=bal.toFixed(2);updateWithdrawMeta(); }
-    function renderWithdrawMethods(){ wdMethodList.innerHTML=PAYOUT_META.map(m=>{const active=m.id===selectedNet;const feeText=m.fee>0?` · Fee $${m.fee.toFixed(2)}`:"";return `<div class="method-card ${active?'selected':''}" onclick="selectWithdrawMethod('${m.id}')"><div style="display:flex;align-items:center;gap:12px;"><span class="net-icon" style="background:${m.color};width:40px;height:40px;">${m.icon}</span><div><strong>${m.title}</strong><div class="muted">${m.sub} · from $${m.min.toFixed(2)}${feeText}</div></div></div><span class="radio-circle">${active?'✓':''}</span></div>`;}).join(""); }
-    function selectWithdrawMethod(netId){ selectedNet=netId;renderWithdrawMethods();updateWithdrawMeta(); }
-    function updateWithdrawMeta(){ const meta=PAYOUT_META.find(m=>m.id===selectedNet)||PAYOUT_META[0];wdFeeHint.textContent=meta.fee>0?`From $${meta.min.toFixed(2)} · Fee $${meta.fee.toFixed(2)}`:`From $${meta.min.toFixed(2)} · no fee`;wdAddrLabel.textContent=`Your ${meta.shortNet} address`;const savedAddr=walletAddrMap[meta.id]?.address||"";if(savedAddr){wdAddrBox.innerHTML=`<div class="list-row" style="margin:0;"><div style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><strong>${esc(savedAddr)}</strong></div><button type="button" class="ghost" style="width:auto;margin:0;padding:7px 12px;flex:0 0 auto;" onclick="openAddrSheet('${meta.id}',${isAddressLockedForNet(meta.id)})">Change</button></div>`;}else{wdAddrBox.innerHTML=`<div class="add-addr-dashed" onclick="openAddrSheet('${meta.id}',false)"><span>+ Add a payout address</span><span>&gt;</span></div>`;} }
-    function goToWithdrawConfirm(){ const amount=parseFloat(wdAmount.value);const meta=PAYOUT_META.find(m=>m.id===selectedNet)||PAYOUT_META[0];const address=walletAddrMap[meta.id]?.address;const bal=Number(currentProfile?.balance||0);const hasPending=walletReqs.some(r=>r.status==="pending"||r.status==="waiting");if(hasPending)return setMsg("wdMsg","Your request is already waiting for payout.","err");if(bal<MIN_GLOBAL_WITHDRAW)return setMsg("wdMsg",`Minimum balance $${MIN_GLOBAL_WITHDRAW.toFixed(2)} required to withdraw.`,"err");if(!address)return setMsg("wdMsg","Add a payout address first.","err");if(!amount||isNaN(amount)||amount<meta.min)return setMsg("wdMsg",`Minimum for ${meta.title} (${meta.shortNet}) is $${meta.min.toFixed(2)}.`,"err");if(amount>bal)return setMsg("wdMsg",`Insufficient balance. Your balance is $${bal.toFixed(4)}.`,"err");const fee=Number(meta.fee||0);const netAmount=Math.max(0,Number((amount-fee).toFixed(4)));pendingWithdrawDraft={meta,address,amount,fee,netAmount};wcAmount.textContent=`$${amount.toFixed(2)}`;wcReceive.textContent=`${netAmount.toFixed(2)} ${meta.title}`;wcNetwork.textContent=meta.sub;wcAddress.textContent=address;wcFee.textContent=`$${fee.toFixed(2)}`;setMsg("wdConfirmMsg","","");showWithdrawStep(2); }
-    function backToWithdrawStep1(){ showWithdrawStep(1); }
-    async function confirmWithdrawRequest(){ if(!pendingWithdrawDraft||!currentUser)return;const{meta,address,amount,fee,netAmount}=pendingWithdrawDraft;btnSubmitWithdraw.disabled=true;setMsg("wdConfirmMsg","Checking balance...","ok");const{data:liveProf,error:pErr}=await sb.from("profiles").select("balance").eq("id",currentUser.id).single();if(pErr){btnSubmitWithdraw.disabled=false;return setMsg("wdConfirmMsg",pErr.message,"err");}const liveBal=Number(liveProf?.balance||0);if(liveBal<MIN_GLOBAL_WITHDRAW||amount>liveBal){applyBalanceUI(liveBal);btnSubmitWithdraw.disabled=false;return setMsg("wdConfirmMsg",`Insufficient balance ($${liveBal.toFixed(4)}).`,"err");}const{data:inserted,error}=await sb.from("payout_requests").insert({user_id:currentUser.id,network:meta.id,address,amount,fee,net_amount:netAmount,status:"pending"}).select("id").maybeSingle();if(error){btnSubmitWithdraw.disabled=false;return setMsg("wdConfirmMsg",error.message,"err");}const newBal=Math.max(0,Number((liveBal-amount).toFixed(4)));await sb.from("profiles").update({balance:newBal}).eq("id",currentUser.id);applyBalanceUI(newBal);const reqShort=inserted?.id?String(inserted.id).slice(0,7):String(Date.now()).slice(-7);wsReqId.textContent=`Withdrawal #${reqShort}`;wsAmount.textContent=`$${amount.toFixed(2)}`;wsNewBal.textContent=`$${newBal.toFixed(2)}`;pendingWithdrawDraft=null;btnSubmitWithdraw.disabled=false;await loadWalletData(true);showWithdrawStep(3); }
-    function seeCreatedRequest(){ closeSheets();switchTab("wallet");setHistFilter("payouts");document.getElementById("payoutHistory")?.scrollIntoView({behavior:"smooth",block:"center"}); }
-    function setHistFilter(f){ histFilter=f;document.querySelectorAll("#histTabs button").forEach(b=>b.classList.toggle("active",b.dataset.h===f));renderWalletHistory(); }
-    function renderWalletHistory(){ const period=histPeriodSelect?.value||"all";const daysLimit=period==="7d"?7:(period==="30d"?30:99999);const now=Date.now(),cut=now-daysLimit*86400000;const reqs=walletReqs.filter(r=>new Date(r.created_at||now).getTime()>=cut);const earns=allSubs.filter(s=>s.status==="approved"&&new Date(s.created_at||now).getTime()>=cut);const paidCount=reqs.filter(r=>r.status==="paid"||r.status==="approved").length;const rejCount=reqs.filter(r=>r.status==="rejected").length;const cancCount=reqs.filter(r=>r.status==="cancelled").length;histSummarySub.textContent=`${reqs.length+earns.length} records`;histCountsBar.innerHTML=`<span class="pill-count ok">Paid ${paidCount}</span><span class="pill-count bad">Rejected ${rejCount}</span><span class="pill-count warn">Cancelled ${cancCount}</span>`;const unified=[...reqs.map(r=>({kind:"payout",id:r.id,title:`Withdrawal #${String(r.id||"").slice(0,6)}`,sub:r.network,amount:-Number(r.amount||0),status:r.status||"pending",created_at:r.created_at||new Date().toISOString()})),...earns.map(s=>({kind:"earning",id:s.id,title:"Earned",sub:"Task approved",amount:Number(s.reward||0),status:"approved",created_at:s.created_at||new Date().toISOString()}))].sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));const filtered=unified.filter(item=>histFilter==="earnings"?item.kind==="earning":histFilter==="payouts"?item.kind==="payout":histFilter==="other"?(item.status==="rejected"||item.status==="cancelled"):true);payoutHistory.innerHTML=filtered.length?filtered.map(item=>{const dt=new Date(item.created_at);const day=Number.isNaN(dt.getTime())?"—":dt.getDate();const mon=Number.isNaN(dt.getTime())?"":dt.toLocaleString("en",{month:"short"});const meta=PAYOUT_META.find(m=>m.id===item.sub);const sign=item.amount>=0?"+":"-";return `<div class="hist-row"><div style="display:flex;align-items:center;gap:12px;min-width:0;">${item.kind==="earning"?`<div class="hist-date-box"><strong>${day}</strong><span>${esc(mon)}</span></div>`:`<span class="net-icon" style="background:${meta?.color||'#16a34a'};width:44px;height:44px;">${meta?.icon||'₮'}</span>`}<div style="min-width:0;"><strong style="display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(item.title)}</strong><span class="muted">${esc(item.sub)}</span></div></div><div style="text-align:right;flex:0 0 auto;"><strong style="color:${item.amount>=0?'#22c55e':'var(--text)'};">${sign}$${Math.abs(item.amount).toFixed(2)}</strong><div><span class="badge ${esc(item.status)}">${esc(item.status)}</span></div></div></div>`;}).join(""):`<p class="muted" style="margin-top:12px;">Nothing found</p>`; }
-
-    sb.auth.onAuthStateChange(async (event,session)=>{
-      if(isSigningOut) return;
-      if(event==="SIGNED_OUT"){
-        const { data } = await sb.auth.getSession();
-        if(!data?.session?.user) showAuthView();
-        return;
-      }
-      if(session?.user){
-        if(!currentUser || currentUser.id !== session.user.id) enterApp(session.user, false);
-      }
+    sb.auth.getSession().then(({ data: { session } }) => {
+      if (session?.user) bootUser(session.user);
     });
-    window.addEventListener("online",()=>{if(currentUser)syncAll(true);});
-    document.addEventListener("visibilitychange",()=>{if(!document.hidden&&currentUser)syncAll(false);});
-    bootApp();
   </script>
 </body>
 </html>
