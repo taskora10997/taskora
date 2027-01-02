@@ -87,7 +87,16 @@
       appearance: none; -webkit-appearance: none;
       width: auto; min-width: 114px; margin: 0;
       padding: 8px 30px 8px 12px; font-size: .82rem; font-weight: 700;
-      border-radius: 12px; background-color: var(--panel2); flex: 0 0 auto;
+      border-radius: 12px; background-color: var(--panel2);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 10px center; flex: 0 0 auto;
+    }
+    .pass-wrap { position: relative; display: flex; align-items: center; }
+    .pass-wrap input { padding-right: 60px; }
+    .pass-toggle {
+      position: absolute; right: 8px; top: 50%; transform: translateY(-42%);
+      width: auto; margin: 0; padding: 6px 10px; font-size: .75rem; border-radius: 8px;
+      background: rgba(128,128,128,.16); border: 1px solid var(--border); color: var(--text);
     }
     button { cursor: pointer; font-weight: 700; }
     button:disabled { opacity: .55; cursor: not-allowed; }
@@ -95,22 +104,22 @@
     button.light { background: var(--light-btn-bg); color: var(--light-btn-fg); border: 0; }
     button.ghost { background: var(--panel2); color: var(--text); }
     button.danger { background: rgba(239,68,68,.18); color: #ef4444; border: 1px solid rgba(239,68,68,.4); }
+    button.warn-btn { background: rgba(250,204,21,.16); color: #d97706; border: 1px solid rgba(250,204,21,.45); }
+    .seg { display: inline-flex; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 3px; }
+    .seg button { width: auto; margin: 0; padding: 6px 12px; border-radius: 9px; border: 0; background: transparent; color: var(--muted); font-size: .78rem; }
+    .seg button.active { background: var(--panel); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.15); }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
     .chips::-webkit-scrollbar { display: none; }
     .chip {
       flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
       background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
-      padding: 8px 13px; cursor: pointer; font-weight: 700; font-size: .84rem;
+      padding: 8px 14px; cursor: pointer; font-weight: 700; font-size: .84rem;
     }
     .chip.active { background: var(--light-btn-bg); color: var(--light-btn-fg); border-color: var(--light-btn-bg); }
-    .chip .cnt { padding: 1px 7px; border-radius: 999px; font-size: .72rem; background: rgba(249,115,22,.18); color: #fdba74; }
-    .chip.active .cnt { background: rgba(0,0,0,.18); color: var(--light-btn-fg); }
+    .chip-ic { width: 18px; height: 18px; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; font-size: .65rem; font-weight: 900; color: #fff; }
     .task-item, .list-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px;
       background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; margin-top: 10px; min-width: 0;
-    }
-    .task-btn {
-      width: auto; margin: 0; padding: 9px 14px; border-radius: 11px; font-size: .84rem; white-space: nowrap; flex: 0 0 auto;
     }
     .muted { color: var(--muted); font-size: .84rem; }
     .msg { font-size: .88rem; min-height: 20px; margin-top: 10px; color: var(--warn); line-height: 1.4; }
@@ -133,23 +142,45 @@
       background: var(--panel); border: 1px solid var(--border); border-radius: 24px; padding: 16px;
     }
     .net-icon {
-      width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
-      flex: 0 0 auto; color: #fff; font-weight: 900; border: 1px solid rgba(255,255,255,.14);
+      width: 44px; height: 44px; border-radius: 13px;
+      display: flex; align-items: center; justify-content: center;
+      flex: 0 0 auto; color: #fff; overflow: hidden;
+      border: 1px solid rgba(255,255,255,.14); font-weight: 900;
     }
-    .bg-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
-    .bg-tt { background: #0b0b0f; }
-    .bg-x  { background: #09090b; }
+    .net-icon svg { width: 24px; height: 24px; display: block; flex-shrink: 0; }
+    .bg-ig { background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%); }
+    .bg-tt { background: #0b0b0f; box-shadow: inset 0 0 0 1px rgba(255,255,255,.16); }
+    .bg-x  { background: #09090b; box-shadow: inset 0 0 0 1px rgba(255,255,255,.22); }
     .bg-yt { background: #FF0000; }
     .bg-tg { background: linear-gradient(180deg, #37AEE2 0%, #1E96C8 100%); }
     .bg-fb { background: #1877F2; }
+    .code-box {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      background: var(--bg); border: 1px dashed rgba(249,115,22,.6); border-radius: 12px;
+      padding: 11px 12px; margin-top: 10px; font-family: ui-monospace, monospace; font-size: .95rem;
+    }
+    .step-note {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; margin-top: 10px; font-size: .82rem; color: var(--muted);
+    }
+    .check-row {
+      display: flex; align-items: flex-start; gap: 10px; margin-top: 10px;
+      background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; font-size: .82rem;
+    }
+    .check-row input { width: auto; margin: 2px 0 0; }
+    .verify-box { margin-top: 10px; padding: 14px; border-radius: 14px; background: rgba(249,115,22,.1); border: 1px solid rgba(249,115,22,.35); font-size: .86rem; }
     .warn-box { margin-top: 10px; padding: 12px; border-radius: 12px; background: rgba(250,204,21,.12); border: 1px solid rgba(250,204,21,.45); font-size: .84rem; }
-    .empty-box { text-align: center; padding: 20px 14px; border-radius: 14px; background: var(--panel2); border: 1px solid var(--border); margin-top: 10px; }
-    .skel { height: 64px; border-radius: 14px; margin-top: 10px; background: var(--panel2); opacity: .65; }
+    .linked-card { text-align: center; padding: 18px 14px; border-radius: 16px; background: var(--panel2); border: 1px solid rgba(34,197,94,.4); }
+    .ok-check { width: 44px; height: 44px; border-radius: 999px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; background: rgba(34,197,94,.18); color: #22c55e; font-size: 1.35rem; font-weight: 900; }
+    .chart-box { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+    .chart-svg { width: 100%; height: 132px; display: block; }
+    .ref-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 14px; }
+    .ref-code-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
     .bottom-nav {
       position: fixed; left: 0; right: 0; bottom: 0; background: var(--nav-bg);
       border-top: 1px solid var(--border); backdrop-filter: blur(12px); z-index: 40;
     }
-    .bottom-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
+    .bottom-nav-inner { max-width: 540px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
     .nav-btn {
       background: transparent; border: 0; border-radius: 0; margin: 0; padding: 10px 4px;
       color: var(--muted); font-size: .74rem; display: flex; flex-direction: column; align-items: center; gap: 3px;
@@ -166,23 +197,20 @@
       </div>
       <div class="top-actions">
         <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
-        <button class="icon-btn" onclick="syncAll(true)">↻</button>
+        <button class="icon-btn" onclick="refreshAll()">↻</button>
       </div>
     </div>
 
     <div class="news-bar">
-      <span class="news-tag">INFO</span>
-      <span id="newsText">Instagram limit: 50 tasks / 30 min • Linked accounts collect tasks</span>
+      <span class="news-tag">LIVE</span>
+      <span id="newsText">Link accounts to collect tasks in Tasks</span>
     </div>
 
     <div class="card" id="authCard">
       <h2 style="margin:0 0 6px;">Sign In</h2>
-      <label>Email</label><input id="authEmail" type="email" placeholder="you@example.com" />
-      <label>Password</label><input id="authPass" type="password" placeholder="Password" />
-      <div class="row" style="margin-top:12px;">
-        <button class="primary" onclick="signIn()">Sign In</button>
-        <button class="ghost" onclick="signUp()">Sign Up</button>
-      </div>
+      <label>Email</label><input id="authEmail" type="email" />
+      <label>Password</label><input id="authPass" type="password" />
+      <button class="primary" style="margin-top:12px;" onclick="signIn()">Sign In</button>
       <div class="msg" id="authMsg"></div>
     </div>
 
@@ -191,48 +219,29 @@
         <div class="card hero-bal">
           <div class="muted">Balance</div>
           <div class="bal-num" id="homeBal">$0.0000</div>
-          <div class="row">
-            <button class="primary" onclick="switchTab('tasks')">Go to Tasks</button>
-            <button class="light" onclick="switchTab('wallet')">Wallet</button>
-          </div>
           <div class="grid3">
-            <div class="mini"><strong id="homeDone">0</strong><span>Done</span></div>
-            <div class="mini"><strong id="homeLinked">0/6</strong><span>Linked</span></div>
-            <div class="mini"><strong id="homeIg">0/50</strong><span>IG 30m</span></div>
+            <div class="mini"><strong id="homeLinkedCnt">0</strong><span>Linked</span></div>
+            <div class="mini"><strong id="homeTaskCnt">0</strong><span>Tasks</span></div>
+            <div class="mini"><strong id="homeDoneCnt">0</strong><span>Done</span></div>
           </div>
         </div>
         <div class="card">
-          <strong>Networks</strong>
-          <div class="net-grid" id="homeNets"></div>
+          <strong>Link Accounts</strong>
+          <div class="net-grid" id="homeNetGrid"></div>
         </div>
       </section>
 
       <section id="tab-tasks" class="tab-pane" style="display:none;">
         <div class="card">
-          <div class="chips" id="taskChips"></div>
-          <div id="igLimitNote"></div>
-          <div class="row" style="margin-top:10px;">
-            <select id="taskTypeSel" class="period-select" style="flex:1;" onchange="renderTasks()">
-              <option value="all">All types</option>
-              <option value="follow">Follow</option>
-              <option value="like">Like</option>
-              <option value="comment">Comment</option>
-              <option value="subscribe">Subscribe</option>
-            </select>
-            <select id="taskSortSel" class="period-select" style="flex:1;" onchange="renderTasks()">
-              <option value="reward">Top reward</option>
-              <option value="newest">Newest</option>
-            </select>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
+            <div class="net-icon bg-ig" id="tasksHeaderIcon">IG</div>
+            <div>
+              <strong id="tasksHeaderTitle">Tasks</strong>
+              <div class="muted" id="tasksHeaderSub">Linked platforms collect tasks here</div>
+            </div>
           </div>
+          <div class="chips" id="taskChips"></div>
           <div id="tasksList"></div>
-          <button class="ghost" id="moreTasksBtn" style="display:none;margin-top:12px;" onclick="loadMoreTasks()">Load more</button>
-        </div>
-      </section>
-
-      <section id="tab-mytasks" class="tab-pane" style="display:none;">
-        <div class="card">
-          <strong>My Tasks</strong>
-          <div id="myTasksBox"></div>
         </div>
       </section>
 
@@ -240,28 +249,26 @@
         <div class="card">
           <strong>Wallet</strong>
           <div class="bal-num" id="walletBal">$0.0000</div>
-          <div class="muted" id="walletMail"></div>
+          <div class="muted" id="walletEmail"></div>
         </div>
       </section>
 
       <section id="tab-more" class="tab-pane" style="display:none;">
         <div class="card">
-          <button class="ghost" onclick="syncAll(true)">Refresh</button>
-          <button class="danger" style="margin-top:10px;" onclick="signOut()">Sign Out</button>
+          <button class="ghost" onclick="signOut()">Sign Out</button>
         </div>
       </section>
     </div>
   </div>
 
   <div class="sheet-backdrop" id="sheetBackdrop" onclick="if(event.target===this)closeSheet()">
-    <div class="sheet" id="sheetContent"></div>
+    <div class="sheet" id="sheetBody"></div>
   </div>
 
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
       <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
       <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">☑️<span>Tasks</span></button>
-      <button class="nav-btn" data-tab="mytasks" onclick="switchTab('mytasks')">📄<span>My tasks</span></button>
       <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">👛<span>Wallet</span></button>
       <button class="nav-btn" data-tab="more" onclick="switchTab('more')">☰<span>More</span></button>
     </div>
@@ -274,253 +281,175 @@
 
     const PLATFORMS = [
       { id: "instagram", name: "Instagram", short: "IG", cls: "bg-ig" },
-      { id: "youtube",   name: "YouTube",   short: "YT", cls: "bg-yt" },
       { id: "tiktok",    name: "TikTok",    short: "TT", cls: "bg-tt" },
       { id: "x",         name: "X",         short: "X",  cls: "bg-x"  },
+      { id: "youtube",   name: "YouTube",   short: "YT", cls: "bg-yt" },
       { id: "telegram",  name: "Telegram",  short: "TG", cls: "bg-tg" },
       { id: "facebook",  name: "Facebook",  short: "FB", cls: "bg-fb" }
     ];
-    const PAGE_SIZE = 30;
-    const TTL = 20000;
 
-    let user = null, profile = { balance: 0, linked_accounts: {} };
-    let tasks = [], subs = [], activePlat = "all", offset = 0, hasMore = true, loading = false;
-    let currentTask = null, timerId = null, inflight = new Map();
+    let user = null;
+    let profile = { balance: 0, linked_accounts: {} };
+    let allTasks = [];
+    let selectedTaskPlatform = "all";
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-    const platInfo = id => PLATFORMS.find(p => p.id === id) || PLATFORMS[0];
-    const linkedMap = () => (profile?.linked_accounts && typeof profile.linked_accounts === "object") ? profile.linked_accounts : {};
+    const platById = id => PLATFORMS.find(p => p.id === id) || PLATFORMS[0];
+    const getLinked = () => (profile?.linked_accounts && typeof profile.linked_accounts === "object") ? profile.linked_accounts : {};
 
     function toggleTheme(){
       document.body.classList.toggle("light-theme");
       themeBtn.textContent = document.body.classList.contains("light-theme") ? "🌙" : "☀️";
     }
-    function switchTab(t){
+
+    function switchTab(tab){
       document.querySelectorAll(".tab-pane").forEach(el => el.style.display = "none");
-      document.getElementById("tab-" + t).style.display = "block";
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
-      if (t === "tasks") renderTasks();
-      if (t === "mytasks") renderMyTasks();
-    }
-    function cacheGet(k){
-      try { const r = JSON.parse(sessionStorage.getItem(k) || "null"); return r && Date.now() - r.ts < TTL ? r.d : null; } catch { return null; }
-    }
-    function cacheSet(k, d){ try { sessionStorage.setItem(k, JSON.stringify({ ts: Date.now(), d })); } catch {} }
-    function dedupe(k, fn){
-      if (inflight.has(k)) return inflight.get(k);
-      const p = Promise.resolve().then(fn).finally(() => inflight.delete(k));
-      inflight.set(k, p);
-      return p;
+      document.getElementById("tab-" + tab).style.display = "block";
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      if (tab === "tasks") renderTasks();
     }
 
-    function igQuota(){
-      const win = 30 * 60 * 1000, now = Date.now();
-      const recent = subs.filter(s => s.platform === "instagram" && (now - new Date(s.created_at || 0).getTime()) < win);
-      const oldest = recent.length ? Math.min(...recent.map(r => new Date(r.created_at).getTime())) : 0;
-      return { used: recent.length, limit: 50, locked: recent.length >= 50, remMs: oldest ? Math.max(0, oldest + win - now) : 0 };
-    }
-    const fmtRem = ms => `${Math.floor(ms/60000)}m ${String(Math.ceil((ms%60000)/1000)%60).padStart(2,"0")}s`;
-
-    function filteredTasks(plat = activePlat){
-      const linked = linkedMap();
-      const done = new Set(subs.map(s => s.task_id));
-      return tasks.filter(t => {
-        if (t.status && t.status !== "active") return false;
-        if (Number(t.places_left ?? 1) <= 0) return false;
-        if (done.has(t.id)) return false;
-        const p = (t.platform || "instagram").toLowerCase();
-        if (!linked[p]) return false;
-        return plat === "all" || p === plat;
+    function getLinkedTasks(platId = selectedTaskPlatform){
+      const linked = getLinked();
+      return allTasks.filter(t => {
+        const p = String(t.platform || "instagram").toLowerCase();
+        if (!linked[p]) return false; // Only linked accounts collect tasks into Tasks
+        return platId === "all" || p === platId;
       });
     }
 
-    async function fetchTasks(reset = false, force = false){
-      if (loading) return;
-      loading = true;
-      if (reset) { offset = 0; hasMore = true; tasksList.innerHTML = `<div class="skel"></div><div class="skel"></div>`; }
-      const key = `tk_tasks_${offset}`;
-      let rows = !force ? cacheGet(key) : null;
-      try {
-        if (!rows) {
-          const { data, error } = await dedupe(key, () =>
-            sb.from("tasks").select("*").eq("status", "active").order("reward", { ascending: false }).range(offset, offset + PAGE_SIZE - 1)
-          );
-          if (error) throw error;
-          rows = data || [];
-          cacheSet(key, rows);
-        }
-        if (reset) tasks = rows;
-        else { const seen = new Set(tasks.map(x => x.id)); rows.forEach(r => { if (!seen.has(r.id)) tasks.push(r); }); }
-        offset += rows.length;
-        hasMore = rows.length === PAGE_SIZE;
-      } catch { if (reset) tasks = []; }
-      loading = false;
-      renderChips(); renderTasks(); renderHome();
+    function renderHomeNets(){
+      const linked = getLinked();
+      homeNetGrid.innerHTML = PLATFORMS.map(p => {
+        const isLinked = Boolean(linked[p.id]);
+        return `
+          <div class="net-tile ${isLinked ? "linked" : ""}" onclick="openLinkSheet('${p.id}')">
+            <div class="net-icon ${p.cls}">${p.short}</div>
+            <strong>${esc(p.name)}</strong>
+            <span class="sub-lbl">${isLinked ? esc(linked[p.id]) : "Tap to link"}</span>
+          </div>
+        `;
+      }).join("");
+      homeLinkedCnt.textContent = String(Object.keys(linked).length);
+      homeTaskCnt.textContent = String(getLinkedTasks("all").length);
+      homeBal.textContent = `$${Number(profile.balance || 0).toFixed(4)}`;
+      walletBal.textContent = `$${Number(profile.balance || 0).toFixed(4)}`;
     }
-    const loadMoreTasks = () => fetchTasks(false, true);
-
-    async function fetchUserData(force = false){
-      if (!user) return;
-      const pk = `tk_prof_${user.id}`, sk = `tk_subs_${user.id}`;
-      const [pRes, sRes] = await Promise.allSettled([
-        !force && cacheGet(pk) ? Promise.resolve({ data: cacheGet(pk) }) : sb.from("profiles").select("*").eq("id", user.id).single(),
-        !force && cacheGet(sk) ? Promise.resolve({ data: cacheGet(sk) }) : sb.from("task_submissions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(200)
-      ]);
-      if (pRes.status === "fulfilled" && pRes.value?.data) { profile = pRes.value.data; cacheSet(pk, profile); }
-      if (sRes.status === "fulfilled" && Array.isArray(sRes.value?.data)) { subs = sRes.value.data; cacheSet(sk, subs); }
-    }
-
-    async function syncAll(force = false){
-      if (force) sessionStorage.clear();
-      await fetchUserData(force);
-      await fetchTasks(true, force);
-      renderMyTasks();
-    }
-
-    function renderChips(){
-      const linked = linkedMap();
-      const allCnt = filteredTasks("all").length;
-      taskChips.innerHTML = [
-        `<div class="chip ${activePlat==="all"?"active":""}" onclick="setPlat('all')">All <span class="cnt">${allCnt}</span></div>`,
-        ...PLATFORMS.map(p => `<div class="chip ${activePlat===p.id?"active":""}" onclick="setPlat('${p.id}')">${p.name} <span class="cnt">${linked[p.id]?filteredTasks(p.id).length:0}</span></div>`)
-      ].join("");
-    }
-    function setPlat(p){ activePlat = p; renderChips(); renderTasks(); }
 
     function renderTasks(){
-      const linked = linkedMap(), ig = igQuota();
-      igLimitNote.innerHTML = ig.locked ? `<div class="warn-box">Instagram 30m limit (50/50). Unlock in ${fmtRem(ig.remMs)}.</div>` : "";
+      const linked = getLinked();
+      const linkedPlats = PLATFORMS.filter(p => Boolean(linked[p.id]));
 
-      if (activePlat !== "all" && !linked[activePlat]) {
-        const p = platInfo(activePlat);
-        tasksList.innerHTML = `<div class="empty-box"><strong>No tasks available on ${esc(p.name)}</strong><div class="muted" style="margin-top:4px;">Link ${esc(p.name)} to collect tasks.</div><button class="primary" style="margin-top:12px;" onclick="openLinkModal('${esc(p.id)}')">Link ${esc(p.name)}</button></div>`;
-        moreTasksBtn.style.display = "none";
-        return;
+      // Show Instagram icon in Tasks header whenever Instagram is linked
+      const headerPlat = linked.instagram
+        ? platById("instagram")
+        : (linkedPlats[0] || platById("instagram"));
+      tasksHeaderIcon.className = `net-icon ${headerPlat.cls}`;
+      tasksHeaderIcon.textContent = headerPlat.short;
+      tasksHeaderTitle.textContent = linkedPlats.length ? "Tasks" : "No Linked Accounts";
+      tasksHeaderSub.textContent = linkedPlats.length
+        ? `Collected from: ${linkedPlats.map(p => p.name).join(", ")}`
+        : "Link Instagram or another network on Home to collect tasks";
+
+      if (selectedTaskPlatform !== "all" && !linked[selectedTaskPlatform]) {
+        selectedTaskPlatform = linked.instagram ? "instagram" : "all";
       }
 
-      let list = filteredTasks(activePlat);
-      if (taskTypeSel.value !== "all") list = list.filter(t => String(t.type || "follow").toLowerCase().includes(taskTypeSel.value));
-      list = taskSortSel.value === "newest"
-        ? [...list].sort((a,b) => new Date(b.created_at||0) - new Date(a.created_at||0))
-        : [...list].sort((a,b) => Number(b.reward||0) - Number(a.reward||0));
+      const chipList = [
+        `<div class="chip ${selectedTaskPlatform === "all" ? "active" : ""}" onclick="selectTaskPlat('all')">All (${getLinkedTasks("all").length})</div>`,
+        ...linkedPlats.map(p => `
+          <div class="chip ${selectedTaskPlatform === p.id ? "active" : ""}" onclick="selectTaskPlat('${p.id}')">
+            <span class="chip-ic ${p.cls}">${p.short}</span>
+            <span>${esc(p.name)}</span>
+          </div>
+        `)
+      ];
+      taskChips.innerHTML = chipList.join("");
 
+      const list = getLinkedTasks(selectedTaskPlatform);
       if (!list.length) {
-        const label = activePlat === "all" ? "Linked Networks" : platInfo(activePlat).name;
-        tasksList.innerHTML = `<div class="empty-box"><strong>No tasks available on ${esc(label)}</strong><div class="muted" style="margin-top:4px;">Completed or full quotas are removed automatically.</div></div>`;
-        moreTasksBtn.style.display = hasMore ? "block" : "none";
+        tasksList.innerHTML = `<div class="muted" style="margin-top:12px;">No tasks available for your linked accounts right now.</div>`;
         return;
       }
 
       tasksList.innerHTML = list.map(t => {
-        const p = platInfo((t.platform || "instagram").toLowerCase());
-        const left = Number(t.places_left ?? 0);
+        const p = platById(String(t.platform || "instagram").toLowerCase());
         return `
           <div class="task-item">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">
               <div class="net-icon ${p.cls}">${p.short}</div>
               <div style="min-width:0;">
-                <strong style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(t.title || `${t.type || "Follow"} on ${p.name}`)}</strong>
-                <div class="muted">${esc(t.target_handle || "")}${left ? ` • ${left} left` : ""}</div>
+                <strong>${esc(t.title || `${p.name} Task`)}</strong>
+                <div class="muted">${esc(t.target_handle || t.target_url || "")}</div>
               </div>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;flex:0 0 auto;">
-              <strong style="font-size:.9rem;">$${Number(t.reward||0).toFixed(4)}</strong>
-              <button class="primary task-btn" onclick="openTaskModal('${esc(t.id)}')">Start</button>
-            </div>
-          </div>`;
+            <strong style="white-space:nowrap;">$${Number(t.reward || 0).toFixed(4)}</strong>
+          </div>
+        `;
       }).join("");
-      moreTasksBtn.style.display = hasMore ? "block" : "none";
     }
 
-    function openTaskModal(id){
-      const t = tasks.find(x => String(x.id) === String(id));
-      if (!t) return;
-      currentTask = t;
-      const p = platInfo((t.platform || "instagram").toLowerCase());
-      if (p.id === "instagram" && igQuota().locked) {
-        sheetContent.innerHTML = `<strong>Instagram Limit</strong><div class="warn-box">50/50 completed in 30m. Wait ${fmtRem(igQuota().remMs)}.</div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Close</button>`;
-        sheetBackdrop.classList.add("open"); return;
-      }
-      const url = t.target_url || `https://www.${p.id}.com/${String(t.target_handle||"").replace(/^@/,"")}`;
-      sheetContent.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>${esc(t.title || p.name + " Task")}</strong>
-          <button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button>
+    function selectTaskPlat(platId){
+      selectedTaskPlatform = platId;
+      renderTasks();
+    }
+
+    function openLinkSheet(platId){
+      const p = platById(platId);
+      const currentHandle = getLinked()[platId] || "";
+      sheetBody.innerHTML = `
+        <div style="display:flex;align-items:center;gap:10px;">
+          <div class="net-icon ${p.cls}">${p.short}</div>
+          <strong>Link ${esc(p.name)}</strong>
         </div>
-        <div class="muted" style="margin-top:6px;">Account: ${esc(linkedMap()[p.id] || "")} • Reward: $${Number(t.reward||0).toFixed(4)}</div>
-        <button class="ghost" style="margin-top:12px;" onclick="window.open('${esc(url)}','_blank','noopener')">Open ${esc(p.name)} Link ↗</button>
-        <button class="primary" id="taskActionBtn" style="margin-top:10px;" disabled onclick="submitTask()">Check in 5 s</button>
-        <div class="msg" id="taskModalMsg"></div>
+        <label>Account Username / Handle</label>
+        <input id="linkHandle" value="${esc(currentHandle)}" placeholder="@your_${p.id}_handle" />
+        <button class="primary" style="margin-top:12px;" onclick="saveLink('${platId}')">Save & Send to Tasks</button>
       `;
       sheetBackdrop.classList.add("open");
-      clearInterval(timerId);
-      let s = 5;
-      timerId = setInterval(() => {
-        s -= 1;
-        const b = document.getElementById("taskActionBtn");
-        if (!b) return clearInterval(timerId);
-        if (s > 0) b.textContent = `Check in ${s} s`;
-        else { clearInterval(timerId); b.disabled = false; b.textContent = "Confirm Task"; }
-      }, 1000);
     }
 
-    async function submitTask(){
-      if (!currentTask || !user) return;
-      const pId = (currentTask.platform || "instagram").toLowerCase();
-      if (pId === "instagram" && igQuota().locked) return;
-      const btn = document.getElementById("taskActionBtn");
-      if (btn) btn.disabled = true;
-      const row = { user_id: user.id, task_id: currentTask.id, platform: pId, reward: Number(currentTask.reward||0), status: "review", created_at: new Date().toISOString() };
-      const { error } = await sb.from("task_submissions").insert(row);
-      if (error) { const m = document.getElementById("taskModalMsg"); if (m){ m.className="msg err"; m.textContent=error.message; } return; }
-      const left = Number(currentTask.places_left ?? 0);
-      if (left > 0) await sb.from("tasks").update({ places_left: Math.max(0, left - 1), status: left - 1 === 0 ? "completed" : "active" }).eq("id", currentTask.id);
-      subs.unshift(row);
-      tasks = tasks.filter(x => x.id !== currentTask.id);
-      sessionStorage.removeItem(`tk_subs_${user.id}`);
-      const next = filteredTasks(activePlat)[0];
-      sheetContent.innerHTML = `<strong>On Review</strong><div class="muted" style="margin-top:8px;">Submitted for auto-check.</div><div class="row" style="margin-top:12px;">${next?`<button class="primary" onclick="openTaskModal('${esc(next.id)}')">Next task →</button>`:""}<button class="ghost" onclick="closeSheet();switchTab('mytasks')">My tasks</button></div>`;
-      renderChips(); renderTasks(); renderHome();
+    async function saveLink(platId){
+      const handle = (document.getElementById("linkHandle")?.value || "").trim();
+      if (!handle || !user) return;
+      const nextLinked = { ...getLinked(), [platId]: handle };
+      profile.linked_accounts = nextLinked;
+      await sb.from("profiles").update({ linked_accounts: nextLinked }).eq("id", user.id);
+      if (platId === "instagram") selectedTaskPlatform = "instagram";
+      closeSheet();
+      renderHomeNets();
+      renderTasks();
     }
 
-    function openLinkModal(pId){
-      const p = platInfo(pId);
-      sheetContent.innerHTML = `<strong>Link ${esc(p.name)}</strong><label>Handle</label><input id="lnkInp" value="${esc(linkedMap()[pId]||"")}" placeholder="@handle" /><button class="primary" style="margin-top:12px;" onclick="saveLink('${esc(pId)}')">Save</button>`;
-      sheetBackdrop.classList.add("open");
-    }
-    async function saveLink(pId){
-      const h = (document.getElementById("lnkInp")?.value || "").trim();
-      if (!h || !user) return;
-      const next = { ...linkedMap(), [pId]: h };
-      profile.linked_accounts = next;
-      await sb.from("profiles").update({ linked_accounts: next }).eq("id", user.id);
-      sessionStorage.removeItem(`tk_prof_${user.id}`);
-      closeSheet(); renderHome(); renderChips(); renderTasks();
-    }
-    function closeSheet(){ clearInterval(timerId); sheetBackdrop.classList.remove("open"); currentTask = null; }
+    function closeSheet(){ sheetBackdrop.classList.remove("open"); }
 
-    function renderHome(){
-      const linked = linkedMap(), ig = igQuota();
-      homeBal.textContent = `$${Number(profile.balance||0).toFixed(4)}`;
-      walletBal.textContent = `$${Number(profile.balance||0).toFixed(4)}`;
-      homeDone.textContent = String(subs.length);
-      homeLinked.textContent = `${Object.keys(linked).length}/6`;
-      homeIg.textContent = `${ig.used}/50`;
-      homeNets.innerHTML = PLATFORMS.map(p => {
-        const ok = !!linked[p.id];
-        return `<div class="net-tile ${ok?"linked":""}" onclick="${ok?`setPlat('${p.id}');switchTab('tasks')`:`openLinkModal('${p.id}')`}"><div class="net-icon ${p.cls}">${p.short}</div><strong>${p.name}</strong><span class="sub-lbl">${ok?`${filteredTasks(p.id).length} tasks`:"Link"}</span></div>`;
-      }).join("");
-    }
-    function renderMyTasks(){
-      myTasksBox.innerHTML = subs.length ? subs.map(s => `<div class="list-row"><div><strong>${esc(platInfo(s.platform).name)}</strong><div class="muted">$${Number(s.reward||0).toFixed(4)}</div></div><span class="badge pending">${esc(s.status||"review")}</span></div>`).join("") : `<div class="muted" style="margin-top:10px;">No tasks yet.</div>`;
+    async function refreshAll(){
+      if (!user) return;
+      const [pRes, tRes] = await Promise.allSettled([
+        sb.from("profiles").select("*").eq("id", user.id).single(),
+        sb.from("tasks").select("*").eq("status", "active").limit(100)
+      ]);
+      if (pRes.status === "fulfilled" && pRes.value?.data) profile = pRes.value.data;
+      if (tRes.status === "fulfilled" && Array.isArray(tRes.value?.data)) allTasks = tRes.value.data;
+      renderHomeNets();
+      renderTasks();
     }
 
-    async function signIn(){ const { data, error } = await sb.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPass.value }); if (error) { authMsg.className="msg err"; authMsg.textContent=error.message; return; } boot(data.user); }
-    async function signUp(){ const { error } = await sb.auth.signUp({ email: authEmail.value.trim(), password: authPass.value }); authMsg.className = error ? "msg err" : "msg ok"; authMsg.textContent = error ? error.message : "Signed up."; }
+    async function signIn(){
+      const { data, error } = await sb.auth.signInWithPassword({ email: authEmail.value.trim(), password: authPass.value });
+      if (error) { authMsg.className = "msg err"; authMsg.textContent = error.message; return; }
+      boot(data.user);
+    }
     async function signOut(){ await sb.auth.signOut(); location.reload(); }
-    async function boot(u){ user = u; authCard.style.display="none"; appShell.style.display="block"; walletMail.textContent=u.email||""; await syncAll(false); }
+    async function boot(u){
+      user = u;
+      authCard.style.display = "none";
+      appShell.style.display = "block";
+      walletEmail.textContent = u.email || "";
+      await refreshAll();
+    }
 
-    sb.auth.getSession().then(({ data:{ session } }) => { if (session?.user) boot(session.user); });
+    sb.auth.getSession().then(({ data: { session } }) => { if (session?.user) boot(session.user); });
   </script>
 </body>
 </html>
