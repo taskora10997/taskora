@@ -37,7 +37,7 @@
     .icon-btn {
       width: 38px; height: 38px; margin: 0; padding: 0; border-radius: 12px;
       background: var(--panel); border: 1px solid var(--border); color: var(--text);
-      display: flex; align-items: center; justify-content: center; font-size: .9rem;
+      display: flex; align-items: center; justify-content: center; font-size: .95rem;
     }
     .news-bar {
       display: flex; align-items: center; gap: 8px; background: var(--panel);
@@ -60,6 +60,7 @@
     .row { display: flex; gap: 10px; }
     .row > * { flex: 1; min-width: 0; }
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 10px; }
     .net-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
     .net-tile {
       background: var(--panel2); border: 1px solid var(--border); border-radius: 16px;
@@ -71,7 +72,7 @@
     .net-tile span.sub-lbl { font-size: .72rem; color: var(--muted); display: block; margin-top: 2px; }
     .mini { background: rgba(128,128,128,.06); border: 1px solid var(--border); border-radius: 14px; padding: 11px 8px; min-width: 0; }
     .mini strong { display: block; font-size: 1.05rem; }
-    .mini span { font-size: .74rem; color: var(--muted); }
+    .mini span { font-size: .72rem; color: var(--muted); }
     label { display: block; font-size: .8rem; color: var(--muted); margin-top: 10px; }
     input, select, textarea, button {
       width: 100%; padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border);
@@ -110,8 +111,12 @@
     .msg.ok { color: #16a34a; }
     .msg.err { color: #dc2626; }
     .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: .72rem; font-weight: 700; text-transform: uppercase; background: rgba(128,128,128,.16); }
-    .badge.pending, .badge.waiting { background: rgba(250,204,21,.22); color: #fde047; }
+    .badge.pending, .badge.waiting, .badge.review { background: rgba(250,204,21,.22); color: #fde047; }
     .badge.approved, .badge.paid, .badge.answered { background: rgba(34,197,94,.2); color: #86efac; }
+    .badge.rejected, .badge.cancelled { background: rgba(239,68,68,.2); color: #fca5a5; }
+    body.light-theme .badge.pending, body.light-theme .badge.waiting, body.light-theme .badge.review { color: #b45309; }
+    body.light-theme .badge.approved, body.light-theme .badge.paid { color: #15803d; }
+    body.light-theme .badge.rejected, body.light-theme .badge.cancelled { color: #dc2626; }
     .sheet-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,.74); display: none;
       align-items: flex-end; justify-content: center; z-index: 50; padding: 10px;
@@ -140,7 +145,24 @@
     }
     .more-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
     .more-tile { background: var(--panel2); border: 1px solid var(--border); border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; font-weight: 700; font-size: .84rem; }
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .menu-row { display: flex; justify-content: space-between; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--border); cursor: pointer; font-weight: 600; }
+    .menu-row:last-child { border-bottom: 0; }
+    .switch {
+      width: 48px; height: 26px; border-radius: 999px; background: #3f3f46;
+      position: relative; cursor: pointer; transition: background .2s ease; flex: 0 0 auto;
+    }
+    .switch.on { background: var(--accent); }
+    .switch::after {
+      content: ""; position: absolute; width: 20px; height: 20px; border-radius: 999px;
+      background: #fff; top: 3px; left: 3px; transition: transform .2s ease;
+    }
+    .switch.on::after { transform: translateX(22px); }
+    .lang-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 14px; border-radius: 13px; background: var(--panel2);
+      border: 1px solid var(--border); margin-top: 8px; cursor: pointer; font-weight: 700;
+    }
+    .lang-item.active { border-color: var(--accent); background: rgba(249,115,22,.12); }
     .ref-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 14px; }
     .ref-code-box { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--panel2); border: 1px dashed var(--border); border-radius: 12px; padding: 10px 12px; margin-top: 8px; }
     .bottom-nav {
@@ -163,8 +185,8 @@
         <span class="brand-word"><span class="w-white">TASK</span><span class="w-orange">ORA</span></span>
       </div>
       <div class="top-actions">
-        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
-        <button class="icon-btn" onclick="syncAll(true)">↻</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Toggle Theme">☀️</button>
+        <button class="icon-btn" onclick="syncAll(true)" title="Refresh">↻</button>
       </div>
     </div>
 
@@ -174,12 +196,12 @@
     </div>
 
     <div class="card" id="authCard">
-      <h2 style="margin:0 0 6px;">Sign In</h2>
-      <label>Email</label><input id="authEmail" type="email" placeholder="you@example.com" />
-      <label>Password</label><input id="authPass" type="password" placeholder="Password" />
+      <h2 style="margin:0 0 6px;" data-i18n="signIn">Sign In</h2>
+      <label data-i18n="email">Email</label><input id="authEmail" type="email" placeholder="you@example.com" />
+      <label data-i18n="password">Password</label><input id="authPass" type="password" placeholder="Password" />
       <div class="row" style="margin-top:12px;">
-        <button class="primary" onclick="signIn()">Sign In</button>
-        <button class="ghost" onclick="signUp()">Sign Up</button>
+        <button class="primary" onclick="signIn()" data-i18n="signIn">Sign In</button>
+        <button class="ghost" onclick="signUp()" data-i18n="signUp">Sign Up</button>
       </div>
       <div class="msg" id="authMsg"></div>
     </div>
@@ -188,23 +210,23 @@
       <section id="tab-home" class="tab-pane">
         <div class="card hero-bal">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span class="muted">BALANCE</span>
-            <span class="streak-pill">🔥 <span id="streakDays">1</span> days in a row</span>
+            <span class="muted" data-i18n="balance">BALANCE</span>
+            <span class="streak-pill">🔥 <span id="streakDays">1</span> <span data-i18n="daysRow">days in a row</span></span>
           </div>
           <div class="bal-num" id="homeBal">$0.0000</div>
           <div class="prog-track"><div class="prog-fill" id="wdProg"></div></div>
           <div style="display:flex;justify-content:space-between;font-size:.8rem;" class="muted">
-            <span>You can withdraw from $0.10</span>
+            <span data-i18n="minWd">You can withdraw from $0.10</span>
             <span id="wdRemain">$0.10 to go</span>
           </div>
           <div class="row" style="margin-top:12px;">
-            <button class="light" onclick="switchTab('tasks')">Find tasks →</button>
-            <button class="ghost" onclick="openHowItWorks()">How it works</button>
+            <button class="light" onclick="switchTab('tasks')" data-i18n="findTasks">Find tasks →</button>
+            <button class="ghost" onclick="openHowItWorks()" data-i18n="howItWorks">How it works</button>
           </div>
           <div class="grid3">
-            <div class="mini"><strong id="statToday">$0.00</strong><span>Today</span></div>
-            <div class="mini"><strong id="statReview">$0.00</strong><span>On review</span></div>
-            <div class="mini"><strong id="statPaid">$0.00</strong><span>Paid out</span></div>
+            <div class="mini"><strong id="statToday">$0.00</strong><span data-i18n="today">Today</span></div>
+            <div class="mini"><strong id="statReview">$0.00</strong><span data-i18n="onReview">On review</span></div>
+            <div class="mini"><strong id="statPaid">$0.00</strong><span data-i18n="paidOut">Paid out</span></div>
           </div>
           <div class="chart-box">
             <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -220,8 +242,8 @@
 
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>Available now</strong>
-            <span class="muted" style="cursor:pointer;color:var(--accent);" onclick="switchTab('tasks')">All tasks &gt;</span>
+            <strong data-i18n="availNow">Available now</strong>
+            <span class="muted" style="cursor:pointer;color:var(--accent);" onclick="switchTab('tasks')" data-i18n="allTasks">All tasks &gt;</span>
           </div>
           <div class="muted" id="availSummary">Link networks to collect tasks</div>
           <div class="net-grid" id="homeNetGrid"></div>
@@ -259,11 +281,12 @@
 
       <section id="tab-mytasks" class="tab-pane" style="display:none;">
         <div class="card">
-          <strong>My tasks</strong>
-          <div class="grid3">
-            <div class="mini"><strong id="myToday">$0.00</strong><span>Today</span></div>
-            <div class="mini"><strong id="myReviewCnt">0</strong><span>On review</span></div>
-            <div class="mini"><strong id="myPaidCnt">0</strong><span>Paid</span></div>
+          <strong data-i18n="myTasks">My tasks</strong>
+          <div class="grid4">
+            <div class="mini"><strong id="myPendingCnt">0</strong><span data-i18n="pending">Pending</span></div>
+            <div class="mini"><strong id="myReviewCnt">0</strong><span data-i18n="onReview">On review</span></div>
+            <div class="mini"><strong id="myRejectedCnt">0</strong><span data-i18n="rejected">Rejected</span></div>
+            <div class="mini"><strong id="myPaidCnt">0</strong><span data-i18n="paid">Paid</span></div>
           </div>
           <div id="myTasksList"></div>
         </div>
@@ -271,23 +294,23 @@
 
       <section id="tab-wallet" class="tab-pane" style="display:none;">
         <div class="card">
-          <div class="muted">BALANCE</div>
+          <div class="muted" data-i18n="balance">BALANCE</div>
           <div class="bal-num" id="walletBal">$0.0000</div>
           <div class="addr-bar" onclick="openPayoutModal()">
             <div>
-              <div class="muted" style="font-size:.74rem;">Payout address</div>
+              <div class="muted" style="font-size:.74rem;" data-i18n="payoutAddr">Payout address</div>
               <div style="font-weight:800;" id="payoutAddrView">Not set</div>
             </div>
-            <span>Change &gt;</span>
+            <span data-i18n="change">Change &gt;</span>
           </div>
           <div class="row">
-            <button class="light" onclick="switchTab('tasks')">Find tasks →</button>
-            <button class="ghost" onclick="openWithdrawModal()">Withdraw</button>
+            <button class="light" onclick="switchTab('tasks')" data-i18n="findTasks">Find tasks →</button>
+            <button class="ghost" onclick="openWithdrawModal()" data-i18n="withdraw">Withdraw</button>
           </div>
           <div class="muted" id="walletEmail" style="margin-top:10px;"></div>
         </div>
         <div class="card">
-          <strong>History</strong>
+          <strong data-i18n="history">History</strong>
           <div id="walletHistory"></div>
         </div>
       </section>
@@ -299,22 +322,36 @@
               <strong id="moreEmail">Account</strong>
               <div class="muted">✓ Trusted</div>
             </div>
-            <button class="ghost" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()">Sign out</button>
+            <button class="ghost" style="width:auto;margin:0;padding:8px 14px;" onclick="signOut()" data-i18n="signOut">Sign out</button>
           </div>
           <div class="more-grid">
-            <div class="more-tile" onclick="openSupportModal()">💬 Support</div>
-            <div class="more-tile" onclick="openReferralsModal()">👥 Referrals</div>
-            <div class="more-tile" onclick="openHowItWorks()">📖 Guides</div>
+            <div class="more-tile" onclick="openSupportModal()">💬 <span data-i18n="support">Support</span></div>
+            <div class="more-tile" onclick="openReferralsModal()">👥 <span data-i18n="referrals">Referrals</span></div>
+            <div class="more-tile" onclick="openHowItWorks()">📖 <span data-i18n="guides">Guides</span></div>
           </div>
-          <div class="toggle-row" style="margin-top:10px;">
-            <span>Dark theme</span>
-            <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="toggleTheme()">Toggle</button>
+          <div style="margin-top:12px;">
+            <div class="menu-row" onclick="openLangModal()">
+              <span>🌐 <span data-i18n="language">Language</span></span>
+              <span class="muted"><span id="curLangLabel">English</span> &gt;</span>
+            </div>
+            <div class="menu-row" onclick="toggleTheme()">
+              <span>🌙 <span data-i18n="darkTheme">Dark theme</span></span>
+              <div class="switch on" id="darkSwitch"></div>
+            </div>
+            <div class="menu-row" onclick="openWithdrawModal()">
+              <span>💸 <span data-i18n="withdraw">Withdraw</span></span>
+              <span class="muted">&gt;</span>
+            </div>
+            <div class="menu-row" onclick="openPayoutModal()">
+              <span>👛 <span data-i18n="payoutAddr">Payout address</span></span>
+              <span class="muted">&gt;</span>
+            </div>
           </div>
           <div class="ref-card" style="margin-top:12px;">
-            <div class="muted">Referral Code</div>
+            <div class="muted" data-i18n="refCode">Referral Code</div>
             <div class="ref-code-box">
               <strong id="refCodeText">TASKORA</strong>
-              <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="copyRef()">Copy</button>
+              <button class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="copyRef()" data-i18n="copy">Copy</button>
             </div>
           </div>
         </div>
@@ -328,11 +365,11 @@
 
   <nav class="bottom-nav">
     <div class="bottom-nav-inner">
-      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span>Home</span></button>
-      <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">☑️<span>Tasks</span></button>
-      <button class="nav-btn" data-tab="mytasks" onclick="switchTab('mytasks')">📄<span>My tasks</span></button>
-      <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">👛<span>Wallet</span></button>
-      <button class="nav-btn" data-tab="more" onclick="switchTab('more')">☰<span>More</span></button>
+      <button class="nav-btn active" data-tab="home" onclick="switchTab('home')">🏠<span data-i18n="navHome">Home</span></button>
+      <button class="nav-btn" data-tab="tasks" onclick="switchTab('tasks')">☑️<span data-i18n="navTasks">Tasks</span></button>
+      <button class="nav-btn" data-tab="mytasks" onclick="switchTab('mytasks')">📄<span data-i18n="navMyTasks">My tasks</span></button>
+      <button class="nav-btn" data-tab="wallet" onclick="switchTab('wallet')">👛<span data-i18n="navWallet">Wallet</span></button>
+      <button class="nav-btn" data-tab="more" onclick="switchTab('more')">☰<span data-i18n="navMore">More</span></button>
     </div>
   </nav>
 
@@ -340,6 +377,31 @@
     const SUPABASE_URL = "https://lfalodcelejselafchnc.supabase.co";
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: true, autoRefreshToken: true } });
+
+    const LANGS = [
+      { code: "en", name: "English" },
+      { code: "bn", name: "বাংলা (Bangla)" },
+      { code: "hi", name: "हिन्दी (Hindi)" },
+      { code: "ar", name: "العربية (Arabic)" },
+      { code: "es", name: "Español (Spanish)" },
+      { code: "fr", name: "Français (French)" },
+      { code: "pt", name: "Português (Portuguese)" },
+      { code: "ru", name: "Русский (Russian)" },
+      { code: "id", name: "Bahasa Indonesia" },
+      { code: "tr", name: "Türkçe (Turkish)" },
+      { code: "ur", name: "اردو (Urdu)" },
+      { code: "zh", name: "中文 (Chinese)" },
+      { code: "ja", name: "日本語 (Japanese)" }
+    ];
+
+    const I18N = {
+      en: { navHome:"Home", navTasks:"Tasks", navMyTasks:"My tasks", navWallet:"Wallet", navMore:"More", balance:"BALANCE", findTasks:"Find tasks →", howItWorks:"How it works", today:"Today", onReview:"On review", paidOut:"Paid out", availNow:"Available now", allTasks:"All tasks >", myTasks:"My tasks", pending:"Pending", rejected:"Rejected", paid:"Paid", payoutAddr:"Payout address", change:"Change >", withdraw:"Withdraw", history:"History", signOut:"Sign out", support:"Support", referrals:"Referrals", guides:"Guides", language:"Language", darkTheme:"Dark theme", refCode:"Referral Code", copy:"Copy", minWd:"You can withdraw from $0.10", daysRow:"days in a row", signIn:"Sign In", signUp:"Sign Up", email:"Email", password:"Password" },
+      bn: { navHome:"হোম", navTasks:"টাস্ক", navMyTasks:"আমার টাস্ক", navWallet:"ওয়ালেট", navMore:"মোর", balance:"ব্যালেন্স", findTasks:"টাস্ক খুঁজুন →", howItWorks:"কিভাবে কাজ করে", today:"আজকে", onReview:"রিভিউতে", paidOut:"পেইড আউট", availNow:"এখন চালু আছে", allTasks:"সব টাস্ক >", myTasks:"আমার টাস্ক", pending:"পেন্ডিং", rejected:"বাতিল", paid:"পেইড", payoutAddr:"পেআউট অ্যাড্রেস", change:"বদলান >", withdraw:"উইথড্র", history:"হিস্টোরি", signOut:"সাইন আউট", support:"সাপোর্ট", referrals:"রেফারেল", guides:"গাইড", language:"ভাষা", darkTheme:"ডার্ক থিম", refCode:"রেফারেল কোড", copy:"কপি", minWd:"সর্বনিম্ন $0.10 উইথড্র", daysRow:"দিন ধরে", signIn:"সাইন ইন", signUp:"সাইন আপ", email:"ইমেইল", password:"পাসওয়ার্ড" },
+      hi: { navHome:"होम", navTasks:"टास्क", navMyTasks:"मेरे टास्क", navWallet:"वॉलेट", navMore:"और", balance:"बैलेंस", findTasks:"टास्क खोजें →", howItWorks:"कैसे काम करता है", today:"आज", onReview:"समीक्षा में", paidOut:"भुगतान", availNow:"अभी उपलब्ध", allTasks:"सभी टास्क >", myTasks:"मेरे टास्क", pending:"पेंडिंग", rejected:"अस्वीकृत", paid:"भुगतान हुआ", payoutAddr:"पेआउट पता", change:"बदलें >", withdraw:"निकासी", history:"इतिहास", signOut:"साइन आउट", support:"सहायता", referrals:"रेफरल", guides:"गाइड", language:"भाषा", darkTheme:"डार्क थीम", refCode:"रेफरल कोड", copy:"कॉपी", minWd:"न्यूनतम $0.10 निकासी", daysRow:"दिन लगातार", signIn:"साइन इन", signUp:"साइन अप", email:"ईमेल", password:"पासवर्ड" },
+      ar: { navHome:"الرئيسية", navTasks:"المهام", navMyTasks:"مهامي", navWallet:"المحفظة", navMore:"المزيد", balance:"الرصيد", findTasks:"ابحث عن مهام →", howItWorks:"كيف يعمل", today:"اليوم", onReview:"قيد المراجعة", paidOut:"المدفوع", availNow:"متاح الآن", allTasks:"كل المهام >", myTasks:"مهامي", pending:"قيد الانتظار", rejected:"مرفوض", paid:"مدفوع", payoutAddr:"عنوان الدفع", change:"تغيير >", withdraw:"سحب", history:"السجل", signOut:"تسجيل الخروج", support:"الدعم", referrals:"الإحالات", guides:"الأدلة", language:"اللغة", darkTheme:"الوضع الداكن", refCode:"كود الإحالة", copy:"نسخ", minWd:"الحد الأدنى للسحب $0.10", daysRow:"أيام متتالية", signIn:"دخول", signUp:"تسجيل", email:"البريد", password:"كلمة المرور" },
+      es: { navHome:"Inicio", navTasks:"Tareas", navMyTasks:"Mis tareas", navWallet:"Billetera", navMore:"Más", balance:"SALDO", findTasks:"Buscar tareas →", howItWorks:"Cómo funciona", today:"Hoy", onReview:"En revisión", paidOut:"Pagado", availNow:"Disponible", allTasks:"Todas >", myTasks:"Mis tareas", pending:"Pendiente", rejected:"Rechazado", paid:"Pagado", payoutAddr:"Dirección de pago", change:"Cambiar >", withdraw:"Retirar", history:"Historial", signOut:"Salir", support:"Soporte", referrals:"Referidos", guides:"Guías", language:"Idioma", darkTheme:"Tema oscuro", refCode:"Código de referido", copy:"Copiar", minWd:"Retiro mínimo $0.10", daysRow:"días seguidos", signIn:"Entrar", signUp:"Registrarse", email:"Correo", password:"Contraseña" },
+      fr: { navHome:"Accueil", navTasks:"Tâches", navMyTasks:"Mes tâches", navWallet:"Portefeuille", navMore:"Plus", balance:"SOLDE", findTasks:"Trouver →", howItWorks:"Comment ça marche", today:"Aujourd'hui", onReview:"En révision", paidOut:"Payé", availNow:"Disponible", allTasks:"Tout >", myTasks:"Mes tâches", pending:"En attente", rejected:"Rejeté", paid:"Payé", payoutAddr:"Adresse", change:"Modifier >", withdraw:"Retirer", history:"Historique", signOut:"Déconnexion", support:"Support", referrals:"Parrainages", guides:"Guides", language:"Langue", darkTheme:"Thème sombre", refCode:"Code parrain", copy:"Copier", minWd:"Retrait min. $0.10", daysRow:"jours de suite", signIn:"Connexion", signUp:"S'inscrire", email:"Email", password:"Mot de passe" }
+    };
 
     const PLATFORMS = [
       { id: "instagram", name: "Instagram", short: "IG", cls: "bg-ig" },
@@ -352,23 +414,62 @@
     const PAGE_SIZE = 30, CACHE_TTL = 20000;
 
     let user = null, profile = { balance: 0, linked_accounts: {}, payout_address: "" };
-    let tasksPool = [], subs = [], activePlat = "all", chartDays = 7;
+    let tasksPool = [], subs = [], payouts = [], activePlat = "all", chartDays = 7;
     let offset = 0, hasMore = true, loading = false, activeTask = null, timerId = null, inflight = new Map();
+    let curLang = localStorage.getItem("tk_lang") || "en";
 
     const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
     const platById = id => PLATFORMS.find(p => p.id === id) || PLATFORMS[0];
     const linkedMap = () => (profile?.linked_accounts && typeof profile.linked_accounts === "object") ? profile.linked_accounts : {};
 
+    function applyLang(code){
+      curLang = code;
+      localStorage.setItem("tk_lang", code);
+      const dict = I18N[code] || I18N.en;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
+      });
+      const meta = LANGS.find(l => l.code === code) || LANGS[0];
+      if (document.getElementById("curLangLabel")) curLangLabel.textContent = meta.name;
+    }
+    function openLangModal(){
+      sheetBody.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong>🌐 Select Language</strong>
+          <button class="ghost" style="width:auto;margin:0;padding:6px 10px;" onclick="closeSheet()">✕</button>
+        </div>
+        ${LANGS.map(l => `
+          <div class="lang-item ${curLang===l.code?'active':''}" onclick="applyLang('${l.code}');closeSheet();">
+            <span>${esc(l.name)}</span>
+            <span>${curLang===l.code?'✓':''}</span>
+          </div>
+        `).join("")}
+      `;
+      sheetBackdrop.classList.add("open");
+    }
+
+    function syncThemeUI(){
+      const isLight = document.body.classList.contains("light-theme");
+      themeBtn.textContent = isLight ? "🌙" : "☀️";
+      const sw = document.getElementById("darkSwitch");
+      if (sw) sw.classList.toggle("on", !isLight);
+    }
     function toggleTheme(){
       document.body.classList.toggle("light-theme");
-      themeBtn.textContent = document.body.classList.contains("light-theme") ? "🌙" : "☀️";
+      localStorage.setItem("tk_theme", document.body.classList.contains("light-theme") ? "light" : "dark");
+      syncThemeUI();
     }
+    if (localStorage.getItem("tk_theme") === "light") document.body.classList.add("light-theme");
+    syncThemeUI();
+
     function switchTab(t){
       document.querySelectorAll(".tab-pane").forEach(el => el.style.display = "none");
       document.getElementById("tab-" + t).style.display = "block";
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
       if (t === "tasks") renderTasks();
       if (t === "mytasks") renderMyTasks();
+      if (t === "wallet") renderWalletHistory();
     }
     function cacheGet(k){
       try { const r = JSON.parse(sessionStorage.getItem(k) || "null"); return r && Date.now() - r.ts < CACHE_TTL ? r.d : null; } catch { return null; }
@@ -403,13 +504,15 @@
 
     async function fetchUserData(force = false){
       if (!user) return;
-      const pk = `tk_p_${user.id}`, sk = `tk_s_${user.id}`;
-      const [pRes, sRes] = await Promise.allSettled([
+      const pk = `tk_p_${user.id}`, sk = `tk_s_${user.id}`, wpk = `tk_w_${user.id}`;
+      const [pRes, sRes, wRes] = await Promise.allSettled([
         !force && cacheGet(pk) ? Promise.resolve({ data: cacheGet(pk) }) : sb.from("profiles").select("*").eq("id", user.id).single(),
-        !force && cacheGet(sk) ? Promise.resolve({ data: cacheGet(sk) }) : sb.from("task_submissions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(200)
+        !force && cacheGet(sk) ? Promise.resolve({ data: cacheGet(sk) }) : sb.from("task_submissions").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(200),
+        !force && cacheGet(wpk) ? Promise.resolve({ data: cacheGet(wpk) }) : sb.from("payout_requests").select("*").eq("user_id", user.id).order("created_at", { ascending: false }).limit(50)
       ]);
       if (pRes.status === "fulfilled" && pRes.value?.data) { profile = pRes.value.data; cacheSet(pk, profile); }
       if (sRes.status === "fulfilled" && Array.isArray(sRes.value?.data)) { subs = sRes.value.data; cacheSet(sk, subs); }
+      if (wRes.status === "fulfilled" && Array.isArray(wRes.value?.data)) { payouts = wRes.value.data; cacheSet(wpk, payouts); }
     }
 
     async function fetchTasks(reset = false, force = false){
@@ -433,7 +536,7 @@
         hasMore = rows.length === PAGE_SIZE;
       } catch { if (reset) tasksPool = []; }
       loading = false;
-      renderHome(); renderTasks(); renderMyTasks();
+      renderHome(); renderTasks(); renderMyTasks(); renderWalletHistory();
     }
     const loadMoreTasks = () => fetchTasks(false, true);
 
@@ -617,7 +720,7 @@
       sessionStorage.removeItem(`tk_s_${user.id}`);
       const next = getLinkedTasks(activePlat)[0];
       sheetBody.innerHTML = `<strong>On review</strong><div class="muted" style="margin-top:8px;">Submitted for auto-check.</div><div class="row" style="margin-top:12px;">${next?`<button class="primary" onclick="openTaskModal('${esc(next.id)}')">Next task →</button>`:""}<button class="ghost" onclick="closeSheet();switchTab('mytasks')">Open My tasks</button></div>`;
-      renderHome(); renderTasks(); renderMyTasks();
+      renderHome(); renderTasks(); renderMyTasks(); renderWalletHistory();
     }
 
     function openLinkModal(pId){
@@ -650,12 +753,47 @@
       if (!user) return;
       profile.payout_address = addr;
       await sb.from("profiles").update({ payout_address: addr }).eq("id", user.id);
+      sessionStorage.removeItem(`tk_p_${user.id}`);
       closeSheet(); renderHome();
     }
+
     function openWithdrawModal(){
-      sheetBody.innerHTML = `<strong>Withdraw</strong><div class="muted" style="margin-top:8px;">Minimum withdrawal is $0.10. Payouts are processed after review.</div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Close</button>`;
+      const bal = Number(profile.balance || 0);
+      const addr = String(profile.payout_address || "").trim();
+      sheetBody.innerHTML = `
+        <strong>Withdraw</strong>
+        <div class="muted" style="margin-top:6px;">Balance: $${bal.toFixed(4)} • Minimum: $0.10</div>
+        <label>Amount (USD)</label>
+        <input id="wdAmt" type="number" step="0.01" min="0.10" value="${bal >= 0.1 ? bal.toFixed(2) : "0.10"}" />
+        <label>Payout Address</label>
+        <input id="wdAddr" value="${esc(addr)}" placeholder="0x..." />
+        <button class="primary" style="margin-top:12px;" onclick="submitWithdraw()">Submit Withdrawal</button>
+        <div class="msg" id="wdMsg"></div>
+      `;
       sheetBackdrop.classList.add("open");
     }
+    async function submitWithdraw(){
+      const msg = document.getElementById("wdMsg");
+      const bal = Number(profile.balance || 0);
+      const amt = Number(document.getElementById("wdAmt")?.value || 0);
+      const addr = (document.getElementById("wdAddr")?.value || "").trim();
+      if (!user) return;
+      if (!addr) { msg.className="msg err"; msg.textContent="Enter a payout address first."; return; }
+      if (amt < 0.1) { msg.className="msg err"; msg.textContent="Minimum withdrawal is $0.10."; return; }
+      if (amt > bal) { msg.className="msg err"; msg.textContent="Insufficient balance."; return; }
+      const reqRow = { user_id: user.id, amount: amt, address: addr, status: "pending", created_at: new Date().toISOString() };
+      const { error } = await sb.from("payout_requests").insert(reqRow);
+      if (error) { msg.className="msg err"; msg.textContent=error.message; return; }
+      const nextBal = Math.max(0, bal - amt);
+      await sb.from("profiles").update({ balance: nextBal, payout_address: addr }).eq("id", user.id);
+      profile.balance = nextBal; profile.payout_address = addr;
+      payouts.unshift(reqRow);
+      sessionStorage.removeItem(`tk_p_${user.id}`);
+      sessionStorage.removeItem(`tk_w_${user.id}`);
+      renderHome(); renderWalletHistory();
+      msg.className="msg ok"; msg.textContent="Withdrawal request submitted (Pending).";
+    }
+
     function openHowItWorks(){
       sheetBody.innerHTML = `<strong>How it works</strong><div class="muted" style="margin-top:8px;">1. Link Instagram or another network.<br>2. Open task link & wait 5 seconds.<br>3. Submit for review (IG: 50 tasks / 30m).</div><button class="ghost" style="margin-top:12px;" onclick="closeSheet()">Got it</button>`;
       sheetBackdrop.classList.add("open");
@@ -683,15 +821,28 @@
     function closeSheet(){ clearInterval(timerId); sheetBackdrop.classList.remove("open"); activeTask = null; }
 
     function renderMyTasks(){
-      const todayKey = new Date().toDateString();
-      myToday.textContent = `$${subs.filter(s => new Date(s.created_at||0).toDateString()===todayKey).reduce((a,b)=>a+Number(b.reward||0),0).toFixed(2)}`;
-      myReviewCnt.textContent = String(subs.filter(s => s.status==="review"||s.status==="pending").length);
+      myPendingCnt.textContent = String(subs.filter(s => s.status==="pending").length);
+      myReviewCnt.textContent = String(subs.filter(s => s.status==="review").length);
+      myRejectedCnt.textContent = String(subs.filter(s => s.status==="rejected").length);
       myPaidCnt.textContent = String(subs.filter(s => s.status==="paid"||s.status==="approved").length);
       myTasksList.innerHTML = subs.length ? subs.map(s => {
         const p = platById(s.platform || "instagram");
-        return `<div class="list-row"><div><strong>${esc(p.name)}</strong><div class="muted">$${Number(s.reward||0).toFixed(4)}</div></div><span class="badge pending">${esc(s.status||"review")}</span></div>`;
+        const st = esc(s.status || "review");
+        return `<div class="list-row"><div><strong>${esc(p.name)}</strong><div class="muted">$${Number(s.reward||0).toFixed(4)}</div></div><span class="badge ${st}">${st}</span></div>`;
       }).join("") : `<div class="muted" style="margin-top:10px;">No tasks yet.</div>`;
-      walletHistory.innerHTML = myTasksList.innerHTML;
+    }
+
+    function renderWalletHistory(){
+      const combined = [
+        ...payouts.map(w => ({ title: `Withdraw • ${String(w.address||"").slice(0,8)}...`, amt: `-$${Number(w.amount||0).toFixed(2)}`, status: w.status || "pending", at: w.created_at || "" })),
+        ...subs.map(s => ({ title: `${platById(s.platform||"instagram").name} task`, amt: `+$${Number(s.reward||0).toFixed(4)}`, status: s.status || "review", at: s.created_at || "" }))
+      ].sort((a,b) => new Date(b.at||0) - new Date(a.at||0));
+      walletHistory.innerHTML = combined.length ? combined.map(x => `
+        <div class="list-row">
+          <div><strong>${esc(x.title)}</strong><div class="muted">${esc(x.amt)}</div></div>
+          <span class="badge ${esc(x.status)}">${esc(x.status)}</span>
+        </div>
+      `).join("") : `<div class="muted" style="margin-top:10px;">No history yet.</div>`;
     }
 
     function copyRef(){ navigator.clipboard?.writeText(refCodeText.textContent || "TASKORA"); }
@@ -702,9 +853,11 @@
       user = u; authCard.style.display = "none"; appShell.style.display = "block";
       walletEmail.textContent = u.email || ""; moreEmail.textContent = u.email || "";
       refCodeText.textContent = `TK-${String(u.id).slice(0,6).toUpperCase()}`;
+      applyLang(curLang);
       await syncAll(false);
     }
 
+    applyLang(curLang);
     sb.auth.getSession().then(({ data:{ session } }) => { if (session?.user) boot(session.user); });
   </script>
 </body>
