@@ -236,6 +236,34 @@
       background: var(--panel2); margin-top: 8px; cursor: pointer; font-weight: 700;
     }
 
+    /* New Withdraw 3-step UI */
+    .wd-amt-box { position: relative; display: flex; align-items: center; margin-top: 6px; }
+    .wd-amt-prefix { position: absolute; left: 14px; font-size: 1.25rem; font-weight: 800; color: var(--muted); pointer-events: none; }
+    .wd-amt-box input { margin-top: 0; padding: 14px 72px 14px 34px; font-size: 1.35rem; font-weight: 800; }
+    .wd-all-btn {
+      position: absolute; right: 8px; width: auto; margin: 0; padding: 7px 14px;
+      border-radius: 10px; font-size: .82rem; font-weight: 800;
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+    }
+    .wd-summary-box {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 16px;
+      padding: 4px 14px; margin-top: 12px;
+    }
+    .wd-summary-row {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid var(--border); font-size: .92rem;
+    }
+    .wd-summary-row:last-child { border-bottom: 0; }
+    .wd-summary-row span { color: var(--muted); flex: 0 0 auto; }
+    .wd-summary-row strong { text-align: right; word-break: break-all; }
+    .wd-success-icon {
+      width: 64px; height: 64px; border-radius: 18px; margin: 14px auto 12px;
+      background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center;
+      font-size: 1.9rem; font-weight: 900; box-shadow: 0 8px 24px rgba(22,163,74,.32);
+    }
+    .wd-bullet { display: flex; align-items: flex-start; gap: 10px; font-size: .88rem; color: var(--muted); margin-top: 10px; line-height: 1.4; }
+    .wd-bullet strong { color: var(--text); }
+
     /* Referrals card (fixed overflow) */
     .ref-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 16px; margin-top: 14px; }
     .ref-code-box {
@@ -372,15 +400,31 @@
             <span class="streak-pill" id="streakPill">🔥 Active</span>
           </div>
           <div class="bal-num" id="balHome">$0.0000</div>
-          <div class="prog-track"><div class="prog-fill" id="homeGoalBar"></div></div>
-          <div style="display:flex;justify-content:space-between;font-size:.82rem;" class="muted">
-            <span><span data-i18n="withdraw_from">You can withdraw from</span> <strong style="color:var(--text);">$0.10</strong></span>
-            <span id="homeGoalRemain">$0.10 to go</span>
+
+          <!-- Progress bar (shown when balance < $0.10) -->
+          <div id="homeGoalWrap">
+            <div class="prog-track"><div class="prog-fill" id="homeGoalBar"></div></div>
+            <div style="display:flex;justify-content:space-between;font-size:.82rem;" class="muted">
+              <span><span data-i18n="withdraw_from">You can withdraw from</span> <strong style="color:var(--text);">$0.10</strong></span>
+              <span id="homeGoalRemain">$0.10 to go</span>
+            </div>
           </div>
-          <div class="row" style="margin-top:12px;">
+
+          <!-- Ready text (shown when balance >= $0.10) -->
+          <div id="homeReadyWrap" style="display:none;font-size:.9rem;" class="muted">
+            You can withdraw now. Minimum <strong style="color:var(--text);">$0.10</strong>.
+          </div>
+
+          <!-- Action buttons (switches automatically when balance >= $0.10) -->
+          <div class="row" style="margin-top:12px;" id="homeBtnsLocked">
             <button type="button" class="light" onclick="switchTab('tasks')" data-i18n="find_tasks">Find tasks →</button>
             <button type="button" class="ghost" onclick="openNewsSheet()" data-i18n="how_it_works">How it works</button>
           </div>
+          <div class="row" style="margin-top:12px;display:none;" id="homeBtnsReady">
+            <button type="button" class="light" onclick="openWithdrawFlow()" data-i18n="withdraw">Withdraw</button>
+            <button type="button" class="ghost" onclick="switchTab('tasks')" data-i18n="find_tasks">Find tasks →</button>
+          </div>
+
           <div class="grid3">
             <div class="mini"><span class="muted" data-i18n="today">Today</span><strong id="stToday">$0.00</strong><span id="stTodayCount">0 tasks</span></div>
             <div class="mini"><span class="muted" data-i18n="on_review">On review</span><strong id="stReview">$0.00</strong><span id="stReviewCount">0 tasks</span></div>
@@ -671,32 +715,94 @@
     </div>
   </div>
 
+  <!-- 3-Step Withdraw Sheet -->
   <div class="sheet-backdrop" id="withdrawSheet" onclick="if(event.target===this)closeSheets()">
     <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <span class="net-icon" style="background:#16a34a;">👛</span>
-          <div>
-            <h3 style="margin:0;">Withdraw</h3>
-            <div class="muted" id="wdBalSub">Balance $0.0000</div>
+      <!-- STEP 1: Amount & Method -->
+      <div id="wdStep1">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="net-icon" style="background:#16a34a;">👛</span>
+            <div>
+              <h3 style="margin:0;">Withdraw</h3>
+              <div class="muted" id="wdBalSub">Balance $0.00</div>
+            </div>
           </div>
+          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
         </div>
-        <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+
+        <label>Amount</label>
+        <div class="wd-amt-box">
+          <span class="wd-amt-prefix">$</span>
+          <input id="wdAmount" type="number" step="0.01" placeholder="0.10" oninput="updateWithdrawMeta()" />
+          <button type="button" class="wd-all-btn" onclick="fillMaxWithdraw()">All</button>
+        </div>
+        <div class="muted" id="wdFeeHint" style="margin-top:5px;">From $0.10 · no fee</div>
+
+        <label style="margin-top:12px;">Method</label>
+        <div id="wdMethodList"></div>
+
+        <label style="margin-top:12px;" id="wdAddrLabel">Your BEP20 address</label>
+        <div id="wdAddrBox" style="margin-top:6px;"></div>
+        <div class="muted" style="margin-top:6px;">Your payout address. It is kept for your account.</div>
+
+        <button type="button" class="primary" id="btnWdContinue" style="margin-top:14px;" onclick="goToWithdrawConfirm()">Continue</button>
+        <div class="msg" id="wdMsg"></div>
       </div>
 
-      <label>Amount</label>
-      <input id="wdAmount" type="number" step="0.01" placeholder="0.10" oninput="updateWithdrawMeta()" />
-      <div class="muted" id="wdFeeHint" style="margin-top:5px;">From $0.10 · no fee</div>
+      <!-- STEP 2: Check and confirm -->
+      <div id="wdStep2" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="net-icon" style="background:#16a34a;">👛</span>
+            <div>
+              <h3 style="margin:0;">Check and confirm</h3>
+              <div class="muted">A transfer to a wrong address cannot be returned</div>
+            </div>
+          </div>
+          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+        </div>
 
-      <label style="margin-top:12px;">Method</label>
-      <div id="wdMethodList"></div>
+        <div class="wd-summary-box">
+          <div class="wd-summary-row"><span>Amount</span><strong id="wcAmount">$0.10</strong></div>
+          <div class="wd-summary-row"><span>You receive</span><strong id="wcReceive">0.10 USDT</strong></div>
+          <div class="wd-summary-row"><span>Network</span><strong id="wcNetwork">BNB Smart Chain (BEP20)</strong></div>
+          <div class="wd-summary-row"><span>Your address</span><strong id="wcAddress">—</strong></div>
+          <div class="wd-summary-row"><span>Fee</span><strong id="wcFee">$0.00</strong></div>
+        </div>
 
-      <label style="margin-top:12px;" id="wdAddrLabel">Your payout address</label>
-      <div id="wdAddrBox" style="margin-top:6px;"></div>
-      <div class="muted" style="margin-top:6px;">Your payout address is kept for your account and sent to admin for review.</div>
+        <div class="muted" style="margin-top:12px;">Every request is held for 5 minutes. Then requests are sent in turn.</div>
+        <button type="button" class="primary" id="btnSubmitWithdraw" style="margin-top:14px;" onclick="confirmWithdrawRequest()">Confirm withdrawal</button>
+        <button type="button" class="ghost" style="margin-top:8px;" onclick="backToWithdrawStep1()">&lt; Back</button>
+        <div class="msg" id="wdConfirmMsg"></div>
+      </div>
 
-      <button type="button" class="primary" id="btnSubmitWithdraw" style="margin-top:14px;" onclick="submitWithdrawSheet()">Continue</button>
-      <div class="msg" id="wdMsg"></div>
+      <!-- STEP 3: Request created -->
+      <div id="wdStep3" style="display:none;text-align:center;">
+        <div style="display:flex;justify-content:space-between;align-items:center;text-align:left;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="net-icon" style="background:#16a34a;">👛</span>
+            <div>
+              <h3 style="margin:0;">Request created</h3>
+              <div class="muted" id="wsReqId">Withdrawal #—</div>
+            </div>
+          </div>
+          <button type="button" class="ghost" style="width:auto;margin:0;padding:6px 12px;" onclick="closeSheets()">✕</button>
+        </div>
+
+        <div class="wd-success-icon">✓</div>
+        <div style="font-size:2rem;font-weight:900;letter-spacing:-.5px;" id="wsAmount">$0.10</div>
+        <div class="muted" style="margin-top:2px;">reserved for this payout</div>
+
+        <div style="text-align:left;margin-top:14px;">
+          <div class="wd-bullet"><span>◔</span><span>Every request is held for 5 minutes.</span></div>
+          <div class="wd-bullet"><span>⇵</span><span>Then it joins the payout queue. Requests are sent in turn.</span></div>
+          <div class="wd-bullet"><span>▤</span><span>Your balance is now <strong id="wsNewBal">$0.00</strong>.</span></div>
+        </div>
+
+        <button type="button" class="primary" style="margin-top:16px;" onclick="closeSheets()">Done</button>
+        <button type="button" class="ghost" style="margin-top:8px;" onclick="seeCreatedRequest()">See the request</button>
+      </div>
     </div>
   </div>
 
@@ -799,6 +905,7 @@
     const ADMIN_PAYOUT_WEBHOOK = "";
 
     const MAX_UNLINKS = 2, SECOND_UNLINK_FEE = 1.00, COOLDOWN_DAYS = 7;
+    const MIN_GLOBAL_WITHDRAW = 0.10;
     const CACHE_TTL_MS = 90000;
     const NEWS_DISMISS_KEY = "taskora_news_dismissed_v1";
     const THEME_KEY = "taskora_theme_mode_v1";
@@ -862,6 +969,7 @@
     let walletAddrMap = {}, walletReqs = [], selectedNet = "USDT_BEP20", editingNet = null, addrUnlockConfirmed = false;
     let histFilter = "all", taskPlatformFilter = "all", premiumOnlyFilter = false, popupPlatform = null, chartRange = "7d";
     let pendingRawHandle = "", pendingHandle = "", pendingBioCode = "";
+    let pendingWithdrawDraft = null;
     let bootPromise = null, syncPromise = null, lastSyncAt = 0, isSigningOut = false;
     const inflight = new Map();
 
@@ -989,12 +1097,23 @@
     function applyBalanceUI(bal){
       currentProfile = currentProfile || { balance: 0 };
       currentProfile.balance = Number(bal || 0);
-      const b = currentProfile.balance, minGoal = 0.10, pct = Math.max(0, Math.min(100, (b / minGoal) * 100));
-      balHome.textContent = `$${b.toFixed(4)}`; balWallet.textContent = `$${b.toFixed(4)}`;
-      goalBar.style.width = `${pct}%`; homeGoalBar.style.width = `${pct}%`;
-      homeGoalRemain.textContent = b >= minGoal ? "Ready to withdraw" : `$${(minGoal - b).toFixed(2)} to go`;
+      const b = currentProfile.balance, minGoal = MIN_GLOBAL_WITHDRAW, pct = Math.max(0, Math.min(100, (b / minGoal) * 100));
+      const canWithdraw = b >= minGoal;
+
+      balHome.textContent = `$${b.toFixed(4)}`;
+      balWallet.textContent = `$${b.toFixed(4)}`;
+      goalBar.style.width = `${pct}%`;
+      homeGoalBar.style.width = `${pct}%`;
+
+      // Home page dynamic switch (Withdraw shows only when balance >= $0.10)
+      homeGoalWrap.style.display = canWithdraw ? "none" : "block";
+      homeReadyWrap.style.display = canWithdraw ? "block" : "none";
+      homeBtnsLocked.style.display = canWithdraw ? "none" : "flex";
+      homeBtnsReady.style.display = canWithdraw ? "flex" : "none";
+
+      homeGoalRemain.textContent = canWithdraw ? "Ready to withdraw" : `$${(minGoal - b).toFixed(2)} to go`;
       walletGoalText.textContent = `$${Math.min(b, minGoal).toFixed(2)} of $0.10`;
-      walletGoalRemain.textContent = b >= minGoal ? "Ready to withdraw" : `$${(minGoal - b).toFixed(2)} to go`;
+      walletGoalRemain.textContent = canWithdraw ? "Ready to withdraw" : `$${(minGoal - b).toFixed(2)} to go`;
     }
 
     async function loadLiveStats(){
@@ -1376,14 +1495,39 @@
       await loadWalletData(true); closeSheets(); setMsg("walletMsg","Payout address saved.","ok");
     }
 
+    // Home Withdraw button -> jumps to Wallet & opens Withdraw modal
+    function openWithdrawFlow(){
+      switchTab("wallet");
+      openWithdrawSheet();
+    }
+
+    function showWithdrawStep(step){
+      wdStep1.style.display = step === 1 ? "block" : "none";
+      wdStep2.style.display = step === 2 ? "block" : "none";
+      wdStep3.style.display = step === 3 ? "block" : "none";
+    }
+
     function openWithdrawSheet(){
       closeSheets();
+      showWithdrawStep(1);
       const bal = Number(currentProfile?.balance || 0);
       wdBalSub.textContent = `Balance $${bal.toFixed(4)}`;
+      wdAmount.value = bal >= MIN_GLOBAL_WITHDRAW ? Math.min(bal, MIN_GLOBAL_WITHDRAW).toFixed(2) : "";
       renderWithdrawMethods();
       updateWithdrawMeta();
       setMsg("wdMsg","","");
+      setMsg("wdConfirmMsg","","");
       withdrawSheet.classList.add("open");
+    }
+
+    function fillMaxWithdraw(){
+      const bal = Number(currentProfile?.balance || 0);
+      if (bal < MIN_GLOBAL_WITHDRAW) {
+        wdAmount.value = "";
+        return setMsg("wdMsg", `Minimum balance $${MIN_GLOBAL_WITHDRAW.toFixed(2)} required to withdraw.`, "err");
+      }
+      wdAmount.value = bal.toFixed(2);
+      updateWithdrawMeta();
     }
 
     function renderWithdrawMethods(){
@@ -1419,22 +1563,58 @@
       }
     }
 
-    async function submitWithdrawSheet(){
+    function goToWithdrawConfirm(){
       const amount = parseFloat(wdAmount.value);
       const meta = PAYOUT_META.find(m=>m.id===selectedNet)||PAYOUT_META[0];
       const address = walletAddrMap[meta.id]?.address;
       const bal = Number(currentProfile?.balance || 0);
-      if(!address) return setMsg("wdMsg","Add a payout address first.","err");
-      if(!amount || amount < meta.min) return setMsg("wdMsg",`Minimum for ${meta.title} (${meta.shortNet}) is $${meta.min.toFixed(2)}.`,"err");
-      if(amount > bal) return setMsg("wdMsg","Insufficient balance.","err");
+      const hasPending = walletReqs.some(r => r.status === "pending" || r.status === "waiting");
 
-      btnSubmitWithdraw.disabled = true;
+      if(hasPending) return setMsg("wdMsg","Your request is already waiting for payout. A new one can be made when it is paid.","err");
+      if(bal < MIN_GLOBAL_WITHDRAW) return setMsg("wdMsg",`Minimum balance $${MIN_GLOBAL_WITHDRAW.toFixed(2)} required to withdraw.`,"err");
+      if(!address) return setMsg("wdMsg","Add a payout address first.","err");
+      if(!amount || isNaN(amount) || amount < meta.min) return setMsg("wdMsg",`Minimum for ${meta.title} (${meta.shortNet}) is $${meta.min.toFixed(2)}.`,"err");
+      if(amount > bal) return setMsg("wdMsg",`Insufficient balance. Your balance is $${bal.toFixed(4)}.`,"err");
+
       const fee = Number(meta.fee || 0);
       const netAmount = Math.max(0, Number((amount - fee).toFixed(4)));
-      const { error } = await sb.from("payout_requests").insert({ user_id:currentUser.id, network:meta.id, address, amount, fee, net_amount:netAmount, status:"pending" });
-      if(error){ btnSubmitWithdraw.disabled = false; return setMsg("wdMsg", error.message, "err"); }
+      pendingWithdrawDraft = { meta, address, amount, fee, netAmount };
 
-      const newBal = Math.max(0, Number((bal - amount).toFixed(4)));
+      wcAmount.textContent = `$${amount.toFixed(2)}`;
+      wcReceive.textContent = `${netAmount.toFixed(2)} ${meta.title}`;
+      wcNetwork.textContent = meta.sub;
+      wcAddress.textContent = address;
+      wcFee.textContent = `$${fee.toFixed(2)}`;
+
+      setMsg("wdConfirmMsg","","");
+      showWithdrawStep(2);
+    }
+
+    function backToWithdrawStep1(){ showWithdrawStep(1); }
+
+    async function confirmWithdrawRequest(){
+      if(!pendingWithdrawDraft || !currentUser) return;
+      const { meta, address, amount, fee, netAmount } = pendingWithdrawDraft;
+
+      // Re-verify live balance from database before creating request
+      btnSubmitWithdraw.disabled = true;
+      setMsg("wdConfirmMsg","Checking balance...","ok");
+      const { data: liveProf, error: pErr } = await sb.from("profiles").select("balance").eq("id", currentUser.id).single();
+      if(pErr){ btnSubmitWithdraw.disabled = false; return setMsg("wdConfirmMsg", pErr.message, "err"); }
+
+      const liveBal = Number(liveProf?.balance || 0);
+      if(liveBal < MIN_GLOBAL_WITHDRAW || amount > liveBal){
+        applyBalanceUI(liveBal);
+        btnSubmitWithdraw.disabled = false;
+        return setMsg("wdConfirmMsg", `Insufficient balance ($${liveBal.toFixed(4)}). Cannot withdraw $${amount.toFixed(2)}.`, "err");
+      }
+
+      const { data: inserted, error } = await sb.from("payout_requests").insert({
+        user_id: currentUser.id, network: meta.id, address, amount, fee, net_amount: netAmount, status: "pending"
+      }).select("id").maybeSingle();
+      if(error){ btnSubmitWithdraw.disabled = false; return setMsg("wdConfirmMsg", error.message, "err"); }
+
+      const newBal = Math.max(0, Number((liveBal - amount).toFixed(4)));
       await sb.from("profiles").update({ balance: newBal }).eq("id", currentUser.id);
       applyBalanceUI(newBal);
 
@@ -1445,11 +1625,22 @@
         }).catch(() => {});
       }
 
+      const reqShort = inserted?.id ? String(inserted.id).slice(0, 7) : String(Date.now()).slice(-7);
+      wsReqId.textContent = `Withdrawal #${reqShort}`;
+      wsAmount.textContent = `$${amount.toFixed(2)}`;
+      wsNewBal.textContent = `$${newBal.toFixed(2)}`;
+
+      pendingWithdrawDraft = null;
       btnSubmitWithdraw.disabled = false;
-      wdAmount.value = "";
       await loadWalletData(true);
+      showWithdrawStep(3);
+    }
+
+    function seeCreatedRequest(){
       closeSheets();
-      setMsg("walletMsg", `Withdraw request ($${amount.toFixed(2)}) sent to admin queue.`, "ok");
+      switchTab("wallet");
+      setHistFilter("payouts");
+      document.getElementById("payoutHistory")?.scrollIntoView({ behavior: "smooth", block: "center" });
     }
 
     function setHistFilter(f){
