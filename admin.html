@@ -3,119 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Taskora Admin</title>
+  <title>Taskora — Admin Support Desk</title>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    :root {
-      --bg:#070709; --panel:#131317; --panel2:#1b1b21; --text:#f4f4f6;
-      --muted:#9ca3af; --accent:#f97316; --border:rgba(255,255,255,.1);
-      --ok:#22c55e; --bad:#ef4444; --warn:#facc15;
-    }
-    * { box-sizing:border-box; }
-    body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); padding:16px; }
-    .wrap { max-width:980px; margin:0 auto; }
-    .card { background:var(--panel); border:1px solid var(--border); border-radius:18px; padding:16px; margin-bottom:14px; }
-    .row { display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
-    .grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:12px; }
-    .mini { background:var(--panel2); border:1px solid var(--border); border-radius:14px; padding:12px; }
-    .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; }
-    button, input, textarea, select {
-      border-radius:12px; border:1px solid var(--border); background:var(--panel2);
-      color:var(--text); padding:10px 12px; font-size:.9rem; outline:none;
-    }
+    body { margin:0; font-family:system-ui,sans-serif; background:#09090d; color:#f4f4f6; padding:16px; }
+    .wrap { max-width:920px; margin:0 auto; }
+    .card { background:#14141b; border:1px solid rgba(255,255,255,.1); border-radius:16px; padding:16px; margin-bottom:14px; }
+    .grid { display:grid; grid-template-columns:320px 1fr; gap:14px; }
+    @media (max-width:760px){ .grid{ grid-template-columns:1fr; } }
+    input, textarea, select, button { width:100%; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,.12); background:#1d1d27; color:#fff; margin-top:6px; box-sizing:border-box; }
     button { cursor:pointer; font-weight:700; }
-    button.primary { background:var(--accent); color:#fff; border:0; }
-    button.ok { background:rgba(34,197,94,.2); color:#86efac; border-color:rgba(34,197,94,.4); }
-    button.bad { background:rgba(239,68,68,.2); color:#fca5a5; border-color:rgba(239,68,68,.4); }
-    .tab-btn.active { background:var(--accent); color:#fff; border:0; }
-    .item { background:var(--panel2); border:1px solid var(--border); border-radius:14px; padding:12px 14px; margin-top:10px; }
-    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:.72rem; font-weight:800; text-transform:uppercase; background:rgba(255,255,255,.12); }
-    .badge.pending { background:rgba(250,204,21,.2); color:#fde047; }
-    .badge.paid, .badge.approved { background:rgba(34,197,94,.2); color:#86efac; }
-    .badge.closed, .badge.rejected { background:rgba(239,68,68,.2); color:#fca5a5; }
-    .muted { color:var(--muted); font-size:.84rem; }
-    .msg-box { border-radius:12px; padding:10px 12px; margin-top:8px; border:1px solid var(--border); }
-    .msg-box.user { background:rgba(249,115,22,.12); margin-left:24px; }
-    .msg-box.staff { background:var(--panel); margin-right:24px; }
-    .msg-box img { max-width:260px; border-radius:10px; margin-top:8px; display:block; }
-    .drawer { position:fixed; inset:0; background:rgba(0,0,0,.72); display:none; justify-content:flex-end; z-index:40; }
-    .drawer.open { display:flex; }
-    .drawer-panel { width:100%; max-width:520px; height:100%; overflow-y:auto; background:var(--panel); border-left:1px solid var(--border); padding:18px; }
-    @media (max-width:640px) { .grid3 { grid-template-columns:1fr; } }
+    button.primary { background:#f97316; border:0; color:#fff; }
+    .t-item { padding:12px; border-radius:12px; background:#1c1c25; border:1px solid rgba(255,255,255,.08); margin-top:8px; cursor:pointer; }
+    .t-item.active { border-color:#f97316; }
+    .msg { padding:10px 12px; border-radius:12px; margin-top:8px; }
+    .msg.user { background:rgba(255,255,255,.07); }
+    .msg.staff { background:rgba(249,115,25,.18); border:1px solid rgba(249,115,25,.4); }
+    .badge { display:inline-block; padding:2px 8px; border-radius:999px; font-size:.72rem; background:#272734; text-transform:uppercase; }
+    .chat-img { max-width:260px; border-radius:10px; margin-top:6px; display:block; }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="card" id="loginCard">
-      <h2 style="margin:0 0 8px;">Taskora Admin Sign In</h2>
-      <div class="row">
-        <input id="admEmail" type="email" placeholder="Admin email" style="flex:1;min-width:220px;" />
-        <input id="admPass" type="password" placeholder="Password" style="flex:1;min-width:180px;" />
-        <button class="primary" onclick="adminSignIn()">Sign in</button>
-      </div>
-      <div class="muted" id="admAuthMsg" style="margin-top:8px;"></div>
+      <h2 style="margin:0 0 8px;">Admin Sign In</h2>
+      <input id="email" type="email" placeholder="admin@example.com" />
+      <input id="pass" type="password" placeholder="Password" />
+      <button class="primary" onclick="loginAdmin()">Sign In</button>
+      <div id="authErr" style="color:#f87171;margin-top:8px;"></div>
     </div>
 
-    <div id="dash" style="display:none;">
-      <div class="card">
-        <div class="row" style="justify-content:space-between;">
-          <div>
-            <h2 style="margin:0;">Taskora Admin</h2>
-            <div class="muted" id="admEmailLbl"></div>
-          </div>
-          <div class="row">
-            <button onclick="loadAll(true)">Refresh</button>
-            <button onclick="adminSignOut()">Sign out</button>
-          </div>
-        </div>
-        <div class="grid3">
-          <div class="mini"><div class="muted">Total Paid Out</div><strong id="kPaid">$0.00</strong></div>
-          <div class="mini"><div class="muted">Pending Payouts</div><strong id="kPendingPay">$0.00</strong></div>
-          <div class="mini"><div class="muted">Open Tickets</div><strong id="kTickets">0</strong></div>
+    <div id="desk" style="display:none;">
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <div><strong>Taskora Support Desk</strong> <span id="adminEmail" style="color:#9ca3af;font-size:.85rem;"></span></div>
+        <div style="display:flex;gap:8px;width:auto;">
+          <button onclick="loadTickets()" style="width:auto;margin:0;">Refresh</button>
+          <button onclick="logoutAdmin()" style="width:auto;margin:0;">Sign out</button>
         </div>
       </div>
 
-      <div class="tabs">
-        <button class="tab-btn active" data-t="users" onclick="switchAdminTab('users')">Users &amp; Profiles</button>
-        <button class="tab-btn" data-t="tickets" onclick="switchAdminTab('tickets')">Support Tickets</button>
-        <button class="tab-btn" data-t="payouts" onclick="switchAdminTab('payouts')">Payouts</button>
-        <button class="tab-btn" data-t="reviews" onclick="switchAdminTab('reviews')">Task Reviews</button>
-        <button class="tab-btn" data-t="links" onclick="switchAdminTab('links')">Linked Accounts</button>
-      </div>
-
-      <div class="card" id="panel-users">
-        <div class="row" style="justify-content:space-between;">
-          <h3 style="margin:0;">All User Profiles</h3>
-          <input id="userSearch" placeholder="Search email or ID..." oninput="renderUsers()" style="min-width:220px;" />
+      <div class="grid">
+        <div class="card">
+          <strong>Tickets (<span id="tCount">0</span>)</strong>
+          <div id="ticketList"></div>
         </div>
-        <div id="usersList"></div>
-      </div>
-
-      <div class="card" id="panel-tickets" style="display:none;">
-        <h3 style="margin:0;">Customer Support Tickets</h3>
-        <div id="ticketsList"></div>
-      </div>
-
-      <div class="card" id="panel-payouts" style="display:none;">
-        <h3 style="margin:0;">Payout Requests</h3>
-        <div id="payoutsList"></div>
-      </div>
-
-      <div class="card" id="panel-reviews" style="display:none;">
-        <h3 style="margin:0;">Task Submissions</h3>
-        <div id="reviewsList"></div>
-      </div>
-
-      <div class="card" id="panel-links" style="display:none;">
-        <h3 style="margin:0;">Linked Social Accounts</h3>
-        <div id="linksList"></div>
+        <div class="card" id="threadCard">
+          <div style="color:#9ca3af;">Select a ticket to reply.</div>
+        </div>
       </div>
     </div>
-  </div>
-
-  <!-- USER PROFILE DETAIL DRAWER -->
-  <div class="drawer" id="userDrawer" onclick="if(event.target===this)closeDrawer()">
-    <div class="drawer-panel" id="userDrawerBody"></div>
   </div>
 
   <script>
@@ -123,189 +59,86 @@
     const SUPABASE_KEY = "sb_publishable_HLp0jvGYz8RtGKQL-m8u6w_KCrP34q1";
     const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    let profiles = [], tickets = [], payouts = [], submissions = [], links = [];
-    const esc = s => String(s ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    let tickets = [], activeId = null;
+    const esc = s => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 
-    async function adminSignIn() {
-      const { error } = await sb.auth.signInWithPassword({ email: admEmail.value.trim(), password: admPass.value });
-      admAuthMsg.textContent = error ? error.message : "";
-      if (!error) initAdmin();
+    async function loginAdmin(){
+      authErr.textContent = "";
+      const { data, error } = await sb.auth.signInWithPassword({ email: email.value.trim(), password: pass.value });
+      if(error){ authErr.textContent = error.message; return; }
+      const { data: prof } = await sb.from("profiles").select("role").eq("id", data.user.id).single();
+      if(prof?.role !== "admin"){ await sb.auth.signOut(); authErr.textContent = "This account is not admin."; return; }
+      showDesk(data.user.email);
     }
-    async function adminSignOut() { await sb.auth.signOut(); location.reload(); }
-    function closeDrawer() { userDrawer.classList.remove("open"); }
+    async function logoutAdmin(){ await sb.auth.signOut(); location.reload(); }
+    function showDesk(em){ loginCard.style.display="none"; desk.style.display="block"; adminEmail.textContent=em; loadTickets(); }
 
-    function switchAdminTab(tab) {
-      ["users","tickets","payouts","reviews","links"].forEach(t => {
-        document.getElementById("panel-"+t).style.display = t === tab ? "block" : "none";
-      });
-      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.t === tab));
-    }
-
-    async function initAdmin() {
-      const { data: { session } } = await sb.auth.getSession();
-      if (!session?.user) return;
-      loginCard.style.display = "none";
-      dash.style.display = "block";
-      admEmailLbl.textContent = session.user.email;
-      await loadAll(true);
-    }
-
-    async function loadAll() {
-      const [pRes, tRes, payRes, sRes, lRes] = await Promise.allSettled([
-        sb.from("profiles").select("*").order("created_at", { ascending: false }),
-        sb.from("support_tickets").select("*").order("updated_at", { ascending: false }),
-        sb.from("payout_requests").select("*").order("created_at", { ascending: false }),
-        sb.from("submissions").select("*").order("created_at", { ascending: false }),
-        sb.from("linked_accounts").select("*")
-      ]);
-      profiles = pRes.status === "fulfilled" ? (pRes.value.data || []) : [];
-      tickets = tRes.status === "fulfilled" ? (tRes.value.data || []) : [];
-      payouts = payRes.status === "fulfilled" ? (payRes.value.data || []) : [];
-      submissions = sRes.status === "fulfilled" ? (sRes.value.data || []) : [];
-      links = lRes.status === "fulfilled" ? (lRes.value.data || []) : [];
-
-      const paidAmt = payouts.filter(r => r.status === "paid" || r.status === "approved").reduce((a,b) => a + Number(b.amount||0), 0);
-      const pendAmt = payouts.filter(r => r.status === "pending" || r.status === "waiting").reduce((a,b) => a + Number(b.amount||0), 0);
-      kPaid.textContent = `$${paidAmt.toFixed(2)}`;
-      kPendingPay.textContent = `$${pendAmt.toFixed(2)}`;
-      kTickets.textContent = String(tickets.filter(t => t.status !== "closed").length);
-
-      renderUsers(); renderTickets(); renderPayouts(); renderReviews(); renderLinks();
-    }
-
-    function renderUsers() {
-      const q = (userSearch.value || "").trim().toLowerCase();
-      const rows = profiles.filter(p => !q || String(p.email||"").toLowerCase().includes(q) || String(p.id||"").toLowerCase().includes(q));
-      usersList.innerHTML = rows.length ? rows.map(p => {
-        const uPays = payouts.filter(r => r.user_id === p.id);
-        const uPaid = uPays.filter(r => r.status === "paid" || r.status === "approved").reduce((a,b) => a + Number(b.amount||0), 0);
-        const uRevs = submissions.filter(s => s.worker_id === p.id && s.status === "pending").length;
-        const uTix = tickets.filter(t => t.user_id === p.id && t.status !== "closed").length;
-        return `
-          <div class="item row" style="justify-content:space-between;">
-            <div>
-              <strong>${esc(p.email || p.id)}</strong>
-              <div class="muted">Balance: $${Number(p.balance||0).toFixed(4)} · Paid: $${uPaid.toFixed(2)} · Pending reviews: ${uRevs} · Open tickets: ${uTix}</div>
-            </div>
-            <button class="primary" onclick="openUserProfile('${esc(p.id)}')">Open Profile</button>
-          </div>`;
-      }).join("") : `<p class="muted">No profiles found.</p>`;
-    }
-
-    function openUserProfile(userId) {
-      const p = profiles.find(x => x.id === userId) || { id: userId, email: userId, balance: 0 };
-      const uPays = payouts.filter(r => r.user_id === userId);
-      const uSubs = submissions.filter(s => s.worker_id === userId);
-      const uLinks = links.filter(l => l.user_id === userId && l.username);
-      const uTix = tickets.filter(t => t.user_id === userId);
-      const paidSum = uPays.filter(r => r.status === "paid" || r.status === "approved").reduce((a,b) => a + Number(b.amount||0), 0);
-
-      userDrawerBody.innerHTML = `
-        <div class="row" style="justify-content:space-between;">
-          <div>
-            <h3 style="margin:0;">${esc(p.email || "User")}</h3>
-            <div class="muted">${esc(userId)}</div>
-          </div>
-          <button onclick="closeDrawer()">✕</button>
+    async function loadTickets(){
+      const { data, error } = await sb.from("support_tickets").select("*").order("updated_at",{ascending:false}).limit(100);
+      if(error){ ticketList.innerHTML = `<div style="color:#f87171;">${esc(error.message)}</div>`; return; }
+      tickets = data || [];
+      tCount.textContent = tickets.length;
+      ticketList.innerHTML = tickets.map(t => `
+        <div class="t-item ${t.id===activeId?'active':''}" onclick="selectTicket('${esc(t.id)}')">
+          <div style="display:flex;justify-content:space-between;gap:6px;"><strong>${esc(t.subject)}</strong><span class="badge">${esc(t.status)}</span></div>
+          <div style="color:#9ca3af;font-size:.82rem;margin-top:4px;">${esc(t.email || t.user_id)}</div>
         </div>
-        <div class="grid3">
-          <div class="mini"><div class="muted">Balance</div><strong>$${Number(p.balance||0).toFixed(4)}</strong></div>
-          <div class="mini"><div class="muted">Paid Out</div><strong>$${paidSum.toFixed(2)}</strong></div>
-          <div class="mini"><div class="muted">Reviews</div><strong>${uSubs.length}</strong></div>
-        </div>
-        <h4 style="margin:14px 0 6px;">Linked Accounts</h4>
-        ${uLinks.length ? uLinks.map(l => `<div class="item"><strong>${esc(l.platform)}</strong>: @${esc(l.username)}</div>`).join("") : `<div class="muted">None</div>`}
-        <h4 style="margin:14px 0 6px;">Payouts</h4>
-        ${uPays.length ? uPays.map(r => `<div class="item row" style="justify-content:space-between;"><span>$${Number(r.amount||0).toFixed(2)} (${esc(r.network)})</span><span class="badge ${esc(r.status)}">${esc(r.status)}</span></div>`).join("") : `<div class="muted">No payouts</div>`}
-        <h4 style="margin:14px 0 6px;">Submissions / Reviews</h4>
-        ${uSubs.length ? uSubs.map(s => `<div class="item row" style="justify-content:space-between;"><span>${esc(s.proof_text||"")}</span><span class="badge ${esc(s.status)}">${esc(s.status)}</span></div>`).join("") : `<div class="muted">No submissions</div>`}
-        <h4 style="margin:14px 0 6px;">Support Tickets</h4>
-        ${uTix.length ? uTix.map(t => `<div class="item" style="cursor:pointer;" onclick="closeDrawer();switchAdminTab('tickets');focusTicket('${esc(t.id)}');"><strong>${esc(t.subject)}</strong> <span class="badge ${esc(t.status)}">${esc(t.status)}</span></div>`).join("") : `<div class="muted">No tickets</div>`}
-      `;
-      userDrawer.classList.add("open");
+      `).join("") || "<p style='color:#9ca3af;'>No tickets</p>";
+      if(activeId) selectTicket(activeId);
     }
 
-    function renderTickets() {
-      ticketsList.innerHTML = tickets.length ? tickets.map(t => {
-        const msgs = Array.isArray(t.messages) ? t.messages : [];
-        return `
-          <div class="item" id="tix_${esc(t.id)}">
-            <div class="row" style="justify-content:space-between;">
-              <div><strong>${esc(t.subject)}</strong> <span class="muted">(${esc(t.email || t.user_id)})</span></div>
-              <span class="badge ${esc(t.status)}">${esc(t.status)}</span>
-            </div>
-            ${msgs.map(m => `
-              <div class="msg-box ${m.sender === "staff" ? "staff" : "user"}">
-                <strong>${m.sender === "staff" ? "Admin" : "Customer"}</strong>
-                <div>${esc(m.text || "")}</div>
-                ${m.image ? `<img src="${m.image}" alt="Screenshot" />` : ""}
-              </div>
-            `).join("")}
-            <div class="row" style="margin-top:10px;">
-              <input id="rep_${esc(t.id)}" placeholder="Write reply to customer..." style="flex:1;" />
-              <button class="primary" onclick="sendAdminReply('${esc(t.id)}')">Reply</button>
-              <button class="bad" onclick="closeTicketAdmin('${esc(t.id)}')">Close</button>
-            </div>
-          </div>`;
-      }).join("") : `<p class="muted">No support tickets yet.</p>`;
-    }
-
-    function focusTicket(id) {
-      const el = document.getElementById("tix_" + id);
-      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-    }
-
-    async function sendAdminReply(id) {
-      const inp = document.getElementById("rep_" + id);
-      const text = (inp?.value || "").trim();
-      if (!text) return;
+    function selectTicket(id){
+      activeId = id;
       const t = tickets.find(x => x.id === id);
-      const msgs = Array.isArray(t?.messages) ? [...t.messages] : [];
-      msgs.push({ sender: "staff", text, at: new Date().toISOString() });
-      await sb.from("support_tickets").update({ messages: msgs, status: "answered", updated_at: new Date().toISOString() }).eq("id", id);
-      inp.value = "";
-      await loadAll();
+      if(!t) return;
+      const msgs = Array.isArray(t.messages) ? t.messages : [];
+      threadCard.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>${esc(t.subject)} — ${esc(t.email || t.user_id)}</strong>
+          <select id="stSel" style="width:auto;margin:0;" onchange="updateStatus('${esc(t.id)}', this.value)">
+            <option value="pending" ${t.status==='pending'?'selected':''}>pending</option>
+            <option value="answered" ${t.status==='answered'?'selected':''}>answered</option>
+            <option value="closed" ${t.status==='closed'?'selected':''}>closed</option>
+          </select>
+        </div>
+        <div style="margin-top:10px;">
+          ${msgs.map(m => `
+            <div class="msg ${m.sender==='staff'?'staff':'user'}">
+              <strong>${m.sender==='staff'?'Admin':'User'}</strong>
+              <div style="margin-top:4px;white-space:pre-wrap;">${esc(m.text||'')}</div>
+              ${m.image?`<img class="chat-img" src="${m.image}" />`:""}
+            </div>
+          `).join("")}
+        </div>
+        <textarea id="replyBox" rows="3" placeholder="Write admin reply..."></textarea>
+        <button class="primary" onclick="sendAdminReply('${esc(t.id)}')">Send Reply</button>
+        <div id="repMsg" style="margin-top:8px;color:#86efac;"></div>
+      `;
     }
 
-    async function closeTicketAdmin(id) {
-      await sb.from("support_tickets").update({ status: "closed", updated_at: new Date().toISOString() }).eq("id", id);
-      await loadAll();
+    async function sendAdminReply(id){
+      const t = tickets.find(x => x.id === id);
+      const txt = replyBox.value.trim();
+      if(!t || !txt) return;
+      const msgs = Array.isArray(t.messages) ? [...t.messages] : [];
+      msgs.push({ sender:"staff", text:txt, image:null, at:new Date().toISOString() });
+      const { error } = await sb.from("support_tickets").update({
+        messages: msgs, status: "answered", from_team: true, updated_at: new Date().toISOString()
+      }).eq("id", id);
+      if(error){ repMsg.style.color="#f87171"; repMsg.textContent=error.message; return; }
+      await loadTickets();
     }
 
-    function renderPayouts() {
-      payoutsList.innerHTML = payouts.length ? payouts.map(r => `
-        <div class="item row" style="justify-content:space-between;">
-          <div><strong>$${Number(r.amount||0).toFixed(2)}</strong> · ${esc(r.network)} · <code>${esc(r.address)}</code> <span class="badge ${esc(r.status)}">${esc(r.status)}</span></div>
-          <div class="row">
-            <button class="ok" onclick="setPayoutStatus('${esc(r.id)}','paid')">Mark Paid</button>
-            <button class="bad" onclick="setPayoutStatus('${esc(r.id)}','rejected')">Reject</button>
-          </div>
-        </div>`).join("") : `<p class="muted">No payouts.</p>`;
+    async function updateStatus(id, status){
+      await sb.from("support_tickets").update({ status, updated_at: new Date().toISOString() }).eq("id", id);
+      await loadTickets();
     }
-    async function setPayoutStatus(id, status) { await sb.from("payout_requests").update({ status }).eq("id", id); await loadAll(); }
 
-    function renderReviews() {
-      reviewsList.innerHTML = submissions.length ? submissions.map(s => `
-        <div class="item row" style="justify-content:space-between;">
-          <div><strong>${esc(s.proof_text||"")}</strong> <span class="badge ${esc(s.status)}">${esc(s.status)}</span></div>
-          <div class="row">
-            <button class="ok" onclick="setSubStatus('${esc(s.id)}','approved')">Approve</button>
-            <button class="bad" onclick="setSubStatus('${esc(s.id)}','rejected')">Reject</button>
-          </div>
-        </div>`).join("") : `<p class="muted">No submissions.</p>`;
-    }
-    async function setSubStatus(id, status) { await sb.from("submissions").update({ status }).eq("id", id); await loadAll(); }
-
-    function renderLinks() {
-      linksList.innerHTML = links.length ? links.map(l => `
-        <div class="item row" style="justify-content:space-between;">
-          <div><strong>${esc(l.platform)}</strong> — @${esc(l.username || "unlinked")}</div>
-          <button onclick="unlockLink('${esc(l.id)}')">Unlock</button>
-        </div>`).join("") : `<p class="muted">No linked accounts.</p>`;
-    }
-    async function unlockLink(id) { await sb.from("linked_accounts").update({ cooldown_until: null, change_count: 0 }).eq("id", id); await loadAll(); }
-
-    initAdmin();
+    sb.auth.getSession().then(async ({ data:{ session } }) => {
+      if(!session?.user) return;
+      const { data: prof } = await sb.from("profiles").select("role").eq("id", session.user.id).single();
+      if(prof?.role === "admin") showDesk(session.user.email);
+    });
   </script>
 </body>
 </html>
